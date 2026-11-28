@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Lan3HeKEJgTll/PGBAnd8P7k5JGhrOFWWFJoo5L9VOM=' 'sha256-PpP/d0wF6ohZ+JYHlT3h7Y/czITmcRDMVPc59QEIxBk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; font-src 'self'; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Lan3HeKEJgTll/PGBAnd8P7k5JGhrOFWWFJoo5L9VOM=' 'sha256-1dWllkYVhZ2xT6PQJ3+IybgWT4Ho/UOzKv/8qUapZ1w='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; font-src 'self'; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -1473,6 +1473,10 @@ const CONFIG = {
 // Vídeos publicados, do mais novo para o mais antigo.
 // capa = arquivo em assets/capas/; ig/tt/yt = código do post (deixe "" se ainda não saiu naquela rede)
 const VIDEOS = [
+  {"id": "ponte", "t": "A ponte que veio da Inglaterra", "cid": ["Natal"], "yt": "", "tt": "", "ig": "DgSXiwuBaL-"},
+  {"id": "alecrim", "t": "Por que o Alecrim tem avenida com número?", "cid": ["Natal"], "yt": "", "tt": "", "ig": "DgQ0jZPBrfj"},
+  {"id": "guamare", "t": "Por que Guamaré é a cidade do petróleo?", "cid": ["Guamaré"], "yt": "", "tt": "", "ig": "DgQCYA9hKBJ"},
+  {"id": "salamandra", "t": "Essa cidade do RN se chamava Salamandra", "cid": ["São Francisco do Oeste"], "yt": "", "tt": "", "ig": "DgOUCF3B3HF"},
   {"id": "forte", "t": "Por que os Reis Magos chegaram antes do Natal", "cid": ["Natal"], "yt": "", "tt": "", "ig": "DgOALe4SKS_"},
   {"id": "mariaboa", "t": "Maria Boa: o nome mais conhecido de Natal", "cid": ["Natal"], "yt": "", "tt": "", "ig": "DgNJYJAhZLc"},
   {"id": "historia", "t": "Tem coisa na história do RN que ninguém te contou", "cid": ["Natal", "Parnamirim"], "yt": "", "tt": "", "ig": "DgLhAukhIDT"},
@@ -1498,8 +1502,8 @@ const VALORES = [
 // Exemplo até o site ir ao ar (substituído pelo ranking real quando CONFIG.rankingURL existir)
 const RANKING_EXEMPLO = [["Mossoró",48],["Pau dos Ferros",44],["Caicó",41],["Natal",37],["Currais Novos",22],["Parnamirim",19],["Santa Cruz",11],["Assú",9],["Apodi",7],["Macaíba",5],["Angicos",4],["Jandaíra",2]];
 const PARTIDAS = [
-  ["Santuário da Serra da Formiga","Riachuelo","pre"],["A cidade que se chamava Salamandra","São Francisco do Oeste","pre"],
-  ["Reserva Ponta do Tubarão","Macau","pre"],["Guamaré e a refinaria","Guamaré","pre"],["Vila Flor e a briga pela sede","Vila Flor","rot"],
+  ["Santuário da Serra da Formiga","Riachuelo","pre"],["A cidade que se chamava Salamandra","São Francisco do Oeste","ok"],
+  ["Reserva Ponta do Tubarão","Macau","pre"],["Guamaré e a refinaria","Guamaré","ok"],["Vila Flor e a briga pela sede","Vila Flor","rot"],
   ["Os baobás do RN","Natal","pes"],["Pico do Cabugi","Angicos","ok"],["Por que Pipa não é cidade","Tibau do Sul","ok"],["Terra do mel","Jandaíra","ok"],["Forte dos Reis Magos","Natal","ok"]
 ];
 const ST = {pre:["Prévia","st-pre"],rot:["Roteiro","st-rot"],pes:["Pesquisa","st-pes"],ok:["Já passou","st-ok"]};

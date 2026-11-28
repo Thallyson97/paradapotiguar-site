@@ -2,10 +2,11 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-GhefiAV8FLHcMQDrSGzZO4MEMx3gaJbAskHuu82biS8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co wss://ikrfrftwfofmucrkbalu.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-pY1H7vdtYMiDgkcCS5gN2sLfC3tdojF/OJ1M3IMF7RM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co wss://ikrfrftwfofmucrkbalu.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/icon-192.png" sizes="192x192" type="image/png">
@@ -62,15 +63,72 @@ textarea{min-height:84px;resize:vertical}
 .fila .lin b{font:800 17px Bric}.fila .lin small{display:block;font:600 12px Mono;color:#6b7890}
 .fila ol{margin:6px 0 0;padding-left:22px}.fila li{margin:3px 0}.fila li em{font-style:normal;font:700 10px Mono;background:var(--amar);border-radius:4px;padding:1px 5px;margin-left:6px}
 .pax .ig2{font:600 12px Mono;color:var(--placa)}
+[hidden]{display:none!important}
+.topo{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.conta{display:flex;align-items:center;gap:8px;flex:none}
+.selo{font:700 10.5px Mono;letter-spacing:.08em;text-transform:uppercase;color:#7FE0B5;border:1.5px solid rgba(127,224,181,.5);border-radius:99px;padding:4px 9px 4px 22px;position:relative}
+.selo::before{content:"";position:absolute;left:9px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#7FE0B5}
+.sair{min-height:36px;padding:0 14px;border:0;border-radius:99px;background:rgba(255,241,232,.12);color:var(--e);font:700 14px Bric;cursor:pointer}
+.sair:hover{background:rgba(255,241,232,.2)}
+.ola{padding:4px 2px 14px}.ola h2{margin:0;font:300 30px/1.1 Bric;letter-spacing:-.02em}.ola p{margin:6px 0 0;color:rgba(255,241,232,.75)}
+.pends{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.pend{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:54px;padding:8px 16px;border:0;border-radius:16px;background:var(--amar);color:var(--n);font:600 16px Bric;cursor:pointer}
+.pend b{font:800 24px Bric;min-width:28px}.pend::after{content:"›";margin-left:auto;font:700 26px Bric}
+.tudoem{display:inline-block;margin-top:10px;font:700 12px Mono;letter-spacing:.06em;text-transform:uppercase;color:#7FE0B5}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px}
+.kpis div{background:var(--e);color:var(--n);border-radius:16px;padding:12px 14px}
+.kpis small{display:block;font:700 10.5px Mono;letter-spacing:.08em;text-transform:uppercase;color:#5b6a82}
+.kpis b{display:block;font:800 26px/1.15 Bric;margin-top:4px;font-variant-numeric:tabular-nums}.kpis span{font:600 12px Mono;color:#5b6a82}
+.prox{margin:4px 0 2px;font:800 26px Bric}.prox em{font-style:normal;font:700 10px Mono;background:var(--amar);border-radius:4px;padding:2px 6px;vertical-align:middle;text-transform:uppercase}
+.metros{display:grid;gap:12px;margin-top:10px}
+.metro{display:grid;grid-template-columns:minmax(90px,32%) 1fr 104px;gap:10px;align-items:center}
+.metro .v{text-align:right}
+.metro .c{font:700 15px Bric;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.metro .tr{height:10px;border-radius:4px;background:rgba(19,41,75,.1);overflow:hidden}
+.metro .tr i{display:block;height:100%;border-radius:4px;background:#1D5BA6;min-width:4px}
+.metro .v{font:700 13px Mono;color:#3c4d66;font-variant-numeric:tabular-nums}.metro .v em{font-style:normal;color:var(--ok);margin-left:4px}
+.ult{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #E6ECF4}
+.ult:last-child{border-bottom:0}.ult svg{width:40px;height:40px;border-radius:10px;background:#BFE0F7}
+.ult b{display:block;font:700 15px Bric;overflow-wrap:anywhere}.ult small{font:600 12px Mono;color:#6b7890}.ult .r{font:700 13px Mono;color:#3c4d66;text-align:right}
+.atual{font:600 12.5px Mono;color:rgba(255,241,232,.6);text-align:center;margin:6px 0 20px}
+.atual button,.atual a{background:none;border:0;padding:0;color:var(--sol);font:inherit;text-decoration:underline;cursor:pointer}
+.seg2 .passo{display:inline-block;font:700 10.5px Mono;letter-spacing:.1em;text-transform:uppercase;background:var(--amar);border-radius:6px;padding:3px 8px;margin-bottom:8px}
+.seg2 ol{padding-left:22px;margin:10px 0}.seg2 li{margin:6px 0}
+.qr{display:block;width:210px;height:210px;margin:12px auto;background:#fff;border-radius:14px;padding:10px}
+.seg2 details{margin:6px 0 12px;font-size:15px}.seg2 summary{cursor:pointer;font-weight:700;color:var(--placa)}
+.chave{display:block;margin:8px 0;padding:10px;border-radius:10px;background:#fff;font:700 15px Mono;letter-spacing:.06em;overflow-wrap:anywhere;user-select:all}
+#cod{font:700 28px Mono;letter-spacing:.4em;text-align:center;max-width:260px}
+.erro{color:#B3261E;font-weight:700;min-height:1.4em;margin:6px 0 0}
+.segl{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;padding:8px 0}
+.segl i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font:800 14px Bric}
+.segl b{display:block}.segl small{font:600 12.5px Mono;color:#6b7890}
+.reg{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:8px 0;border-bottom:1px solid #E6ECF4;font-size:15px}
+.reg:last-child{border-bottom:0}.reg time{font:600 12px Mono;color:#6b7890;padding-top:3px;white-space:nowrap}
+.reg.outra{background:#FFE3DE;border-radius:10px;padding:8px}.reg.outra b{color:#B3261E}
+.busca{margin-top:10px}
+.dlg{position:fixed;inset:0;z-index:20;background:rgba(6,14,28,.72);display:grid;place-items:center;padding:16px}
+.dlg-c{background:var(--e);color:var(--n);border-radius:20px;padding:20px;max-width:420px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.dlg-c h2{margin:0 0 6px;font:800 21px Bric}.dlg-c p{margin:0}
+.bt.perigo-c{background:#B3261E;color:#fff}
+.bt:focus-visible,.pend:focus-visible,.sair:focus-visible,nav button:focus-visible{outline:3px solid var(--sol);outline-offset:2px}
+@media (max-width:479px){ .selo{display:none} header h1{font-size:22px} }
+@media (min-width:900px){
+  main{max-width:980px}
+  .kpis{grid-template-columns:repeat(4,1fr)}
+  .grade2{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+  .grade2>.caixa{margin-bottom:0}
+  .pends{flex-direction:row;flex-wrap:wrap}.pend{width:auto;flex:1 1 260px}
+}
 </style>
 </head>
 <body>
-<header><h1>Painel da <b>Linha 167</b></h1><nav id="abas" hidden>
-  <button type="button" data-aba="hist" aria-pressed="true">Histórias <i id="nHist" hidden></i></button>
+<header><div class="topo"><h1>Painel da <b>Linha 167</b></h1><div class="conta" id="conta" hidden><span class="selo" title="Entrou com o link do e-mail e o código do celular">Protegido</span><button type="button" class="sair" data-sair>Sair</button></div></div><nav id="abas" hidden>
+  <button type="button" data-aba="inicio" aria-pressed="true">Início</button>
+  <button type="button" data-aba="hist" aria-pressed="false">Histórias <i id="nHist" hidden></i></button>
   <button type="button" data-aba="pax" aria-pressed="false">Passageiros</button>
   <button type="button" data-aba="fotos" aria-pressed="false">Fotos <i id="nFotos" hidden></i></button>
   <button type="button" data-aba="fila" aria-pressed="false">Fila <i id="nFila" hidden></i></button>
-  <button type="button" data-aba="res" aria-pressed="false">Resumo</button>
+  <button type="button" data-aba="seg" aria-pressed="false">Segurança</button>
 </nav></header>
 <main id="main"><div class="caixa"><p class="vazio">Carregando...</p></div></main>
 <div class="toast" id="toast"></div>
@@ -81,7 +139,7 @@ const URL_ = "https://ikrfrftwfofmucrkbalu.supabase.co", KEY = "sb_publishable_N
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const toast = t => { const e=$("#toast"); e.textContent=t; e.classList.add("on"); clearTimeout(e._t); e._t=setTimeout(()=>e.classList.remove("on"),2600); };
-const brl = v => "R$ " + Number(v).toFixed(2).replace(".",",");
+const brl = v => Number(v).toLocaleString("pt-BR", {style:"currency", currency:"BRL"});
 const dt = iso => new Date(iso).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
 const hashTxt = s => { let h=2166136261; for (const ch of String(s)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619)>>>0; } return h; };
 const CHAPEUS = [["cabelo","Cabelo"],["couro","Chapéu de couro"],["palha","Chapéu de palha"],["bone","Boné"],["cacheado","Cacheado"],["coque","Coque"],["lenco","Lenço"]];
@@ -123,14 +181,67 @@ if (!URL_ || !KEY) { main.innerHTML = `<div class="caixa"><h2>Falta ligar o banc
 const sb = supabase.createClient(URL_, KEY);
 
 async function entrar(){
-  main.innerHTML = `<div class="caixa"><h2>Entrar</h2><p>Digite o seu e-mail. Chega um link de acesso, é só tocar nele neste mesmo aparelho.</p><form id="fLogin"><input type="email" id="email" required autocomplete="email" placeholder="seu e-mail"><div class="linha"><button class="bt">Mandar link de acesso</button></div></form></div>`;
+  const parado = sessionStorage.getItem("saiu") === "parado"; sessionStorage.removeItem("saiu");
+  main.innerHTML = (parado ? `<div class="caixa aviso" role="status">Saímos do painel sozinhos porque ficou 20 minutos parado. É para a sua segurança.</div>` : "") + `<div class="caixa"><h2>Entrar</h2><p>Painel só do dono da Parada Potiguar. Entrar tem dois passos: o link que chega no seu e-mail e o código do aplicativo do seu celular.</p><p>Digite o seu e-mail. O link chega em instantes, é só tocar nele neste mesmo aparelho.</p><form id="fLogin"><input type="email" id="email" required autocomplete="email" placeholder="seu e-mail"><div class="linha"><button class="bt">Mandar link de acesso</button></div></form></div>`;
   $("#fLogin").addEventListener("submit", async e => { e.preventDefault();
     const { error } = await sb.auth.signInWithOtp({ email: $("#email").value.trim(), options: { shouldCreateUser: false, emailRedirectTo: location.href.split("#")[0] } });
     // a resposta é sempre a mesma, para ninguém descobrir quais e-mails são de administrador
     const espera = error && /rate|limit|second|segundo/i.test(error.message || "");
     main.innerHTML = espera ? `<div class="caixa"><h2>Espere um pouco</h2><p>Muitos pedidos seguidos. Tente de novo daqui a alguns minutos.</p></div>` : `<div class="caixa"><h2>Confere o e-mail</h2><p>Se esse e-mail for de um administrador, o link de acesso chega em instantes. Abra pelo celular ou computador onde quer usar o painel.</p></div>`; });
 }
-let ABA = "hist", FILTRO = "novo", CIDADE = "", FOTOF = "nova";
+let ABA = "inicio", FILTRO = "novo", CIDADE = "", FOTOF = "nova", BUSCA = "", PAXC = null, EM_CODIGO = false;
+const PARADO = 20 * 60e3;   // sai sozinho depois de 20 minutos sem mexer
+async function sair(todos){
+  try { await sb.auth.signOut({ scope: todos ? "global" : "local" }); } catch {}
+  location.replace(location.pathname);
+}
+document.addEventListener("click", e => { if (e.target.closest("[data-sair]")) sair(false); if (e.target.closest("[data-recarrega]")) location.reload(); });
+// caixa de confirmação do próprio painel (no lugar da janelinha do navegador)
+function pergunta(titulo, texto, ok = "Confirmar", perigo = false){
+  return new Promise(res => {
+    const volta = document.activeElement, d = document.createElement("div");
+    d.className = "dlg"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-label", titulo);
+    d.innerHTML = `<div class="dlg-c"><h2>${esc(titulo)}</h2><p>${esc(texto)}</p><div class="linha"><button type="button" class="bt ${perigo ? "perigo-c" : "verde"}" data-r="1">${esc(ok)}</button><button type="button" class="bt vazio" data-r="0">Cancelar</button></div></div>`;
+    const fim = v => { d.remove(); volta && volta.focus && volta.focus(); res(v); };
+    d.addEventListener("click", e => { const b = e.target.closest("[data-r]"); if (b) fim(b.dataset.r === "1"); else if (e.target === d) fim(false); });
+    d.addEventListener("keydown", e => { if (e.key === "Escape") fim(false);
+      if (e.key === "Tab"){ const bs = [...d.querySelectorAll("button")], i = bs.indexOf(document.activeElement); e.preventDefault(); bs[(i + (e.shiftKey ? bs.length - 1 : 1)) % bs.length].focus(); } });
+    document.body.append(d); d.querySelector('[data-r="0"]').focus();
+  });
+}
+let mexeu = Date.now();
+function vigia(){
+  if (vigia.on) return; vigia.on = true;
+  ["pointerdown","keydown","touchstart","scroll"].forEach(ev => addEventListener(ev, () => { mexeu = Date.now(); }, { passive: true }));
+  const confere = () => { if (Date.now() - mexeu > PARADO){ sessionStorage.setItem("saiu", "parado"); sair(false); } };
+  setInterval(confere, 30e3);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible"){ confere(); contaTudo(); } });
+  setInterval(() => { if (document.visibilityState === "visible") contaTudo(); }, 60e3);
+}
+const badge = (sel, n) => { const e = $(sel); if (!e) return; e.hidden = !n; e.textContent = n || ""; };
+// cidades que lotaram e ainda podem furar a fila (a mesma regra da aba Fila e do site)
+function podemFurar(cont, exp){
+  const usadas = new Set(exp.map(e => e.semana)), ja = new Set(exp.map(e => e.cidade)), sem = proxSegunda(usadas);
+  const fim = new Date(sem + "T00:00:00-03:00").getTime() + 7 * 864e5;
+  return Object.entries(cont).filter(([c, n]) => n >= LOTA && LINHAN[c] && !LINHAN[c].v && !ja.has(c) && new Date(LINHAN[c].d).getTime() >= fim);
+}
+async function contaTudo(){
+  try {
+    const [h, f, p, x] = await Promise.all([
+      sb.from("historias").select("id", {count:"exact", head:true}).eq("situacao", "novo"),
+      sb.from("passagens").select("id", {count:"exact", head:true}).eq("situacao", "confirmado").eq("foto_situacao", "nova"),
+      sb.from("passagens").select("cidade").eq("situacao", "confirmado").limit(20000),
+      sb.from("expressos").select("cidade,semana")]);
+    badge("#nHist", h.count); badge("#nFotos", f.count);
+    const cont = {}; (p.data || []).forEach(y => cont[y.cidade] = (cont[y.cidade] || 0) + 1);
+    badge("#nFila", podemFurar(cont, x.data || []).length);
+    return { hist: h.count || 0, fotos: f.count || 0, cont, exp: x.data || [] };
+  } catch { return null; }
+}
+function vaiPara(aba){
+  ABA = aba; document.querySelectorAll("#abas button").forEach(x => x.setAttribute("aria-pressed", x.dataset.aba === aba));
+  scrollTo(0, 0); desenha();
+}
 const LINHA = [{"n":1,"c":"Natal","d":"2026-12-01T19:00:00-03:00","v":""},{"n":2,"c":"Parnamirim","d":"2026-12-02T19:00:00-03:00","v":""},{"n":3,"c":"Macaíba","d":"2026-12-03T19:00:00-03:00","v":""},{"n":4,"c":"São Gonçalo do Amarante","d":"2026-12-04T19:00:00-03:00","v":""},{"n":5,"c":"Extremoz","d":"2026-12-05T19:00:00-03:00","v":""},{"n":6,"c":"Ceará-Mirim","d":"2026-12-06T19:00:00-03:00","v":""},{"n":7,"c":"Ielmo Marinho","d":"2026-12-07T19:00:00-03:00","v":""},{"n":8,"c":"São Pedro","d":"2026-12-08T12:00:00-03:00","v":""},{"n":9,"c":"São Paulo do Potengi","d":"2026-12-08T19:00:00-03:00","v":""},{"n":10,"c":"Lagoa de Velhos","d":"2026-12-09T12:00:00-03:00","v":""},{"n":11,"c":"Sítio Novo","d":"2026-12-09T19:00:00-03:00","v":""},{"n":12,"c":"Santa Cruz","d":"2026-12-10T12:00:00-03:00","v":""},{"n":13,"c":"Campo Redondo","d":"2026-12-10T19:00:00-03:00","v":""},{"n":14,"c":"Currais Novos","d":"2026-12-11T12:00:00-03:00","v":""},{"n":15,"c":"Cruzeta","d":"2026-12-11T19:00:00-03:00","v":""},{"n":16,"c":"Caicó","d":"2026-12-12T12:00:00-03:00","v":""},{"n":17,"c":"Jucurutu","d":"2026-12-12T19:00:00-03:00","v":""},{"n":18,"c":"Assú","d":"2026-12-13T12:00:00-03:00","v":""},{"n":19,"c":"Mossoró","d":"2026-12-13T19:00:00-03:00","v":""},{"n":20,"c":"Tibau","d":"2026-12-14T12:00:00-03:00","v":""},{"n":21,"c":"Grossos","d":"2026-12-14T19:00:00-03:00","v":""},{"n":22,"c":"Areia Branca","d":"2026-12-15T12:00:00-03:00","v":""},{"n":23,"c":"Serra do Mel","d":"2026-12-15T19:00:00-03:00","v":""},{"n":24,"c":"Porto do Mangue","d":"2026-12-16T12:00:00-03:00","v":""},{"n":25,"c":"Carnaubais","d":"2026-12-16T19:00:00-03:00","v":""},{"n":26,"c":"Alto do Rodrigues","d":"2026-12-17T12:00:00-03:00","v":""},{"n":27,"c":"Pendências","d":"2026-12-17T19:00:00-03:00","v":""},{"n":28,"c":"Macau","d":"2026-12-18T12:00:00-03:00","v":""},{"n":29,"c":"Guamaré","d":"2026-12-18T19:00:00-03:00","v":""},{"n":30,"c":"Galinhos","d":"2026-12-19T12:00:00-03:00","v":""},{"n":31,"c":"Caiçara do Norte","d":"2026-12-19T19:00:00-03:00","v":""},{"n":32,"c":"São Bento do Norte","d":"2026-12-20T12:00:00-03:00","v":""},{"n":33,"c":"Pedra Grande","d":"2026-12-20T19:00:00-03:00","v":""},{"n":34,"c":"São Miguel do Gostoso","d":"2026-12-21T12:00:00-03:00","v":""},{"n":35,"c":"Parazinho","d":"2026-12-21T19:00:00-03:00","v":""},{"n":36,"c":"Jandaíra","d":"2026-12-22T12:00:00-03:00","v":""},{"n":37,"c":"Pedro Avelino","d":"2026-12-22T19:00:00-03:00","v":""},{"n":38,"c":"Afonso Bezerra","d":"2026-12-23T12:00:00-03:00","v":""},{"n":39,"c":"Ipanguaçu","d":"2026-12-23T19:00:00-03:00","v":""},{"n":40,"c":"Itajá","d":"2026-12-24T12:00:00-03:00","v":""},{"n":41,"c":"São Rafael","d":"2026-12-24T19:00:00-03:00","v":""},{"n":42,"c":"Paraú","d":"2026-12-25T12:00:00-03:00","v":""},{"n":43,"c":"Upanema","d":"2026-12-25T19:00:00-03:00","v":""},{"n":44,"c":"Governador Dix-Sept Rosado","d":"2026-12-26T12:00:00-03:00","v":""},{"n":45,"c":"Baraúna","d":"2026-12-26T19:00:00-03:00","v":""},{"n":46,"c":"Felipe Guerra","d":"2026-12-27T12:00:00-03:00","v":""},{"n":47,"c":"Apodi","d":"2026-12-27T19:00:00-03:00","v":""},{"n":48,"c":"Severiano Melo","d":"2026-12-28T12:00:00-03:00","v":""},{"n":49,"c":"Itaú","d":"2026-12-28T19:00:00-03:00","v":""},{"n":50,"c":"Caraúbas","d":"2026-12-29T12:00:00-03:00","v":""},{"n":51,"c":"Olho d'Água do Borges","d":"2026-12-29T19:00:00-03:00","v":""},{"n":52,"c":"Umarizal","d":"2026-12-30T12:00:00-03:00","v":""},{"n":53,"c":"Viçosa","d":"2026-12-30T19:00:00-03:00","v":""},{"n":54,"c":"Portalegre","d":"2026-12-31T12:00:00-03:00","v":""},{"n":55,"c":"Riacho da Cruz","d":"2026-12-31T19:00:00-03:00","v":""},{"n":56,"c":"Taboleiro Grande","d":"2027-01-01T12:00:00-03:00","v":""},{"n":57,"c":"Rodolfo Fernandes","d":"2027-01-01T19:00:00-03:00","v":""},{"n":58,"c":"São Francisco do Oeste","d":"2027-01-02T12:00:00-03:00","v":""},{"n":59,"c":"Francisco Dantas","d":"2027-01-02T19:00:00-03:00","v":""},{"n":60,"c":"Pau dos Ferros","d":"2027-01-03T12:00:00-03:00","v":""},{"n":61,"c":"Encanto","d":"2027-01-03T19:00:00-03:00","v":""},{"n":62,"c":"Doutor Severiano","d":"2027-01-04T12:00:00-03:00","v":""},{"n":63,"c":"São Miguel","d":"2027-01-04T19:00:00-03:00","v":""},{"n":64,"c":"Venha-Ver","d":"2027-01-05T12:00:00-03:00","v":""},{"n":65,"c":"Luís Gomes","d":"2027-01-05T19:00:00-03:00","v":""},{"n":66,"c":"Major Sales","d":"2027-01-06T12:00:00-03:00","v":""},{"n":67,"c":"Paraná","d":"2027-01-06T19:00:00-03:00","v":""},{"n":68,"c":"Tenente Ananias","d":"2027-01-07T12:00:00-03:00","v":""},{"n":69,"c":"José da Penha","d":"2027-01-07T19:00:00-03:00","v":""},{"n":70,"c":"Riacho de Santana","d":"2027-01-08T12:00:00-03:00","v":""},{"n":71,"c":"Coronel João Pessoa","d":"2027-01-08T19:00:00-03:00","v":""},{"n":72,"c":"Água Nova","d":"2027-01-09T12:00:00-03:00","v":""},{"n":73,"c":"Rafael Fernandes","d":"2027-01-09T19:00:00-03:00","v":""},{"n":74,"c":"Marcelino Vieira","d":"2027-01-10T12:00:00-03:00","v":""},{"n":75,"c":"Pilões","d":"2027-01-10T19:00:00-03:00","v":""},{"n":76,"c":"Alexandria","d":"2027-01-11T12:00:00-03:00","v":""},{"n":77,"c":"João Dias","d":"2027-01-11T19:00:00-03:00","v":""},{"n":78,"c":"Antônio Martins","d":"2027-01-12T12:00:00-03:00","v":""},{"n":79,"c":"Serrinha dos Pintos","d":"2027-01-12T19:00:00-03:00","v":""},{"n":80,"c":"Martins","d":"2027-01-13T12:00:00-03:00","v":""},{"n":81,"c":"Lucrécia","d":"2027-01-13T19:00:00-03:00","v":""},{"n":82,"c":"Frutuoso Gomes","d":"2027-01-14T12:00:00-03:00","v":""},{"n":83,"c":"Almino Afonso","d":"2027-01-14T19:00:00-03:00","v":""},{"n":84,"c":"Rafael Godeiro","d":"2027-01-15T12:00:00-03:00","v":""},{"n":85,"c":"Patu","d":"2027-01-15T19:00:00-03:00","v":""},{"n":86,"c":"Messias Targino","d":"2027-01-16T12:00:00-03:00","v":""},{"n":87,"c":"Janduís","d":"2027-01-16T19:00:00-03:00","v":""},{"n":88,"c":"Campo Grande","d":"2027-01-17T12:00:00-03:00","v":""},{"n":89,"c":"Triunfo Potiguar","d":"2027-01-17T19:00:00-03:00","v":""},{"n":90,"c":"São Fernando","d":"2027-01-18T12:00:00-03:00","v":""},{"n":91,"c":"Jardim de Piranhas","d":"2027-01-18T19:00:00-03:00","v":""},{"n":92,"c":"Timbaúba dos Batistas","d":"2027-01-19T12:00:00-03:00","v":""},{"n":93,"c":"Serra Negra do Norte","d":"2027-01-19T19:00:00-03:00","v":""},{"n":94,"c":"São João do Sabugi","d":"2027-01-20T12:00:00-03:00","v":""},{"n":95,"c":"Ipueira","d":"2027-01-20T19:00:00-03:00","v":""},{"n":96,"c":"Ouro Branco","d":"2027-01-21T12:00:00-03:00","v":""},{"n":97,"c":"Santana do Seridó","d":"2027-01-21T19:00:00-03:00","v":""},{"n":98,"c":"Equador","d":"2027-01-22T12:00:00-03:00","v":""},{"n":99,"c":"Parelhas","d":"2027-01-22T19:00:00-03:00","v":""},{"n":100,"c":"Jardim do Seridó","d":"2027-01-23T12:00:00-03:00","v":""},{"n":101,"c":"São José do Seridó","d":"2027-01-23T19:00:00-03:00","v":""},{"n":102,"c":"Carnaúba dos Dantas","d":"2027-01-24T12:00:00-03:00","v":""},{"n":103,"c":"Acari","d":"2027-01-24T19:00:00-03:00","v":""},{"n":104,"c":"São Vicente","d":"2027-01-25T12:00:00-03:00","v":""},{"n":105,"c":"Tenente Laurentino Cruz","d":"2027-01-25T19:00:00-03:00","v":""},{"n":106,"c":"Florânia","d":"2027-01-26T12:00:00-03:00","v":""},{"n":107,"c":"Santana do Matos","d":"2027-01-26T19:00:00-03:00","v":""},{"n":108,"c":"Angicos","d":"2027-01-27T12:00:00-03:00","v":""},{"n":109,"c":"Fernando Pedroza","d":"2027-01-27T19:00:00-03:00","v":""},{"n":110,"c":"Lajes","d":"2027-01-28T12:00:00-03:00","v":""},{"n":111,"c":"Pedra Preta","d":"2027-01-28T19:00:00-03:00","v":""},{"n":112,"c":"João Câmara","d":"2027-01-29T12:00:00-03:00","v":""},{"n":113,"c":"Jardim de Angicos","d":"2027-01-29T19:00:00-03:00","v":""},{"n":114,"c":"Caiçara do Rio do Vento","d":"2027-01-30T12:00:00-03:00","v":""},{"n":115,"c":"Ruy Barbosa","d":"2027-01-30T19:00:00-03:00","v":""},{"n":116,"c":"Barcelona","d":"2027-01-31T12:00:00-03:00","v":""},{"n":117,"c":"São Tomé","d":"2027-01-31T19:00:00-03:00","v":""},{"n":118,"c":"Cerro Corá","d":"2027-02-01T12:00:00-03:00","v":""},{"n":119,"c":"Bodó","d":"2027-02-01T19:00:00-03:00","v":""},{"n":120,"c":"Lagoa Nova","d":"2027-02-02T12:00:00-03:00","v":""},{"n":121,"c":"Lajes Pintadas","d":"2027-02-02T19:00:00-03:00","v":""},{"n":122,"c":"Coronel Ezequiel","d":"2027-02-03T12:00:00-03:00","v":""},{"n":123,"c":"Jaçanã","d":"2027-02-03T19:00:00-03:00","v":""},{"n":124,"c":"São Bento do Trairí","d":"2027-02-04T12:00:00-03:00","v":""},{"n":125,"c":"Japi","d":"2027-02-04T19:00:00-03:00","v":""},{"n":126,"c":"Monte das Gameleiras","d":"2027-02-05T12:00:00-03:00","v":""},{"n":127,"c":"Serra de São Bento","d":"2027-02-05T19:00:00-03:00","v":""},{"n":128,"c":"Passa e Fica","d":"2027-02-06T12:00:00-03:00","v":""},{"n":129,"c":"Nova Cruz","d":"2027-02-06T19:00:00-03:00","v":""},{"n":130,"c":"Montanhas","d":"2027-02-07T12:00:00-03:00","v":""},{"n":131,"c":"Pedro Velho","d":"2027-02-07T19:00:00-03:00","v":""},{"n":132,"c":"Canguaretama","d":"2027-02-08T12:00:00-03:00","v":""},{"n":133,"c":"Baía Formosa","d":"2027-02-08T19:00:00-03:00","v":""},{"n":134,"c":"Vila Flor","d":"2027-02-09T12:00:00-03:00","v":""},{"n":135,"c":"Tibau do Sul","d":"2027-02-09T19:00:00-03:00","v":""},{"n":136,"c":"Senador Georgino Avelino","d":"2027-02-10T12:00:00-03:00","v":""},{"n":137,"c":"Arez","d":"2027-02-10T19:00:00-03:00","v":""},{"n":138,"c":"Goianinha","d":"2027-02-11T12:00:00-03:00","v":""},{"n":139,"c":"Espírito Santo","d":"2027-02-11T19:00:00-03:00","v":""},{"n":140,"c":"Várzea","d":"2027-02-12T12:00:00-03:00","v":""},{"n":141,"c":"Passagem","d":"2027-02-12T19:00:00-03:00","v":""},{"n":142,"c":"Jundiá","d":"2027-02-13T12:00:00-03:00","v":""},{"n":143,"c":"Brejinho","d":"2027-02-13T19:00:00-03:00","v":""},{"n":144,"c":"Lagoa de Pedras","d":"2027-02-14T12:00:00-03:00","v":""},{"n":145,"c":"Lagoa Salgada","d":"2027-02-14T19:00:00-03:00","v":""},{"n":146,"c":"Januário Cicco","d":"2027-02-15T12:00:00-03:00","v":""},{"n":147,"c":"Serrinha","d":"2027-02-15T19:00:00-03:00","v":""},{"n":148,"c":"Santo Antônio","d":"2027-02-16T12:00:00-03:00","v":""},{"n":149,"c":"Lagoa d'Anta","d":"2027-02-16T19:00:00-03:00","v":""},{"n":150,"c":"São José do Campestre","d":"2027-02-17T12:00:00-03:00","v":""},{"n":151,"c":"Tangará","d":"2027-02-17T19:00:00-03:00","v":""},{"n":152,"c":"Serra Caiada","d":"2027-02-18T12:00:00-03:00","v":""},{"n":153,"c":"Senador Elói de Souza","d":"2027-02-18T19:00:00-03:00","v":""},{"n":154,"c":"Bom Jesus","d":"2027-02-19T12:00:00-03:00","v":""},{"n":155,"c":"Vera Cruz","d":"2027-02-19T19:00:00-03:00","v":""},{"n":156,"c":"Monte Alegre","d":"2027-02-20T12:00:00-03:00","v":""},{"n":157,"c":"São José de Mipibu","d":"2027-02-20T19:00:00-03:00","v":""},{"n":158,"c":"Nísia Floresta","d":"2027-02-21T12:00:00-03:00","v":""},{"n":159,"c":"Santa Maria","d":"2027-02-21T19:00:00-03:00","v":""},{"n":160,"c":"Riachuelo","d":"2027-02-22T12:00:00-03:00","v":""},{"n":161,"c":"Bento Fernandes","d":"2027-02-22T19:00:00-03:00","v":""},{"n":162,"c":"Poço Branco","d":"2027-02-23T12:00:00-03:00","v":""},{"n":163,"c":"Taipu","d":"2027-02-23T19:00:00-03:00","v":""},{"n":164,"c":"Maxaranguape","d":"2027-02-24T12:00:00-03:00","v":""},{"n":165,"c":"Rio do Fogo","d":"2027-02-24T19:00:00-03:00","v":""},{"n":166,"c":"Pureza","d":"2027-02-25T12:00:00-03:00","v":""},{"n":167,"c":"Touros","d":"2027-02-25T19:00:00-03:00","v":""}], LINHAN = Object.fromEntries(LINHA.map(p=>[p.c,p])), LOTA = 44;
 const instaOk = v => /^[a-z0-9._]{1,30}$/.test(v || "");
 function furaFila(base, exp){
@@ -162,10 +273,71 @@ async function inicia(){
     main.innerHTML = `<div class="caixa"><h2>Quase lá</h2><p>Você entrou, mas esta conta ainda não é dona do painel. No Supabase, abra o SQL Editor e rode:</p><div class="aviso">insert into admins(user_id) values ('${esc(session.user.id)}');</div><p>Depois, recarregue esta página.</p><div class="linha"><button class="bt vazio" id="sair">Sair</button></div></div>`;
     $("#sair").onclick = async () => { await sb.auth.signOut(); location.reload(); }; return;
   }
-  $("#abas").hidden = false; contaPendentes(); desenha();
+  const { data: fs, error: ef } = await sb.auth.mfa.listFactors();
+  if (ef) { main.innerHTML = `<div class="caixa"><h2>Não deu para conferir a sua conta</h2><p>${esc(ef.message)}</p><div class="linha"><button class="bt" data-recarrega>Tentar de novo</button><button class="bt vazio" data-sair>Sair</button></div></div>`; return; }
+  const { data: nivel } = await sb.auth.mfa.getAuthenticatorAssuranceLevel();
+  const totp = (fs.totp || [])[0];
+  if (!nivel || nivel.currentLevel !== "aal2") return totp ? pedeCodigo(totp.id) : cadastraCodigo();
+  EM_CODIGO = false;
+  $("#abas").hidden = false; $("#conta").hidden = false; vigia(); contaTudo(); desenha();
 }
-$("#abas").addEventListener("click", e => { const b=e.target.closest("button"); if (!b) return; ABA=b.dataset.aba; document.querySelectorAll("#abas button").forEach(x=>x.setAttribute("aria-pressed", x===b)); desenha(); });
-function desenha(){ if (ABA==="hist") return historias(); if (ABA==="pax") return passageiros(); if (ABA==="fotos") return fotos(); if (ABA==="fila") return fila(); return resumo(); }
+/* ---------- verificação em duas etapas (código do aplicativo autenticador) ---------- */
+const FORM_COD = `<form id="fCod" autocomplete="off"><label class="lb" for="cod">Código de 6 números</label>
+  <input id="cod" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required placeholder="000000">
+  <p class="erro" id="erroCod" role="alert"></p>
+  <div class="linha"><button class="bt verde" id="btCod">Confirmar e entrar</button><button type="button" class="bt vazio" data-sair>Sair</button></div></form>`;
+async function cadastraCodigo(){
+  if (EM_CODIGO) return; EM_CODIGO = true;
+  // apaga cadastros que ficaram pela metade (QR lido mas código nunca confirmado)
+  const { data: fs } = await sb.auth.mfa.listFactors();
+  for (const f of (fs?.all || []).filter(f => f.status !== "verified")) await sb.auth.mfa.unenroll({ factorId: f.id });
+  const { data, error } = await sb.auth.mfa.enroll({ factorType: "totp", friendlyName: "Celular do dono " + new Date().toISOString().slice(0, 16), issuer: "Parada Potiguar" });
+  if (error || !data) { EM_CODIGO = false; main.innerHTML = `<div class="caixa"><h2>Não deu para começar</h2><p>${esc(error ? error.message : "tente de novo")}</p><div class="linha"><button class="bt" data-recarrega>Tentar de novo</button><button class="bt vazio" data-sair>Sair</button></div></div>`; return; }
+  main.innerHTML = `<div class="caixa seg2"><span class="passo">Só na primeira vez · 2 minutos</span><h2>Proteja o painel com o seu celular</h2>
+    <p>Além do link no e-mail, o painel vai pedir um código de 6 números que aparece num aplicativo do seu celular. Assim, mesmo quem descobrir o seu e-mail não consegue entrar.</p>
+    <ol><li>No celular, instale o <b>Google Authenticator</b> (ou o Microsoft Authenticator). É grátis, na Play Store ou na App Store.</li>
+    <li>Abra o app, toque no <b>+</b> e em <b>Ler código QR</b>. Aponte a câmera para o quadrado abaixo.</li>
+    <li>Digite aqui o código de 6 números que apareceu no app.</li></ol>
+    <img class="qr" id="qr" alt="Código QR para ler com o aplicativo autenticador">
+    <details><summary>Está usando o painel no próprio celular?</summary>
+      <p>Toque em <a id="abreApp">abrir no aplicativo</a>. Se não abrir, copie a chave abaixo e cole no app, em "Inserir chave de configuração".</p>
+      <code class="chave" id="chave"></code><button type="button" class="bt vazio mini" id="copiaChave">Copiar a chave</button></details>
+    ${FORM_COD}</div>`;
+  const qr = String(data.totp?.qr_code || ""), uri = String(data.totp?.uri || "");
+  // o Supabase manda o SVG cru no data: (com < e #); codificado, aparece em qualquer navegador
+  const svg = qr.replace(/^(data:image\/svg\+xml(;[^,]*)?,)+/, "");
+  if (qr.startsWith("data:image/svg+xml") && svg.trim().startsWith("<svg")) $("#qr").src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  else if (/^data:image\/(svg\+xml|png)[;,]/.test(qr)) $("#qr").src = qr; else $("#qr").remove();
+  $("#chave").textContent = String(data.totp?.secret || "");
+  if (uri.startsWith("otpauth://")) $("#abreApp").href = uri;
+  $("#copiaChave").onclick = async () => { try { await navigator.clipboard.writeText($("#chave").textContent); toast("Chave copiada"); } catch { toast("Segure em cima da chave para copiar"); } };
+  ligaCodigo(data.id, true);
+}
+function pedeCodigo(factorId){
+  EM_CODIGO = true;
+  main.innerHTML = `<div class="caixa seg2"><h2>Código do celular</h2><p>Abra o aplicativo autenticador no seu celular e digite o código de 6 números da <b>Parada Potiguar</b>. Ele muda a cada 30 segundos.</p>${FORM_COD}
+    <p class="passo-a">Perdeu o celular? No site do Supabase, em Authentication, Users, apague o fator MFA da sua conta e entre de novo para cadastrar outro.</p></div>`;
+  ligaCodigo(factorId, false);
+}
+function ligaCodigo(factorId, primeira){
+  const cod = $("#cod"), erro = $("#erroCod"), bt = $("#btCod"); let tentativas = 0;
+  cod.focus();
+  cod.addEventListener("input", () => { cod.value = cod.value.replace(/\D/g, "").slice(0, 6); erro.textContent = ""; if (cod.value.length === 6) $("#fCod").requestSubmit(); });
+  $("#fCod").addEventListener("submit", async e => { e.preventDefault();
+    if (!/^\d{6}$/.test(cod.value) || bt.disabled) return;
+    bt.disabled = true; bt.textContent = "Conferindo...";
+    const { error } = await sb.auth.mfa.challengeAndVerify({ factorId, code: cod.value });
+    if (error){
+      tentativas++; cod.value = ""; bt.textContent = "Confirmar e entrar";
+      erro.textContent = tentativas >= 3 ? "Código errado de novo. Confira se a hora do celular está no automático e espere o próximo código." : "Código errado ou vencido. Espere o próximo código e tente de novo.";
+      if (tentativas >= 5){ erro.textContent = "Muitas tentativas. Espere 1 minuto."; setTimeout(() => { bt.disabled = false; tentativas = 0; }, 60e3); } else bt.disabled = false;
+      cod.focus(); return;
+    }
+    EM_CODIGO = false; toast(primeira ? "Pronto, painel protegido com o seu celular" : "Bem-vindo de volta"); inicia();
+  });
+}
+$("#abas").addEventListener("click", e => { const b=e.target.closest("button"); if (!b) return; vaiPara(b.dataset.aba); });
+function desenha(){ if (ABA==="inicio" || ABA==="res") return inicio(); if (ABA==="seg") return seguranca(); if (ABA==="hist") return historias(); if (ABA==="pax") return passageiros(); if (ABA==="fotos") return fotos(); if (ABA==="fila") return fila(); return resumo(); }
 
 /* ---------- histórias ---------- */
 async function historias(){
@@ -193,6 +365,7 @@ async function historias(){
   main.innerHTML = h;
 }
 main.addEventListener("click", async e => {
+  const ir = e.target.closest("[data-ir]"); if (ir){ vaiPara(ir.dataset.ir); return; }
   const f = e.target.closest("[data-f]"); if (f){ FILTRO=f.dataset.f; return historias(); }
   const ff = e.target.closest("[data-ff]"); if (ff){ FOTOF=ff.dataset.ff; return fotos(); }
   const b = e.target.closest("[data-acao]"); if (!b) return;
@@ -209,7 +382,7 @@ async function decideHistoria(id, acao, destaque){
   const { data: x, error: e0 } = await sb.from("historias").select("fotos, fotos_publicas, creditos, autoriza").eq("id", id).single(); if (e0) throw e0;
   const fotos = x.fotos || [];
   if (acao === "apagar"){
-    if (!confirm("Apagar esta história e as fotos para sempre? Não dá para desfazer.")) return;
+    if (!(await pergunta("Apagar a história?", "A história e as fotos somem para sempre. Não dá para desfazer.", "Apagar de vez", true))) return;
     if (fotos.length){ await sb.storage.from("enviadas").remove(fotos); await sb.storage.from("aprovadas").remove(fotos); }
     const { error } = await sb.from("historias").delete().eq("id", id); if (error) throw error;
     toast("História apagada"); return historias();
@@ -226,24 +399,40 @@ async function decideHistoria(id, acao, destaque){
   historias();
 }
 /* ---------- passageiros ---------- */
-async function passageiros(){
-  const { data, error } = await sb.from("passagens").select("id,criado_em,conferido_em,cidade,nome,valor,visual,poltrona,situacao,instagram,foto,foto_situacao").in("situacao",["confirmado","oculto"]).order("conferido_em",{ascending:true}).limit(5000);
+async function passageiros(recarrega = true){
+  const { data, error } = (recarrega || !PAXC) ? await sb.from("passagens").select("id,criado_em,conferido_em,cidade,nome,valor,visual,poltrona,situacao,instagram,foto,foto_situacao").in("situacao",["confirmado","oculto"]).order("conferido_em",{ascending:true}).limit(5000) : { data: PAXC, error: null };
+  if (!error) PAXC = data;
   if (error) { main.innerHTML = `<div class="caixa">${esc(error.message)}</div>`; return; }
   const cidades = [...new Set(data.map(x=>x.cidade))].sort((a,b)=>a.localeCompare(b,"pt"));
   if (!CIDADE || !cidades.includes(CIDADE)) CIDADE = cidades[0] || "";
-  const lista = data.filter(x=>x.cidade===CIDADE).sort((a,b)=>(a.poltrona||999)-(b.poltrona||999));
-  const vis = lista.filter(x=>x.situacao==="confirmado"), tot = vis.reduce((s,x)=>s+Number(x.valor),0);
+  const daCidade = data.filter(x=>x.cidade===CIDADE).sort((a,b)=>(a.poltrona||999)-(b.poltrona||999));
+  const termo = BUSCA.trim().toLowerCase().replace(/^@/, "");
+  const lista = termo ? data.filter(x => (x.nome||"").toLowerCase().includes(termo) || (x.instagram||"").includes(termo)).slice(0, 100) : daCidade;
+  const vis = daCidade.filter(x=>x.situacao==="confirmado"), tot = vis.reduce((s,x)=>s+Number(x.valor),0);
   main.innerHTML = !cidades.length ? `<div class="caixa"><p class="vazio">Ninguém embarcou ainda. Quando um Pix cair, o passageiro aparece aqui sozinho.</p></div>` :
    `<div class="caixa"><label class="lb" for="selCid">Cidade</label><select id="selCid">${cidades.map(c=>`<option${c===CIDADE?" selected":""}>${esc(c)}</option>`).join("")}</select>
-    <div class="nums" style="margin-top:12px"><div><b>${vis.length}</b><small>passageiros</small></div><div><b>${brl(tot)}</b><small>arrecadado</small></div><div><b>${lista.length-vis.length}</b><small>escondidos</small></div></div>
-    <div class="linha"><button class="bt" id="copiaLista">Copiar lista pro fim do vídeo</button></div></div>
-    <div class="caixa">${lista.map(x=>`<div class="pax${x.situacao==="oculto"?" oculto":""}" data-id="${x.id}"><span class="pt">${x.poltrona?String(x.poltrona).padStart(2,"0"):"--"}</span>${bonecoSVG(x.visual,x.nome)}<span class="nm">${esc(x.nome)}${instaOk(x.instagram)?` <a class="ig2" href="https://www.instagram.com/${x.instagram}/" target="_blank" rel="noopener">@${esc(x.instagram)}</a>`:""}<small>${brl(x.valor)} · ${dt(x.conferido_em||x.criado_em)}${x.foto_situacao?` · foto ${x.foto_situacao}`:""}</small></span><span class="acoes">${x.situacao==="oculto"?`<button class="bt vazio mini" data-acao="confirmado">Mostrar</button>`:`<button class="bt vazio mini" data-acao="oculto">Esconder</button>`}<button class="bt perigo mini" data-acao="apagar">Apagar</button></span></div>`).join("")}</div>`;
-  $("#selCid")?.addEventListener("change", e => { CIDADE = e.target.value; passageiros(); });
-  $("#copiaLista")?.addEventListener("click", async () => { const t = vis.map(x=>x.nome).join("\n"); try { await navigator.clipboard.writeText(t); toast(`${vis.length} nomes copiados`); } catch { prompt("Copie a lista:", t); } });
+    <div class="nums" style="margin-top:12px"><div><b>${vis.length}</b><small>passageiros</small></div><div><b>${brl(tot)}</b><small>arrecadado</small></div><div><b>${daCidade.length-vis.length}</b><small>escondidos</small></div></div>
+    <div class="linha"><button class="bt" id="copiaLista">Copiar lista pro fim do vídeo</button><button class="bt vazio" id="baixaLista">Baixar planilha</button></div>
+    <input type="search" class="busca" id="busca" placeholder="Procurar nome ou @ em todas as cidades" value="${esc(BUSCA)}" aria-label="Procurar passageiro"></div>
+    ${termo ? `<p class="atual" style="text-align:left;margin:0 0 8px">${lista.length ? `${lista.length} encontrado${lista.length>1?"s":""} para "${esc(BUSCA.trim())}"` : `Ninguém com "${esc(BUSCA.trim())}"`}</p>` : ""}
+    <div class="caixa">${lista.map(x=>`<div class="pax${x.situacao==="oculto"?" oculto":""}" data-id="${x.id}"><span class="pt">${x.poltrona?String(x.poltrona).padStart(2,"0"):"--"}</span>${bonecoSVG(x.visual,x.nome)}<span class="nm">${esc(x.nome)}${instaOk(x.instagram)?` <a class="ig2" href="https://www.instagram.com/${x.instagram}/" target="_blank" rel="noopener">@${esc(x.instagram)}</a>`:""}<small>${termo?esc(x.cidade)+" · ":""}${brl(x.valor)} · ${dt(x.conferido_em||x.criado_em)}${x.foto_situacao?` · foto ${x.foto_situacao}`:""}</small></span><span class="acoes">${x.situacao==="oculto"?`<button class="bt vazio mini" data-acao="confirmado">Mostrar</button>`:`<button class="bt vazio mini" data-acao="oculto">Esconder</button>`}<button class="bt perigo mini" data-acao="apagar">Apagar</button></span></div>`).join("")}</div>`;
+  $("#selCid")?.addEventListener("change", e => { CIDADE = e.target.value; BUSCA = ""; passageiros(false); });
+  const bu = $("#busca"); if (bu){ if (BUSCA) { bu.focus(); bu.setSelectionRange(bu.value.length, bu.value.length); }
+    bu.addEventListener("input", () => { clearTimeout(bu._t); bu._t = setTimeout(() => { BUSCA = bu.value; passageiros(false); }, 250); }); }
+  $("#baixaLista")?.addEventListener("click", () => {
+    // planilha da cidade (separada por ponto e vírgula, abre no Excel); nada que comece com = + - @ vira fórmula
+    const cel = v => { let t = String(v ?? ""); if (/^[=+\-@\t\r]/.test(t)) t = "'" + t; return /[";\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
+    const linhas = [["Poltrona","Nome","Instagram","Valor","Pago em","No site"]].concat(daCidade.map(x => [x.poltrona||"", x.nome, x.instagram ? "@"+x.instagram : "", String(Number(x.valor).toFixed(2)).replace(".",","), x.conferido_em ? new Date(x.conferido_em).toLocaleString("pt-BR") : "", x.situacao==="oculto" ? "escondido" : "sim"]));
+    const blob = new Blob(["\ufeff" + linhas.map(l => l.map(cel).join(";")).join("\r\n")], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+    a.download = "passageiros-" + CIDADE.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".csv";
+    document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); toast("Planilha baixada");
+  });
+  $("#copiaLista")?.addEventListener("click", async () => { const t = vis.map(x=>x.nome).join("\n"); try { await navigator.clipboard.writeText(t); toast(`${vis.length} nomes copiados`); } catch { toast("Não deu para copiar. Use a planilha."); } });
 }
 async function decidePassagem(id, acao){
   if (acao === "apagar"){
-    if (!confirm("Apagar este passageiro do banco para sempre? O Pix continua registrado no Mercado Pago.")) return;
+    if (!(await pergunta("Apagar o passageiro?", "O nome sai do ônibus e do banco para sempre. O Pix continua registrado no Mercado Pago.", "Apagar", true))) return;
     const { data: fx } = await sb.from("passagens").select("foto").eq("id", id).single();
     if (fx && fx.foto){ await sb.storage.from("enviadas").remove([fx.foto]); await sb.storage.from("aprovadas").remove([fx.foto]); }
     const { error } = await sb.from("passagens").delete().eq("id", id); if (error) throw error;
@@ -323,17 +512,64 @@ async function fila(){
 async function decideFila(cidade, acao, semana){
   if (acao === "furar"){
     if (!LINHAN[cidade] || !/^\d{4}-\d\d-\d\d$/.test(semana||"")) throw new Error("dados esquisitos");
-    if (!confirm(`${cidade} fura a fila e vira a primeira parada da semana de ${diaMes(semana)}. As cidades da frente andam um horário. Confirmar?`)) return;
+    if (!(await pergunta(`${cidade} fura a fila?`, `${cidade} vira a primeira parada da semana de ${diaMes(semana)}. As cidades da frente andam um horário e o site muda na hora.`, "Furar a fila"))) return;
     const { error } = await sb.from("expressos").insert({ cidade, semana }); if (error) throw error;
     toast(`${cidade} furou a fila`);
   } else if (acao === "desfazer"){
-    if (!confirm(`Desfazer o fura-fila de ${cidade}? A cidade volta para o lugar dela na rota.`)) return;
+    if (!(await pergunta("Desfazer o fura-fila?", `${cidade} volta para o lugar dela na rota.`, "Desfazer", true))) return;
     const { error } = await sb.from("expressos").delete().eq("cidade", cidade); if (error) throw error;
     toast("Desfeito");
   }
   fila();
 }
 
+/* ---------- início ---------- */
+async function inicio(){
+  const hora = new Date(new Date().toLocaleString("en-US", {timeZone:"America/Sao_Paulo"})).getHours();
+  const oi = hora < 5 ? "Boa noite" : hora < 12 ? "Bom dia" : hora < 18 ? "Boa tarde" : "Boa noite";
+  const [pg, ag, ct] = await Promise.all([
+    sb.from("passagens").select("cidade,valor,nome,visual,instagram,conferido_em").eq("situacao","confirmado").order("conferido_em",{ascending:false}).limit(10000),
+    sb.from("passagens").select("id",{count:"exact",head:true}).eq("situacao","aguardando"),
+    contaTudo()]);
+  if (pg.error){ main.innerHTML = `<div class="caixa"><h2>Não deu para carregar</h2><p>${esc(pg.error.message)}</p></div>`; return; }
+  const l = pg.data || [], tot = l.reduce((s,x)=>s+Number(x.valor),0), por = {};
+  l.forEach(x => { por[x.cidade] = (por[x.cidade] || 0) + 1; });
+  const exp = ct ? ct.exp : [], rota = furaFila(LINHA, exp), agora = Date.now();
+  const prox = rota.find(p => !p.v && new Date(p.d).getTime() > agora - 3 * 3600e3);
+  const lot = ct ? podemFurar(ct.cont, exp).length : 0, s = n => n > 1 ? "s" : "";
+  const pend = [];
+  if (ct && ct.hist) pend.push(`<button type="button" class="pend" data-ir="hist"><b>${ct.hist}</b> história${s(ct.hist)} nova${s(ct.hist)} para ler</button>`);
+  if (ct && ct.fotos) pend.push(`<button type="button" class="pend" data-ir="fotos"><b>${ct.fotos}</b> foto${s(ct.fotos)} de passageiro para conferir</button>`);
+  if (lot) pend.push(`<button type="button" class="pend" data-ir="fila"><b>${lot}</b> cidade${s(lot)} lot${lot>1?"aram":"ou"} e pode${lot>1?"m":""} furar a fila</button>`);
+  const quando = iso => new Date(iso).toLocaleString("pt-BR", {weekday:"long", day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit", timeZone:"America/Sao_Paulo"});
+  const perto = Object.entries(por).filter(([c]) => LINHAN[c] && !LINHAN[c].v).sort((a,b) => b[1]-a[1]).slice(0, 8);
+  main.innerHTML = `<div class="ola"><h2>${oi}!</h2><p>${pend.length ? "Tem coisa esperando por você:" : "Nada esperando por você agora."}</p>${pend.length ? `<div class="pends">${pend.join("")}</div>` : `<span class="tudoem">Tudo em dia</span>`}</div>
+   <div class="kpis"><div><small>Arrecadado</small><b>${brl(tot)}</b></div><div><small>Passagens pagas</small><b>${l.length}</b></div>
+     <div><small>Cidades com passageiro</small><b>${Object.keys(por).length}</b><span>de 167</span></div><div><small>Pix gerados sem pagar</small><b>${ag.count || 0}</b><span>somem em 7 dias</span></div></div>
+   <div class="grade2">
+   <div class="caixa"><span class="lb">Próxima parada</span>${prox ? `<h2 class="prox">${esc(prox.c)}${prox.fura ? ` <em>furou a fila</em>` : ""}</h2><p>${esc(quando(prox.d))}<br>Parada ${LINHAN[prox.c].n} de 167 · ${por[prox.c] || 0} passageiro${s(por[prox.c] || 0)} no ônibus</p>` : `<p>A linha já passou por todas as cidades.</p>`}</div>
+   <div class="caixa"><h2>Mais perto de lotar</h2><p class="vazio">${LOTA} passageiros lotam o ônibus.</p>${perto.length ? `<div class="metros">${perto.map(([c,n]) => `<div class="metro" title="${esc(c)}: ${n} de ${LOTA} passageiros"><span class="c">${esc(c)}</span><span class="tr"><i style="width:${Math.min(100, Math.round(n / LOTA * 100))}%"></i></span><span class="v">${n} de ${LOTA}${n >= LOTA ? "<em>lotou</em>" : ""}</span></div>`).join("")}</div>` : `<p>Ainda sem passageiros.</p>`}</div>
+   </div>
+   <div class="caixa" style="margin-top:14px"><h2>Últimos que embarcaram</h2>${l.length ? l.slice(0, 6).map(x => `<div class="ult">${bonecoSVG(x.visual, x.nome)}<span><b>${esc(x.nome)}</b><small>${esc(x.cidade)}${instaOk(x.instagram) ? " · @" + esc(x.instagram) : ""}</small></span><span class="r">${brl(x.valor)}<br><small>${dt(x.conferido_em)}</small></span></div>`).join("") : `<p class="vazio">Quando um Pix cair, o passageiro aparece aqui sozinho.</p>`}</div>
+   <p class="atual">Atualizado às ${new Date().toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"})} · <button type="button" data-ir="inicio">Atualizar</button> · <a href="./" target="_blank" rel="noopener">Ver o site</a></p>`;
+}
+/* ---------- segurança ---------- */
+const mascara = e => { const [u, d] = String(e || "").split("@"); return d ? u.slice(0, 2) + "•••@" + d : ""; };
+async function seguranca(){
+  const [{ data: fs }, { data: ud }, reg] = await Promise.all([sb.auth.mfa.listFactors(), sb.auth.getUser(), sb.from("registro").select("quando,quem,resumo").order("quando",{ascending:false}).limit(100)]);
+  const eu = ud && ud.user ? ud.user.id : "", f = ((fs && fs.totp) || [])[0];
+  const hist = reg.error ? `<p class="vazio">O histórico aparece depois da atualização do banco.</p>` : !reg.data.length ? `<p class="vazio">Nada feito pelo painel ainda.</p>` :
+    reg.data.map(r => `<div class="reg${r.quem && r.quem !== eu ? " outra" : ""}"><time>${dt(r.quando)}</time><span>${esc(r.resumo)}${r.quem && r.quem !== eu ? `<br><b>Feito por outra conta. Se não foi você, use "Sair de todos os aparelhos".</b>` : ""}</span></div>`).join("");
+  main.innerHTML = `<div class="grade2"><div class="caixa"><h2>Sua conta</h2>
+    <div class="segl"><i>✓</i><div><b>Código do celular ligado</b><small>Verificação em duas etapas${f ? ` · desde ${dt(f.created_at)}` : ""}</small></div></div>
+    <div class="segl"><i>✓</i><div><b>Só o seu e-mail entra</b><small>${esc(mascara(ud && ud.user && ud.user.email))} · ninguém cria conta pelo site</small></div></div>
+    <div class="segl"><i>✓</i><div><b>Sai sozinho depois de 20 minutos parado</b><small>Se esquecer o painel aberto, ninguém usa</small></div></div>
+    <div class="segl"><i>✓</i><div><b>O banco confere tudo</b><small>Sem o código do celular, o banco não mostra nem deixa mexer em nada</small></div></div>
+    <div class="linha"><button type="button" class="bt tinta" id="sairTodos">Sair de todos os aparelhos</button></div>
+    <p class="passo-a">Use se perdeu o celular ou entrou num computador que não é seu. Depois, cada aparelho precisa do e-mail e do código de novo.</p></div>
+    <div class="caixa"><h2>Histórico do painel</h2><p class="vazio">Tudo o que é feito aqui fica registrado, e ninguém consegue apagar. Não guarda nome de passageiro.</p>${hist}</div></div>`;
+  $("#sairTodos").onclick = async () => { if (await pergunta("Sair de todos os aparelhos?", "O painel fecha neste e em qualquer outro aparelho onde você entrou.", "Sair de todos")) sair(true); };
+}
 /* ---------- resumo ---------- */
 async function resumo(){
   const { data } = await sb.from("passagens").select("cidade,valor,situacao,conferido_em").eq("situacao","confirmado").limit(10000);
@@ -346,8 +582,9 @@ async function resumo(){
    <div class="linha"><button class="bt vazio" id="sair" style="color:var(--e);box-shadow:inset 0 0 0 2px rgba(255,241,232,.3)">Sair do painel</button></div>`;
   $("#sair").onclick = async () => { await sb.auth.signOut(); location.reload(); };
 }
-sb.auth.onAuthStateChange((ev) => { if (ev === "SIGNED_IN") inicia(); });
-inicia();
+let INI = null; const iniciaUma = () => INI || (INI = inicia().finally(() => { INI = null; }));
+sb.auth.onAuthStateChange((ev) => { if (ev === "SIGNED_IN" && !EM_CODIGO && $("#abas").hidden) setTimeout(iniciaUma, 0); if (ev === "SIGNED_OUT" && !$("#abas").hidden) location.replace(location.pathname); });
+iniciaUma();
 </script>
 </body>
 </html>
