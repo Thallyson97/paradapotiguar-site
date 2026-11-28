@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-sZkcLxuyvOflEk8OYAPJnIMuaAIarHv94KCiqnFqZnE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co wss://ikrfrftwfofmucrkbalu.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Painel · Linha 167</title>
+<style>
+@font-face{font-family:Bric;src:url(assets/BricolageGrotesque-Variable.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Mono;src:url(assets/PlexMono-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Mono;src:url(assets/PlexMono-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--n:#13294B;--n2:#0B1A31;--sol:#FFC845;--amar:#FFC21A;--e:#FFF1E8;--placa:#1D5BA6;--cam:#D8452B;--ok:#2A9D78}
+*{box-sizing:border-box}
+body{margin:0;background:var(--n2);color:var(--e);font:500 16px/1.45 Bric,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+header{position:sticky;top:0;z-index:5;background:var(--n2);padding:14px 16px 0;border-bottom:1px solid rgba(255,241,232,.1)}
+header h1{margin:0 0 10px;font:300 24px Bric;letter-spacing:-.02em}header h1 b{font-weight:800;background:var(--amar);color:var(--n);padding:0 6px}
+nav{display:flex;gap:6px;overflow:hidden}
+nav button{flex:1;min-height:44px;border:0;border-radius:12px 12px 0 0;background:rgba(255,241,232,.07);color:var(--e);font:700 14.5px Bric;cursor:pointer}
+nav button[aria-pressed=true]{background:var(--e);color:var(--n)}
+nav button i{font-style:normal;display:inline-block;min-width:20px;margin-left:4px;padding:0 6px;border-radius:99px;background:var(--cam);color:#fff;font:700 12px Mono}
+main{max-width:720px;margin:0 auto;padding:16px}
+.caixa{background:var(--e);color:var(--n);border-radius:18px;padding:16px;margin-bottom:14px}
+.caixa h2{margin:0 0 8px;font:800 20px Bric}
+.lb{font:700 10.5px Mono;letter-spacing:.12em;color:#6b7890;text-transform:uppercase}
+input,textarea,select{width:100%;font:500 16px Bric;color:var(--n);background:#fff;border:2px solid rgba(19,41,75,.18);border-radius:12px;padding:11px 12px}
+textarea{min-height:84px;resize:vertical}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 16px;border:0;border-radius:99px;font:700 15px Bric;cursor:pointer;background:var(--amar);color:var(--n)}
+.bt.tinta{background:var(--n);color:var(--e)}.bt.vazio{background:transparent;box-shadow:inset 0 0 0 2px rgba(19,41,75,.25);color:var(--n)}.bt.verde{background:var(--ok);color:#fff}.bt.perigo{background:transparent;color:#B3261E;box-shadow:inset 0 0 0 2px rgba(179,38,30,.35)}
+.bt:disabled{opacity:.5}
+.linha{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.hist .cab{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.hist .cab b{font:800 18px Bric}.hist .cab span{font:600 12px Mono;color:#6b7890}
+.hist dl{margin:10px 0;display:grid;gap:8px}.hist dt{font:700 10.5px Mono;letter-spacing:.1em;color:var(--placa);text-transform:uppercase}.hist dd{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+.fotos a{display:block}.fotos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#dde5ef}
+.aviso{font:600 13px/1.4 Mono;background:#FFE7A3;color:var(--n);border-radius:10px;padding:8px 10px;margin:8px 0}
+.pax .acoes{display:flex;flex-direction:column;gap:6px}.pax{display:grid;grid-template-columns:34px 44px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #E6ECF4}
+.pax svg{width:44px;height:44px;border-radius:10px;background:#BFE0F7}
+.pax .pt{font:700 14px Mono;color:var(--placa)}.pax .nm{font:700 16px Bric;overflow-wrap:anywhere}.pax .nm small{display:block;font:500 12px Mono;color:#6b7890}
+.pax.oculto .nm{text-decoration:line-through;opacity:.5}
+.mini{min-height:36px;padding:0 12px;font-size:13.5px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.nums div{background:#fff;border-radius:14px;padding:10px}.nums b{display:block;font:800 22px Bric}.nums small{font:600 11px Mono;color:#6b7890}
+.vazio{color:#6b7890}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(120px);background:var(--amar);color:var(--n);font:700 15px Bric;padding:12px 18px;border-radius:99px;transition:transform .3s;z-index:9}
+.toast.on{transform:translateX(-50%)}
+.filtro{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.filtro button{min-height:36px;padding:0 12px;border-radius:99px;border:0;background:rgba(255,241,232,.1);color:var(--e);font:700 13.5px Bric;cursor:pointer}
+.filtro button[aria-pressed=true]{background:var(--amar);color:var(--n)}
+</style>
+</head>
+<body>
+<header><h1>Painel da <b>Linha 167</b></h1><nav id="abas" hidden>
+  <button type="button" data-aba="hist" aria-pressed="true">Histórias <i id="nHist" hidden></i></button>
+  <button type="button" data-aba="pax" aria-pressed="false">Passageiros</button>
+  <button type="button" data-aba="res" aria-pressed="false">Resumo</button>
+</nav></header>
+<main id="main"><div class="caixa"><p class="vazio">Carregando...</p></div></main>
+<div class="toast" id="toast"></div>
+<script src="assets/supabase-2.119.2.js"></script>
+<script>
+if (window.top !== window.self) { document.documentElement.innerHTML = ""; throw new Error("painel fora do site"); }
+const URL_ = "https://ikrfrftwfofmucrkbalu.supabase.co", KEY = "sb_publishable_NO7SPnTYTXC_2pD1uL3V1A_AzuDqy9b";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const toast = t => { const e=$("#toast"); e.textContent=t; e.classList.add("on"); clearTimeout(e._t); e._t=setTimeout(()=>e.classList.remove("on"),2600); };
+const brl = v => "R$ " + Number(v).toFixed(2).replace(".",",");
+const dt = iso => new Date(iso).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+const hashTxt = s => { let h=2166136261; for (const ch of String(s)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619)>>>0; } return h; };
+const CHAPEUS = [["cabelo","Cabelo"],["couro","Chapéu de couro"],["palha","Chapéu de palha"],["bone","Boné"],["cacheado","Cacheado"],["coque","Coque"],["lenco","Lenço"]];
+const PELES = ["#F6D3AE","#E7B48B","#CF9468","#AF7550","#8E5A3B","#6E432A"];
+const CAMISAS = ["#E8553D","#1D5BA6","#2E9D6B","#FFC21A","#8E5BB5","#FFF1E8"];
+const CABELOS = ["#4A2E1A","#3A2416","#24170F","#1E140E","#151010","#0F0B0A"];
+function parseVis(v, nome=""){
+  const m = /^([a-z]{2,9})\.([0-5])\.([0-5])$/.exec(v||"");
+  if (m && CHAPEUS.some(c=>c[0]===m[1])) return {c:m[1], p:+m[2], k:+m[3]};
+  const h = hashTxt(nome); return {c:CHAPEUS[h%7][0], p:(h>>>4)%6, k:(h>>>8)%6};
+}
+// boneco numa caixa 36x36 (ombros, rosto e o que vai na cabeça)
+function boneco(v, nome="", x=0, y=0, s=1){
+  const {c,p,k} = parseVis(v,nome), pele=PELES[p], cab=CABELOS[p], cam=CAMISAS[k], cam2=CAMISAS[(k+2)%6];
+  const cabelo = `<path d="M10.6 16Q10.2 6.5 18 6.5T25.4 16Q24 10.8 18 10.6T10.6 16Z" fill="${cab}"/>`;
+  const T = {
+    cabelo,
+    couro: `<path d="M11.4 11.6Q11.6 3.6 18 3.6T24.6 11.6Z" fill="#8A5528"/><path d="M4.5 11.6Q18 7 31.5 11.6Q30 14 18 13.3T4.5 11.6Z" fill="#6E3F1C"/><path d="M12.6 9.6Q18 7.8 23.4 9.6" stroke="#C9934F" stroke-width="1.1" fill="none"/><circle cx="18" cy="6.4" r="1.2" fill="#E9C46A"/>`,
+    palha: `<path d="M3.8 12Q18 8 32.2 12Q30.5 14.2 18 13.6T3.8 12Z" fill="#D9B45A"/><path d="M12 11.4Q12.3 4.4 18 4.4T24 11.4Z" fill="#EBCB78"/><rect x="12.1" y="9" width="11.8" height="2.2" fill="#B8482B"/>`,
+    bone: cabelo + `<path d="M10.8 12.5Q10.8 5.4 18 5.4T25.2 12.5Z" fill="${cam2}"/><path d="M23.6 11.6Q29.5 11 31.6 12.8L24.4 13.4Z" fill="${cam2}"/>`,
+    cacheado: `<g fill="${cab}"><circle cx="11.2" cy="14.5" r="3.6"/><circle cx="12" cy="9.6" r="3.8"/><circle cx="15.6" cy="6.6" r="3.8"/><circle cx="20.4" cy="6.6" r="3.8"/><circle cx="24" cy="9.6" r="3.8"/><circle cx="24.8" cy="14.5" r="3.6"/></g>`,
+    coque: `<circle cx="18" cy="4.6" r="3.4" fill="${cab}"/>` + cabelo,
+    lenco: `<path d="M10.4 15.6Q10 5.6 18 5.6T25.6 15.6Q24 10.6 18 10.4T10.4 15.6Z" fill="#E8553D"/><g fill="#FFF1E8"><circle cx="14.5" cy="8.6" r=".9"/><circle cx="18" cy="7.4" r=".9"/><circle cx="21.5" cy="8.6" r=".9"/></g><path d="M25 13.5l3 3.5-3.6.6z" fill="#E8553D"/>`
+  };
+  const gola = k===5 ? `<path d="M4.5 36Q5 25.4 18 25.4T31.5 36Z" fill="none" stroke="#d9c9bd" stroke-width=".8"/>` : "";
+  return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M4.5 36Q5 25.4 18 25.4T31.5 36Z" fill="${cam}"/>${gola}<rect x="15.6" y="19.5" width="4.8" height="6.4" rx="1.5" fill="${pele}"/><circle cx="18" cy="15.4" r="7.2" fill="${pele}"/><g fill="#fff"><ellipse cx="15.3" cy="15.6" rx="1.55" ry="1.75"/><ellipse cx="20.7" cy="15.6" rx="1.55" ry="1.75"/></g><g fill="#1d1d1d"><circle cx="15.5" cy="15.9" r=".95"/><circle cx="20.5" cy="15.9" r=".95"/></g><path d="M15.7 18.3q2.3 2.6 4.6 0z" fill="#fff" stroke="#3a1d12" stroke-width=".7" stroke-linejoin="round"/>${T[c]||cabelo}</g>`;
+}
+const bonecoSVG = (v, nome="", cls="") => `<svg class="${cls}" viewBox="0 0 36 36" aria-hidden="true">${boneco(v,nome)}</svg>`;
+
+const main = $("#main");
+if (!URL_ || !KEY) { main.innerHTML = `<div class="caixa"><h2>Falta ligar o banco</h2><p>Coloque a URL e a chave pública do Supabase no config.json e rode o build.py.</p></div>`; throw new Error("sem config"); }
+const sb = supabase.createClient(URL_, KEY);
+
+async function entrar(){
+  main.innerHTML = `<div class="caixa"><h2>Entrar</h2><p>Digite o seu e-mail. Chega um link de acesso, é só tocar nele neste mesmo aparelho.</p><form id="fLogin"><input type="email" id="email" required autocomplete="email" placeholder="seu e-mail"><div class="linha"><button class="bt">Mandar link de acesso</button></div></form></div>`;
+  $("#fLogin").addEventListener("submit", async e => { e.preventDefault();
+    const { error } = await sb.auth.signInWithOtp({ email: $("#email").value.trim(), options: { shouldCreateUser: false, emailRedirectTo: location.href.split("#")[0] } });
+    // a resposta é sempre a mesma, para ninguém descobrir quais e-mails são de administrador
+    const espera = error && /rate|limit|second|segundo/i.test(error.message || "");
+    main.innerHTML = espera ? `<div class="caixa"><h2>Espere um pouco</h2><p>Muitos pedidos seguidos. Tente de novo daqui a alguns minutos.</p></div>` : `<div class="caixa"><h2>Confere o e-mail</h2><p>Se esse e-mail for de um administrador, o link de acesso chega em instantes. Abra pelo celular ou computador onde quer usar o painel.</p></div>`; });
+}
+let ABA = "hist", FILTRO = "novo", CIDADE = "";
+async function inicia(){
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) return entrar();
+  const { data: adm } = await sb.from("admins").select("user_id");
+  if (!adm || !adm.length){
+    main.innerHTML = `<div class="caixa"><h2>Quase lá</h2><p>Você entrou, mas esta conta ainda não é dona do painel. No Supabase, abra o SQL Editor e rode:</p><div class="aviso">insert into admins(user_id) values ('${esc(session.user.id)}');</div><p>Depois, recarregue esta página.</p><div class="linha"><button class="bt vazio" id="sair">Sair</button></div></div>`;
+    $("#sair").onclick = async () => { await sb.auth.signOut(); location.reload(); }; return;
+  }
+  $("#abas").hidden = false; desenha();
+}
+$("#abas").addEventListener("click", e => { const b=e.target.closest("button"); if (!b) return; ABA=b.dataset.aba; document.querySelectorAll("#abas button").forEach(x=>x.setAttribute("aria-pressed", x===b)); desenha(); });
+function desenha(){ if (ABA==="hist") return historias(); if (ABA==="pax") return passageiros(); return resumo(); }
+
+/* ---------- histórias ---------- */
+async function historias(){
+  const { count } = await sb.from("historias").select("id",{count:"exact",head:true}).eq("situacao","novo");
+  const n=$("#nHist"); n.hidden=!count; n.textContent=count||"";
+  const { data, error } = await sb.from("historias").select("*").eq("situacao", FILTRO).order("criado_em", {ascending: FILTRO!=="novo"}).limit(60);
+  const filtros = [["novo","Novas"],["aprovado","No mural"],["usado","Usadas no vídeo"],["recusado","Guardadas"]];
+  let h = `<div class="filtro">${filtros.map(([k,t])=>`<button type="button" data-f="${k}" aria-pressed="${k===FILTRO}">${t}</button>`).join("")}</div>`;
+  if (error) h += `<div class="caixa">${esc(error.message)}</div>`;
+  else if (!data.length) h += `<div class="caixa"><p class="vazio">${FILTRO==="novo"?"Nenhuma história nova. Quando alguém mandar, aparece aqui.":"Nada aqui ainda."}</p></div>`;
+  else for (const x of data){
+    let fotos = "";
+    if (x.fotos?.length){
+      const { data: urls } = await sb.storage.from("enviadas").createSignedUrls(x.fotos, 3600);
+      fotos = `<div class="fotos">${(urls||[]).map((u,i)=>u.signedUrl?`<figure><a href="${esc(u.signedUrl)}" target="_blank" rel="noopener"><img src="${esc(u.signedUrl)}" alt=""></a><figcaption>Foto: ${esc((x.creditos||[])[i]||"sem crédito")}</figcaption></figure>`:"").join("")}</div>` + (x.autoriza ? "" : `<div class="aviso">Sem autorização para usar as fotos: elas não vão para o mural.</div>`);
+    }
+    const campos = [["Apelido da cidade",x.apelido],["Lugar conhecido",x.lugar],["Comida, festa ou tradição",x.comida],["História",x.historia]].filter(c=>c[1]);
+    const sugestao = x.destaque || (x.historia || x.lugar || x.comida || x.apelido || "").slice(0,280);
+    h += `<div class="caixa hist" data-id="${x.id}"><div class="cab"><b>${esc(x.cidade)}</b><span>${x.parada?`parada ${x.parada} · `:""}${dt(x.criado_em)}</span></div>
+      <div class="lb" style="margin-top:4px">Quem mandou: ${esc(x.nome||"sem nome")}</div>
+      <dl>${campos.map(([t,v])=>`<div><dt>${t}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>${fotos}
+      <label class="lb" for="d${x.id}">Frase que aparece no mural do site</label><textarea id="d${x.id}" maxlength="280">${esc(sugestao)}</textarea>
+      <div class="linha"><button class="bt verde" data-acao="aprovado">Mostrar no mural</button><button class="bt tinta" data-acao="usado">Usei no vídeo</button><button class="bt vazio" data-acao="recusado">Guardar sem mostrar</button><button class="bt perigo" data-acao="apagar">Apagar de vez</button></div></div>`;
+  }
+  main.innerHTML = h;
+}
+main.addEventListener("click", async e => {
+  const f = e.target.closest("[data-f]"); if (f){ FILTRO=f.dataset.f; return historias(); }
+  const b = e.target.closest("[data-acao]"); if (!b) return;
+  const card = b.closest("[data-id]"), id = card.dataset.id; b.disabled = true;
+  try {
+    if (card.classList.contains("hist")) await decideHistoria(id, b.dataset.acao, card.querySelector("textarea").value.trim());
+    else await decidePassagem(id, b.dataset.acao);
+    b.disabled = false;
+  } catch (err) { toast("Não deu: " + (err.message||err)); b.disabled = false; }
+});
+async function decideHistoria(id, acao, destaque){
+  const { data: x, error: e0 } = await sb.from("historias").select("fotos, fotos_publicas, creditos, autoriza").eq("id", id).single(); if (e0) throw e0;
+  const fotos = x.fotos || [];
+  if (acao === "apagar"){
+    if (!confirm("Apagar esta história e as fotos para sempre? Não dá para desfazer.")) return;
+    if (fotos.length){ await sb.storage.from("enviadas").remove(fotos); await sb.storage.from("aprovadas").remove(fotos); }
+    const { error } = await sb.from("historias").delete().eq("id", id); if (error) throw error;
+    toast("História apagada"); return historias();
+  }
+  let publicas = [], creditosPub = [];
+  if ((acao==="aprovado"||acao==="usado") && x.autoriza) for (const path of fotos){
+    const { data: blob, error } = await sb.storage.from("enviadas").download(path); if (error) throw error;
+    const up = await sb.storage.from("aprovadas").upload(path, blob, { upsert: true, contentType: "image/jpeg" }); if (up.error) throw up.error;
+    publicas.push(path); creditosPub.push((x.creditos||[])[fotos.indexOf(path)] || "");
+  }
+  if (acao==="recusado" && (x.fotos_publicas||[]).length) await sb.storage.from("aprovadas").remove(x.fotos_publicas);
+  const { error } = await sb.from("historias").update({ situacao: acao, destaque: destaque || null, fotos_publicas: publicas, creditos_publicos: creditosPub }).eq("id", id); if (error) throw error;
+  toast(acao==="aprovado" ? "Foi para o mural do site" : acao==="usado" ? "Marcada como usada no vídeo" : "Guardada sem mostrar");
+  historias();
+}
+/* ---------- passageiros ---------- */
+async function passageiros(){
+  const { data, error } = await sb.from("passagens").select("id,criado_em,conferido_em,cidade,nome,valor,visual,poltrona,situacao").in("situacao",["confirmado","oculto"]).order("conferido_em",{ascending:true}).limit(5000);
+  if (error) { main.innerHTML = `<div class="caixa">${esc(error.message)}</div>`; return; }
+  const cidades = [...new Set(data.map(x=>x.cidade))].sort((a,b)=>a.localeCompare(b,"pt"));
+  if (!CIDADE || !cidades.includes(CIDADE)) CIDADE = cidades[0] || "";
+  const lista = data.filter(x=>x.cidade===CIDADE).sort((a,b)=>(a.poltrona||999)-(b.poltrona||999));
+  const vis = lista.filter(x=>x.situacao==="confirmado"), tot = vis.reduce((s,x)=>s+Number(x.valor),0);
+  main.innerHTML = !cidades.length ? `<div class="caixa"><p class="vazio">Ninguém embarcou ainda. Quando um Pix cair, o passageiro aparece aqui sozinho.</p></div>` :
+   `<div class="caixa"><label class="lb" for="selCid">Cidade</label><select id="selCid">${cidades.map(c=>`<option${c===CIDADE?" selected":""}>${esc(c)}</option>`).join("")}</select>
+    <div class="nums" style="margin-top:12px"><div><b>${vis.length}</b><small>passageiros</small></div><div><b>${brl(tot)}</b><small>arrecadado</small></div><div><b>${lista.length-vis.length}</b><small>escondidos</small></div></div>
+    <div class="linha"><button class="bt" id="copiaLista">Copiar lista pro fim do vídeo</button></div></div>
+    <div class="caixa">${lista.map(x=>`<div class="pax${x.situacao==="oculto"?" oculto":""}" data-id="${x.id}"><span class="pt">${x.poltrona?String(x.poltrona).padStart(2,"0"):"--"}</span>${bonecoSVG(x.visual,x.nome)}<span class="nm">${esc(x.nome)}<small>${brl(x.valor)} · ${dt(x.conferido_em||x.criado_em)}</small></span><span class="acoes">${x.situacao==="oculto"?`<button class="bt vazio mini" data-acao="confirmado">Mostrar</button>`:`<button class="bt vazio mini" data-acao="oculto">Esconder</button>`}<button class="bt perigo mini" data-acao="apagar">Apagar</button></span></div>`).join("")}</div>`;
+  $("#selCid")?.addEventListener("change", e => { CIDADE = e.target.value; passageiros(); });
+  $("#copiaLista")?.addEventListener("click", async () => { const t = vis.map(x=>x.nome).join("\n"); try { await navigator.clipboard.writeText(t); toast(`${vis.length} nomes copiados`); } catch { prompt("Copie a lista:", t); } });
+}
+async function decidePassagem(id, acao){
+  if (acao === "apagar"){
+    if (!confirm("Apagar este passageiro do banco para sempre? O Pix continua registrado no Mercado Pago.")) return;
+    const { error } = await sb.from("passagens").delete().eq("id", id); if (error) throw error;
+    toast("Passageiro apagado"); return passageiros();
+  }
+  const { error } = await sb.from("passagens").update({ situacao: acao }).eq("id", id); if (error) throw error;
+  toast(acao==="oculto" ? "Nome escondido do site e da lista" : "Nome de volta no ônibus"); passageiros();
+}
+
+/* ---------- resumo ---------- */
+async function resumo(){
+  const { data } = await sb.from("passagens").select("cidade,valor,situacao,conferido_em").eq("situacao","confirmado").limit(10000);
+  const { count: aguard } = await sb.from("passagens").select("id",{count:"exact",head:true}).eq("situacao","aguardando");
+  const l = data || [], tot = l.reduce((s,x)=>s+Number(x.valor),0), por = {};
+  l.forEach(x => { por[x.cidade] = por[x.cidade] || {n:0,v:0}; por[x.cidade].n++; por[x.cidade].v += Number(x.valor); });
+  const ord = Object.entries(por).sort((a,b)=>b[1].v-a[1].v);
+  main.innerHTML = `<div class="caixa"><div class="nums"><div><b>${l.length}</b><small>passagens pagas</small></div><div><b>${brl(tot)}</b><small>total</small></div><div><b>${aguard||0}</b><small>Pix gerados sem pagar</small></div></div></div>
+   <div class="caixa"><h2>Por cidade</h2>${ord.length ? ord.map(([c,o])=>`<div class="pax" style="grid-template-columns:1fr auto auto"><span class="nm">${esc(c)}</span><span class="pt">${o.n}</span><b>${brl(o.v)}</b></div>`).join("") : `<p class="vazio">Ainda sem passagens.</p>`}</div>
+   <div class="linha"><button class="bt vazio" id="sair" style="color:var(--e);box-shadow:inset 0 0 0 2px rgba(255,241,232,.3)">Sair do painel</button></div>`;
+  $("#sair").onclick = async () => { await sb.auth.signOut(); location.reload(); };
+}
+sb.auth.onAuthStateChange((ev) => { if (ev === "SIGNED_IN") inicia(); });
+inicia();
+</script>
+</body>
+</html>
