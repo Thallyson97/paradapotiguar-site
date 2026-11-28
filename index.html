@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Lan3HeKEJgTll/PGBAnd8P7k5JGhrOFWWFJoo5L9VOM=' 'sha256-G5f7GD8xxfRckAfmLXrXymDT0mYd5XUHRC42YltY5C4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; font-src 'self'; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Lan3HeKEJgTll/PGBAnd8P7k5JGhrOFWWFJoo5L9VOM=' 'sha256-PpP/d0wF6ohZ+JYHlT3h7Y/czITmcRDMVPc59QEIxBk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; font-src 'self'; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -778,6 +778,182 @@ form.orc .q{margin:8px 0 22px;color:#3c4d66;font-size:16px}
 .campos-b .bav{width:46px;height:46px;flex:none;border-radius:10px;background:#BFE0F7;overflow:hidden;border:1.5px solid var(--placa)}
 .campos-b .bav svg{width:100%;height:100%;margin-top:3px;display:block}
 .campos-b .bt2{display:block;min-width:0}
+
+/* ===== versão enxuta (28/11) ===== */
+.dobra{margin-top:18px;border-radius:18px;background:rgba(255,241,232,.06);box-shadow:inset 0 0 0 1.5px var(--linha)}
+.dobra>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 18px;font:700 16.5px/1.25 Bric;min-height:54px}
+.dobra>summary::-webkit-details-marker{display:none}
+.dobra>summary:after{content:"";flex:none;width:11px;height:11px;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(45deg) translate(-3px,-3px);transition:transform .2s}
+.dobra[open]>summary:after{transform:rotate(-135deg) translate(-2px,-2px)}
+.dobra>summary small{display:block;font:500 13.5px/1.3 Bric;opacity:.75;margin-top:3px}
+.dobra>.dentro{padding:0 14px 16px}
+.dobra .reveal{opacity:1!important;transform:none!important}
+.areia .dobra,.claro .dobra{background:rgba(19,41,75,.05);box-shadow:inset 0 0 0 1.5px rgba(19,41,75,.18)}
+.hero .busca167{margin-top:8px;max-width:560px}
+.qchega{display:block;margin-top:22px;font:800 17px/1.25 Bric;color:var(--e)}
+.hero .busca167 input{min-height:58px;font-size:17.5px}
+.hero .resp167{max-width:560px}
+.dois{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;max-width:560px}
+.dois .bt{min-height:58px;flex-direction:column;gap:1px;line-height:1.1;padding:8px 10px;text-align:center}
+.dois .bt small{font:600 12.5px/1.1 Bric;opacity:.8}
+.dois .bt:after{content:none}
+.dois .bt{justify-content:center;border-radius:18px;font-weight:800;font-size:17px}
+.dois .link-hist{text-decoration:none}
+.hero .prazo{font-size:14px;margin-top:10px;max-width:560px}
+.combinado.curto{font-size:14.5px;line-height:1.45}
+.passo .dobra{margin-top:14px}
+.passo .dobra .monta,.passo .dobra .poltronas{margin-top:0}
+.encomenda .dobra>summary{background:var(--n);color:var(--e);border-radius:18px;justify-content:center}
+.encomenda .dobra[open]>summary{border-radius:18px 18px 0 0}
+.encomenda .dobra>.dentro{padding:18px 14px 6px}
+.partidas.enxuta{padding:8px 0 56px}
+.mapasec.enxuta{padding-top:8px}
+.mapasec.enxuta .mapacard{margin-top:14px}
+@media (max-width:359px){.dois{grid-template-columns:1fr}}
+.hero .leque .balao{background:#C63F2B}
+@media(max-width:899px){.hero .leque{display:none}}
+@media(max-width:600px){.bilhete .minirota{display:none}}
+.horarios .hd,.tabela .hd,.quadro .hd{color:#B9A46A}
+.chips button{min-height:44px}
+.cores{gap:10px}.cores button{width:40px;height:40px}
+.sorteia{min-height:44px;padding:0 2px}
+.linkpriv{padding:8px 0}
+@media(min-width:900px){.hero h1{font-size:clamp(52px,5.4vw,72px)}.hero .grid{align-items:center}}
+
+
+/* ===== contar uma história: passo a passo ===== */
+.contar{position:fixed;inset:0;z-index:60;background:rgba(7,15,30,.62);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;transition:opacity .2s}
+.contar[hidden]{display:none}
+.contar.on{opacity:1}
+.ct-caixa{position:relative;width:min(560px,100%);max-height:min(820px,calc(100vh - 32px));max-height:min(820px,calc(100dvh - 32px));display:flex;flex-direction:column;background:var(--e);color:var(--n);border-radius:24px;overflow:hidden;transform:translateY(18px);transition:transform .25s cubic-bezier(.3,1.15,.5,1)}
+.contar.on .ct-caixa{transform:none}
+@media(max-width:600px){.contar{padding:0;align-items:stretch}.ct-caixa{width:100%;height:100%;max-height:none;border-radius:0}}
+.ct-topo{flex:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top));border-bottom:1.5px solid rgba(19,41,75,.1);background:var(--e)}
+.ct-volta{justify-self:start;display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:0 15px 0 11px;border:0;border-radius:999px;background:rgba(19,41,75,.07);color:var(--n);font:700 16px Bric;cursor:pointer}
+.ct-volta svg{width:20px;height:20px}
+.ct-volta.some{visibility:hidden}
+.ct-x{justify-self:end;width:46px;height:46px;border:0;border-radius:50%;background:rgba(19,41,75,.07);color:var(--n);display:grid;place-items:center;cursor:pointer}
+.ct-x svg{width:18px;height:18px}
+.ct-prog{text-align:center;font:700 12px Mono;letter-spacing:.08em;text-transform:uppercase;color:#4a5872;white-space:nowrap}
+.ct-prog.some{visibility:hidden}
+.ct-trilho{height:6px;width:110px;border-radius:9px;background:rgba(19,41,75,.12);margin:6px auto 0;overflow:hidden}
+.ct-trilho i{display:block;height:100%;width:0;background:var(--n);border-radius:9px;transition:width .3s}
+.ct-corpo{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:18px 20px calc(30px + env(safe-area-inset-bottom))}
+.ct-de{font:600 14.5px Bric;color:#4a5872;margin:0 0 8px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px}
+.ct-de b{color:var(--n)}
+.ct-de[hidden]{display:none}
+.ct-trocar{background:none;border:0;padding:0;min-height:36px;font:700 14.5px Bric;color:var(--placa);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.contar h2{font:300 30px/1.1 Bric;letter-spacing:-.025em;margin:0 0 10px;color:var(--n);outline:0}
+.contar h2 b{font-weight:800;color:var(--n);background:linear-gradient(transparent 60%,var(--sol) 60%,var(--sol) 92%,transparent 92%)}
+.ct-sub{font:500 17px/1.4 Bric;color:#3c4d66;margin:0 0 18px}
+.contar section{animation:ctEntra .25s ease-out}
+@keyframes ctEntra{from{opacity:0;transform:translateX(14px)}}
+.ct-temas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 12px}
+.ct-temas button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;min-height:132px;padding:14px;border:0;border-radius:18px;background:#fff;color:var(--n);box-shadow:inset 0 0 0 2px rgba(19,41,75,.16),0 3px 0 rgba(19,41,75,.1);cursor:pointer;font:inherit;transition:transform .12s}
+.ct-temas button:hover{box-shadow:inset 0 0 0 2.5px var(--n),0 3px 0 rgba(19,41,75,.1)}
+.ct-temas button:active{transform:scale(.97)}
+.ct-temas button[aria-pressed=true]{background:#FFF3CC;box-shadow:inset 0 0 0 3px var(--n)}
+.ct-temas i{width:46px;height:46px;border-radius:50%;background:var(--sol);display:grid;place-items:center;margin-bottom:8px;flex:none}
+.ct-temas i svg{width:25px;height:25px}
+.ct-temas b{font:800 18px/1.1 Bric;letter-spacing:-.01em}
+.ct-temas small{font:500 14.5px/1.3 Bric;color:#4a5872}
+.ct-so-foto{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border:0;border-radius:16px;background:transparent;color:var(--n);font:700 16.5px Bric;box-shadow:inset 0 0 0 2px rgba(19,41,75,.22);cursor:pointer}
+.ct-so-foto svg{width:22px;height:22px;flex:none}
+.contar .campo{margin-bottom:16px}
+.contar .campo>label{font-size:17.5px;line-height:1.3}
+.contar .campo input,.contar .campo textarea{font-size:18px;background:#fff;box-shadow:inset 0 0 0 2px rgba(19,41,75,.22)}
+.contar .campo input:focus,.contar .campo textarea:focus{box-shadow:inset 0 0 0 3px var(--mar)}
+.contar .campo textarea{min-height:150px}
+.contar .campo[hidden]{display:none}
+.ct-voz{display:flex;gap:11px;align-items:flex-start;font:500 15px/1.4 Bric;color:#2b3c57;background:rgba(46,143,216,.11);border-radius:14px;padding:12px 14px;margin:-4px 0 18px}
+.ct-voz svg{flex:none;width:24px;height:24px;color:var(--placa)}
+.ct-erro{color:#9B1C14;font:700 15.5px/1.35 Bric;background:#FDE8E5;border-radius:12px;padding:11px 14px;margin:0 0 12px}
+.ct-erro[hidden]{display:none}
+.ct-escolher{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:132px;padding:14px;border-radius:18px;border:2.5px dashed rgba(19,41,75,.42);background:#fff;font:800 19px Bric;color:var(--n);cursor:pointer;margin:0 0 14px;text-align:center}
+.ct-escolher i{width:54px;height:54px;border-radius:50%;background:var(--sol);display:grid;place-items:center;margin-bottom:4px}
+.ct-escolher svg{width:28px;height:28px}
+.ct-escolher small{font:500 14.5px Bric;color:#4a5872}
+.ct-escolher input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.ct-escolher:focus-within{outline:3px solid var(--mar);outline-offset:2px}
+.ct-escolher[hidden]{display:none}
+.ct-fotos{display:grid;gap:10px;margin:0 0 12px}
+.ct-fotos:empty{display:none}
+.ct-foto{position:relative;display:grid;grid-template-columns:84px 1fr;gap:10px 12px;align-items:center;background:#fff;border-radius:16px;padding:10px;box-shadow:inset 0 0 0 2px rgba(19,41,75,.12)}
+.ct-foto.falta{box-shadow:inset 0 0 0 3px #C0392B}
+.ct-foto img{grid-row:span 2;width:84px;height:84px;object-fit:cover;border-radius:10px;display:block}
+.ct-fq{font:800 17px/1.25 Bric;margin:0;align-self:end}
+.ct-pills{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ct-pills label{position:relative;cursor:pointer}
+.ct-pills input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.ct-pills span{display:flex;align-items:center;justify-content:center;gap:6px;min-height:50px;padding:0 10px;border-radius:999px;box-shadow:inset 0 0 0 2px rgba(19,41,75,.28);font:700 16px Bric;background:#fff;color:var(--n)}
+.ct-pills input:checked+span{background:var(--n);color:var(--e);box-shadow:none}
+.ct-pills input:checked+span:before{content:"✓";font-weight:800}
+.ct-pills input:focus-visible+span{outline:3px solid var(--mar);outline-offset:2px}
+.ct-outro{grid-column:1/-1;margin-top:2px}
+.ct-outro[hidden]{display:none}
+.ct-outro label{display:block;font:700 15.5px Bric;margin:0 0 6px}
+.ct-outro input{width:100%;min-height:52px;border:0;border-radius:12px;box-shadow:inset 0 0 0 2px rgba(19,41,75,.22);padding:0 14px;font:500 18px Bric;color:var(--n);background:#F7F2EA;box-sizing:border-box;outline:0}
+.ct-outro input:focus{box-shadow:inset 0 0 0 3px var(--mar)}
+.ct-tira{justify-self:start;align-self:start;min-height:38px;padding:0 14px;border:0;border-radius:999px;background:rgba(19,41,75,.08);color:var(--n);font:700 14px Bric;cursor:pointer}
+.ct-aut{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:16px;padding:14px;margin:0 0 10px;box-shadow:inset 0 0 0 2px rgba(19,41,75,.16);cursor:pointer;font:500 16px/1.4 Bric;color:#2b3c57}
+.ct-aut b{color:var(--n)}
+.ct-aut input{width:28px;height:28px;flex:none;margin:0;accent-color:var(--n)}
+.ct-aut.falta{box-shadow:inset 0 0 0 3px #C0392B}
+.ct-aut[hidden]{display:none}
+.ct-nota{font:500 14.5px/1.45 Bric;color:#4a5872;margin:0 0 16px}
+.ct-nota[hidden]{display:none}
+.ct-resumo{background:#fff;border-radius:16px;padding:14px 16px;margin:0 0 14px;box-shadow:inset 0 0 0 2px rgba(19,41,75,.1)}
+.ct-resumo small{display:block;font:700 11.5px Mono;letter-spacing:.1em;color:#4a5872;margin-bottom:6px}
+.ct-resumo p{font:500 16.5px/1.4 Bric;margin:0 0 6px;overflow-wrap:anywhere}
+.ct-mini{display:flex;gap:6px;margin:6px 0 8px}
+.ct-mini img{width:56px;height:56px;object-fit:cover;border-radius:8px}
+.ct-feito{width:88px;height:88px;border-radius:50%;background:var(--sol);display:grid;place-items:center;margin:16px 0 20px}
+.ct-feito svg{width:46px;height:46px}
+.ct-acoes{display:grid;gap:10px;margin-top:6px}
+.contar .bt{min-height:60px}
+.contar .bt.vazio,.contar .bt.ct-pular{background:transparent;color:var(--n);box-shadow:inset 0 0 0 2px rgba(19,41,75,.38)}
+.contar .bt.tinta{background:var(--n);color:var(--e)}
+.contar .bt:disabled{opacity:.65;cursor:wait}
+.contar .busca{margin-bottom:16px}
+.contar .busca input{background:#fff;color:var(--n);box-shadow:inset 0 0 0 2px rgba(19,41,75,.25)}
+.contar .busca input::placeholder{color:#7A869A}
+.contar .busca input:focus{box-shadow:inset 0 0 0 3px var(--mar)}
+.contar .busca>svg{color:var(--n)}
+.contar .hp{position:absolute;left:-9999px}
+@media(max-width:359px){.contar h2{font-size:26px}.ct-corpo{padding-left:16px;padding-right:16px}.ct-temas button{min-height:124px;padding:12px}.ct-temas b{font-size:16.5px}.ct-temas small{font-size:13.5px}.ct-foto{grid-template-columns:64px 1fr}.ct-foto img{width:64px;height:64px}.ct-pills span{font-size:15px;padding:0 6px}.ct-pills input:checked+span:before{content:none}.ct-volta{padding:0 12px 0 8px}}
+@media(prefers-reduced-motion:reduce){.contar,.ct-caixa,.contar section,.ct-trilho i{transition:none;animation:none}}
+
+/* ===== novidades 28/11: @, homem/mulher, foto, fura a fila ===== */
+.arroba{position:relative}
+.arroba span{position:absolute;left:15px;top:50%;transform:translateY(-50%);font:700 18px Bric;color:#4a5872;pointer-events:none}
+.arroba input{padding-left:36px}
+.vgen{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vgen button{display:flex;align-items:center;gap:10px;min-height:66px;padding:6px 14px 6px 8px;border:0;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 2px rgba(19,41,75,.16);font:700 17px Bric;color:var(--n);cursor:pointer;text-align:left}
+.vgen button[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--n);background:#FFF3CC}
+.vg-av{flex:none;width:50px;height:50px;border-radius:12px;background:#BFE0F7;overflow:hidden;display:block}
+.vg-av svg{width:100%;height:100%;display:block;margin-top:3px}
+.foto-op{margin:-4px 0 12px;font-size:16px;align-items:flex-start}
+.foto-pass{background:#fff;border-radius:16px;padding:14px;margin:0 0 18px;box-shadow:inset 0 0 0 2px rgba(19,41,75,.14)}
+.foto-pass[hidden],.foto-op[hidden]{display:none}
+.aviso-foto{font:500 15px/1.45 Bric;color:#2b3c57;background:#FFF3CC;border-radius:12px;padding:10px 12px;margin:0 0 12px}
+.foto-linha{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.foto-prev{flex:none;width:72px;height:72px;border-radius:50%;background:#EEF2F7;display:grid;place-items:center;overflow:hidden;color:#7A869A}
+.foto-prev svg{width:28px;height:28px}.foto-prev img{width:100%;height:100%;object-fit:cover}
+.foto-esc{position:relative;min-height:52px;font-size:16px;flex:1}
+.foto-esc input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.foto-pass .check{margin:0;font-size:15px;align-items:flex-start}
+a.ig{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:2px}
+.fura-box{background:var(--n);color:var(--e);border-radius:16px;padding:14px 16px;margin:0 0 14px;font:500 15.5px/1.45 Bric}
+.fura-box>b{color:var(--sol)}
+.fura-box span{display:block;margin-top:4px;color:var(--e2)}
+.fura-box span b{color:var(--e)}
+.fura-box span:empty{display:none}
+.lota{margin:10px 0 12px;font:500 14.5px/1.4 Bric}
+.lota-t{display:block;margin-bottom:6px}
+.lota-b{display:block;height:10px;border-radius:9px;background:rgba(19,41,75,.12);overflow:hidden}
+.lota-b i{display:block;height:100%;background:var(--n);border-radius:9px;min-width:6px}
+.lota.furou{background:#FFF3CC;color:var(--n);border-radius:12px;padding:10px 12px}
+.furou-tag{display:inline-block;font:700 10px Mono;letter-spacing:.06em;text-transform:uppercase;background:var(--sol);color:var(--n);border-radius:5px;padding:2px 6px;margin-left:6px;vertical-align:middle}
 </style>
 </head>
 <body>
@@ -787,7 +963,6 @@ form.orc .q{margin:8px 0 22px;color:#3c4d66;font-size:16px}
     <a href="#inicio" aria-label="Parada Potiguar, início"><img class="logo" src="assets/logo-escuro.svg" alt="Parada Potiguar, do litoral ao sertão"></a>
     <nav aria-label="Seções">
       <a href="#linha167">Linha 167</a>
-      <a href="#mapa">O mapa</a>
       <a href="#passagem">Embarcar</a>
       <a href="#encomenda">Encomendar vídeo</a>
     </nav>
@@ -804,10 +979,8 @@ form.orc .q{margin:8px 0 22px;color:#3c4d66;font-size:16px}
   <div class="k">Itinerário</div>
   <ol class="itin">
     <li><a href="#inicio"><i></i><div><b>Início</b><span>do litoral ao sertão</span></div></a></li>
-    <li><a href="#linha167"><i></i><div><b>Linha 167</b><span>próxima parada e quando chega na sua cidade</span></div></a></li>
-    <li><a href="#mapa"><i></i><div><b>O mapa</b><span>as 167 cidades e onde você já foi</span></div></a></li>
+    <li><a href="#linha167"><i></i><div><b>Linha 167</b><span>próxima parada, mapa e horários</span></div></a></li>
     <li><a href="#passagem"><i></i><div><b>Embarque</b><span>seja passageiro: seu nome no vídeo da sua cidade</span></div></a></li>
-    <li><a href="#linha"><i></i><div><b>Na linha</b><span>o que está saindo do forno</span></div></a></li>
     <li><a href="#encomenda"><i></i><div><b>Encomendar vídeo</b><span>para empresa, cidade ou escola</span></div></a></li>
     <li><a href="#siga"><i></i><div><b>Ponto final</b><span>siga a Parada</span></div></a></li>
   </ol>
@@ -823,14 +996,22 @@ form.orc .q{margin:8px 0 22px;color:#3c4d66;font-size:16px}
     <div>
       <span class="tag">167 cidades · 1 ônibus</span>
       <h1>O RN tem 167 cidades. A gente quer contar <b>todas.</b></h1>
-      <p class="lead">Cada vídeo da Parada Potiguar para numa cidade do Rio Grande do Norte, com pesquisa checada e maquete 3D feita do zero.</p>
+      <p class="lead">Um vídeo para cada cidade do Rio Grande do Norte, com pesquisa checada e maquete 3D feita do zero.</p>
+      <label class="qchega" for="busca167">Quando o ônibus chega na sua cidade?</label>
+    <div class="busca busca167">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.5-4.5"/></svg>
+      <input id="busca167" autocomplete="off" placeholder="Digite o nome da cidade" aria-label="Quando a Linha 167 chega na minha cidade">
+      <ul class="sugs" id="sugs167" role="listbox"></ul>
+    </div>
+    <div class="resp167" id="resp167" aria-live="polite" hidden></div>
+      <div class="dois">
+        <a class="bt" href="#passagem">Embarcar<small>a partir de R$ 10</small></a>
+        <button type="button" class="bt vazio link-hist" id="virarCorr">Contar uma história<small>grátis</small></button>
+      </div>
+      <p class="prazo">Quem embarca aparece na lista de passageiros do vídeo da cidade. Quem conta uma história pode ir para o roteiro. Os dois fecham 3 dias antes da parada.</p>
     </div>
     <div>
       <div class="leque" id="leque"><span class="balao">Ô motorista, passa na minha cidade?</span></div>
-      <div class="ctas">
-        <a class="bt" href="#linha167">Quando chega na minha cidade?</a>
-        <a class="bt vazio" href="#passagem">Embarcar como passageiro</a>
-      </div>
     </div>
   </div>
   <div class="wrap">
@@ -871,7 +1052,7 @@ form.orc .q{margin:8px 0 22px;color:#3c4d66;font-size:16px}
   <div class="wrap">
     <div class="plat reveal"><i></i><span>linha 167</span></div>
     <h2 class="reveal">Um ônibus, <b>167 paradas.</b></h2>
-    <p class="sub reveal">A Linha 167 vai passar por todas as cidades do Rio Grande do Norte, com um vídeo para cada uma. Acompanhe onde o ônibus está, qual é a próxima parada e quando ele chega na sua cidade.</p>
+    <p class="sub reveal">Onde o ônibus está, qual é a próxima parada e quem já embarcou nela.</p>
     <div class="painel167 reveal">
       <div class="led"><canvas id="ledProx" width="640" height="56"></canvas></div>
       <div class="prox">
@@ -882,31 +1063,21 @@ form.orc .q{margin:8px 0 22px;color:#3c4d66;font-size:16px}
       <div class="trilho"><div class="trilho-b"><i id="trilhoFill"></i><span id="trilhoBus"><svg viewBox="0 0 34 22"><rect x="1" y="1" width="32" height="16" rx="3" fill="#FFC21A" stroke="#0B1A31" stroke-width="2"/><rect x="5" y="4" width="7" height="6" fill="#0B1A31"/><rect x="14" y="4" width="7" height="6" fill="#0B1A31"/><rect x="23" y="4" width="7" height="6" fill="#0B1A31"/><circle cx="9" cy="18" r="3" fill="#0B1A31"/><circle cx="25" cy="18" r="3" fill="#0B1A31"/></svg></span></div><p id="trilhoTxt"></p></div>
     </div>
     <div class="nobus reveal" id="nobus"></div>
-    <div class="participe reveal">
-      <article class="pt-card pt-pass"><span class="pt-tag">doação a partir de R$ 10</span><h3>Embarque como <b>passageiro</b></h3><p>Com uma doação a partir de <b>R$ 10</b>, o seu nome entra na lista de <b>passageiros da sua cidade</b>, que aparece no fim do vídeo dela. É voluntário: só se você quiser apoiar a página.</p><a class="bt" href="#passagem">Embarcar como passageiro</a></article>
-      <article class="pt-card pt-corr"><span class="pt-tag">grátis</span><h3>Conte uma <b>história</b></h3><p>Quem é da cidade conhece coisas que eu não conheço. Mande uma história, um lugar, um apelido ou fotos. Eu pesquiso a fundo e escolho o que vai para o vídeo, com o seu nome nos créditos. É totalmente voluntário.</p><button type="button" class="bt" id="virarCorr">Contar uma história da minha cidade</button></article>
-    </div>
-    <p class="prazo reveal">As duas coisas ficam abertas até 3 dias antes da parada. Busque a sua cidade para ver o dia:</p>
-    <div class="busca busca167 reveal">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.5-4.5"/></svg>
-      <input id="busca167" autocomplete="off" placeholder="Quando chega na minha cidade?" aria-label="Quando a Linha 167 chega na minha cidade">
-      <ul class="sugs" id="sugs167" role="listbox"></ul>
-    </div>
-    <div class="resp167" id="resp167" aria-live="polite" hidden></div>
-    <div class="horarios reveal">
+    <details class="dobra"><summary><span>Quadro de horários<small>as próximas paradas e as 167 da linha</small></span></summary><div class="dentro">
+    <div class="horarios">
       <div class="hd"><span>Nº</span><span>Parada</span><span>Quando</span></div>
       <ol id="horarios"></ol>
     </div>
     <button type="button" class="bt vazio cheio" id="verLinha">Ver as 167 paradas</button>
-    <p class="nota167">Horários previstos. Se algum mudar, a mudança aparece aqui.</p>
+    <p class="nota167">Horários previstos. A cidade que lota o ônibus fura a fila e passa na frente, e as outras andam um horário. Se algo mudar, aparece aqui.</p>
+    </div></details>
   </div>
 </section>
 
-<section class="sec mapasec fundo2" id="mapa" data-modo="rota">
+<section class="sec mapasec linha167 enxuta" id="mapa" data-modo="rota">
   <div class="wrap">
-    <div class="plat reveal"><i>plataforma <b>1</b></i><span>o mapa</span></div>
-    <h2 class="reveal"><span class="so-rota">O mapa da <b>Linha 167.</b></span><span class="so-meu">Quantas cidades do RN <b>você já conhece?</b></span></h2>
-    <p class="sub reveal so-rota">A cor mostra o mês em que o ônibus chega em cada cidade. Toque na sua para ver o dia, contar uma história de lá ou embarcar como passageiro.</p>
+    <h2 class="reveal so-meu">Quantas cidades do RN <b>você já conhece?</b></h2>
+    <p class="sub reveal so-rota">No mapa, a cor mostra o mês em que o ônibus chega. Toque na sua cidade.</p>
     <p class="sub reveal so-meu">Marque no mapa as cidades onde você já esteve (ou busque pelo nome) e gere um card com o seu mapa para postar no story.</p>
     <div class="abas reveal" role="tablist">
       <button role="tab" aria-selected="true" data-modo="rota">Linha 167</button>
@@ -928,17 +1099,26 @@ form.orc .q{margin:8px 0 22px;color:#3c4d66;font-size:16px}
       <ul class="sugs" id="sugsMeu" role="listbox"></ul>
     </div>
     <div class="acoes-meu so-meu"><button class="bt" id="gerarCard" type="button">Gerar o card do meu mapa</button><button class="bt vazio sem" id="limparMeu" type="button">Limpar</button></div>
-    <div class="so-rota acts-mapa"><a class="bt" href="#passagem">Embarcar como passageiro</a><a class="bt vazio" href="#linha167">Ver o quadro de horários</a></div>
+  </div>
+</section>
+
+<!-- ===== NA LINHA ===== -->
+<section class="sec partidas linha167 enxuta" id="linha">
+  <div class="wrap">
+    <details class="dobra"><summary><span>Pedidos de seguidores<small>o que foi pedido nos comentários e em que pé está</small></span></summary><div class="dentro">
+    <div class="quadro" id="quadro"><div class="hd"><span>DESTINO</span><span>SITUAÇÃO</span></div></div>
+    </div></details>
   </div>
 </section>
 
 <!-- ===== PASSAGEM ===== -->
 <section class="sec areia" id="passagem">
   <div class="wrap">
-    <div class="plat reveal"><i>plataforma <b>2</b></i><span>seja passageiro</span></div>
+    <div class="plat reveal"><i></i><span>seja passageiro</span></div>
     <h2 class="reveal">Embarque na <b>Linha 167.</b></h2>
-    <p class="sub reveal">Se você quiser aparecer como um dos passageiros do ônibus quando ele parar na sua cidade, faça uma doação a partir de <b>R$ 10</b> no Pix. No fim do vídeo da cidade entra a lista de <b>passageiros</b> que apoiaram a página. Quer só mandar uma história? <a href="#linha167" class="link-hist">Isso é grátis, por aqui.</a></p>
-    <div class="combinado topo-comb reveal"><b>Combinado:</b> a passagem é uma <b>doação voluntária</b> para apoiar a página, a partir de R$ 10, e não a compra de um vídeo. O nome entra depois que o Pix for conferido, se você embarcar até 3 dias antes da parada (se passar disso, vai para o vídeo seguinte). Nome ofensivo ou de campanha política não entra.</div>
+    <p class="sub reveal">Com uma <b>doação a partir de R$ 10</b> no Pix, seu nome entra na lista de <b>passageiros</b> no fim do vídeo da sua cidade. É voluntário. Só quer mandar uma história? <a href="#inicio" class="link-hist">É grátis, por aqui.</a></p>
+    <div class="fura-box reveal"><b>Lotou, fura a fila.</b> A cidade que juntar 44 passageiros passa na frente na rota e ganha o vídeo antes. Vale para as cidades que ainda estão longe, não para as próximas. <span id="furaPerto"></span></div>
+    <div class="combinado topo-comb curto reveal">O nome entra quando o Pix cair, se for até 3 dias antes da parada (depois disso, vai para o vídeo seguinte). Nome ofensivo ou de campanha política não entra.</div>
 
     <div class="pass-grid">
       <div>
@@ -956,17 +1136,26 @@ form.orc .q{margin:8px 0 22px;color:#3c4d66;font-size:16px}
           <h3><i>2</i>Como você vai aparecer no ônibus?</h3>
           <div class="campo">
             <label for="cNome">Seu nome na lista de passageiros</label>
-            <input id="cNome" maxlength="40" placeholder="Ex.: Maria de Caicó ou @seuperfil">
-            <small class="dica">Pode ser nome e sobrenome, só o primeiro nome ou o seu @.</small>
+            <input id="cNome" maxlength="40" placeholder="Ex.: Maria de Caicó">
+            <small class="dica">Pode ser nome e sobrenome ou só o primeiro nome.</small>
           </div>
-          <div class="monta">
-            <div class="janela" id="minhaJanela" aria-hidden="true"></div>
-            <div>
-              <span class="rot">NA CABEÇA</span><div class="chips" id="vChap"></div>
-              <span class="rot">PELE</span><div class="cores" id="vPele"></div>
-              <span class="rot">CAMISA</span><div class="cores" id="vCam"></div>
-              <button type="button" class="sorteia" id="vSorteia">Sortear um visual</button>
+          <div class="campo">
+            <label for="cInsta">Seu @ do Instagram <em>(se quiser)</em></label>
+            <div class="arroba"><span aria-hidden="true">@</span><input id="cInsta" maxlength="60" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="seuperfil"></div>
+            <small class="dica">Quem tocar no seu nome no site abre o seu perfil, e a gente pode te marcar no vídeo.</small>
+          </div>
+          <div class="campo">
+            <span class="lb" id="vGenLb">Seu boneco no ônibus</span>
+            <div class="vgen" id="vGen" role="group" aria-labelledby="vGenLb">
+              <button type="button" data-g="m" aria-pressed="false"><span class="vg-av" id="vgM"></span>Homem</button>
+              <button type="button" data-g="f" aria-pressed="false"><span class="vg-av" id="vgF"></span>Mulher</button>
             </div>
+          </div>
+          <label class="check foto-op" id="fotoOp" hidden><input type="checkbox" id="pUsaFoto"> Quero usar a minha foto do Instagram no lugar do boneco</label>
+          <div class="foto-pass" id="fotoPass" hidden>
+            <p class="aviso-foto"><b>Use a mesma foto do seu perfil do Instagram</b> (<span id="fotoArroba">@</span>). A gente confere pelo seu @ antes de pôr no ônibus. Se não for a mesma, fica o boneco.</p>
+            <div class="foto-linha"><span class="foto-prev" id="pFotoPrev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg></span><label class="bt tinta sem foto-esc"><span id="pFotoTxt">Escolher a foto</span><input type="file" id="pFoto" accept="image/*"></label></div>
+            <label class="check"><input type="checkbox" id="pFotoAut"> Autorizo mostrar esta foto no ônibus do site e no vídeo da cidade. Tenho 18 anos ou mais, ou meus pais autorizaram.</label>
           </div>
           <div hidden>
           <span class="lb opc">Quer contar uma história de lá? (opcional)</span>
@@ -985,13 +1174,25 @@ form.orc .q{margin:8px 0 22px;color:#3c4d66;font-size:16px}
             <textarea id="tema" maxlength="1500" placeholder="Ex.: por que a igreja da minha cidade tem duas torres diferentes?"></textarea>
           </div>
           <label class="check"><input type="checkbox" id="citar" checked> Se a história entrar no vídeo, pode me citar.</label></div>
-          <p class="dica-hist">Quer contar uma história da cidade também? É grátis e vai por outro caminho: <a href="#linha167" class="link-hist">conte uma história</a>.</p>
+          <details class="dobra"><summary><span>Personalizar meu boneco<small>opcional: cabelo, chapéu, pele e camisa</small></span></summary><div class="dentro">
+          <div class="monta">
+            <div class="janela" id="minhaJanela" aria-hidden="true"></div>
+            <div>
+              <span class="rot">NA CABEÇA</span><div class="chips" id="vChap"></div>
+              <span class="rot">PELE</span><div class="cores" id="vPele"></div>
+              <span class="rot">CAMISA</span><div class="cores" id="vCam"></div>
+              <button type="button" class="sorteia" id="vSorteia">Sortear um visual</button>
+            </div>
+          </div>
+          </div></details>
         </div>
         <div class="passo reveal">
-          <h3><i>3</i>Escolha sua poltrona</h3>
+          <h3><i>3</i>Sua poltrona</h3>
+          <div class="pol-info" id="pPolInfo">Escolha a cidade no passo 1 que a gente separa uma poltrona livre pra você.</div>
+          <details class="dobra"><summary><span>Escolher outra poltrona<small>opcional: já separamos uma livre pra você</small></span></summary><div class="dentro">
           <div class="poltronas" id="pPol"><p class="bb-vazio">Escolha a cidade no passo 1 para abrir o ônibus dela.</p></div>
-          <div class="pol-info" id="pPolInfo"></div>
           <div class="legenda-pol"><span><i></i>livre</span><span><i class="o"></i>ocupada</span><span><i class="s"></i>a sua</span></div>
+          </div></details>
         </div>
         <div class="passo reveal">
           <h3><i>4</i>Quanto? A partir de R$ 10.</h3>
@@ -1057,7 +1258,8 @@ form.orc .q{margin:8px 0 22px;color:#3c4d66;font-size:16px}
       </div>
     </div>
 
-    <div class="corrida reveal" id="corrida">
+    <details class="dobra"><summary><span>Cidades que mais embarcaram este mês<small>conta gente, não dinheiro</small></span></summary><div class="dentro">
+    <div class="corrida" id="corrida">
       <div class="exemplo" id="exemploTag">NÚMEROS<br>DE EXEMPLO</div>
       <h3>Cidades que mais embarcaram em <b id="mesTxt">novembro</b></h3>
       <p class="sub" style="margin-top:10px">Conta gente, não dinheiro. Uma passagem de R$ 10 ou de R$ 50 vale a mesma coisa.</p>
@@ -1067,31 +1269,18 @@ form.orc .q{margin:8px 0 22px;color:#3c4d66;font-size:16px}
       </div>
       <p class="cpe" id="corridaRod"></p>
     </div>
-    <div class="porque reveal">
-      <p><b>Pesquisa de verdade.</b> Livro, jornal antigo, lei e artigo. Cada roteiro passa por uma tabela de checagem.</p>
-      <p><b>Voz e trilha.</b> Narrador, vozes de personagem e baião instrumental feito para o vídeo.</p>
-      <p><b>Maquete feita do zero.</b> Cada forte, igreja e personagem é modelado para a história.</p>
-    </div>
+    </div></details>
   </div>
 </section>
 
-<!-- ===== NA LINHA ===== -->
-<section class="sec partidas fundo2" id="linha">
-  <div class="wrap">
-    <div class="plat reveal"><i>plataforma <b>4</b></i><span>na linha</span></div>
-    <h2 class="reveal">Pedido de seguidor <b>virando vídeo.</b></h2>
-    <p class="sub reveal">Essas paradas foram pedidas nos comentários e no direct. O painel mostra em que pé cada uma está.</p>
-    <div class="quadro reveal" id="quadro"><div class="hd"><span>DESTINO</span><span>SITUAÇÃO</span></div></div>
-    <div class="rod reveal"><p>Tem uma ideia? A próxima pode ser a sua.</p><a class="bt" href="#passagem">Embarcar na Linha 167</a></div>
-  </div>
-</section>
 
 <!-- ===== VÍDEO SOB ENCOMENDA ===== -->
 <section class="sec claro encomenda" id="encomenda">
   <div class="wrap">
-    <div class="plat reveal"><i>plataforma <b>5</b></i><span>vídeo sob encomenda</span></div>
+    <div class="plat reveal"><i></i><span>vídeo sob encomenda</span></div>
     <h2 class="reveal">Encomende um vídeo <b class="mk">feito pra você.</b></h2>
-    <p class="sub reveal">A gente faz um vídeo igual aos da página, com pesquisa, narração e animação, contando a história que você quiser. O vídeo fica com você para postar, passar no telão ou usar em aula.</p>
+    <p class="sub reveal">Um vídeo igual aos da página, contando a história que você quiser, para empresa, cidade, escola ou presente.</p>
+    <details class="dobra"><summary>Ver como funciona e pedir orçamento</summary><div class="dentro">
 
     <div class="amostra reveal">
       <div class="cel"><img src="assets/capas/lampiao.jpg" alt="Capa do vídeo A cidade que botou Lampião pra correr"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></div>
@@ -1157,6 +1346,7 @@ form.orc .q{margin:8px 0 22px;color:#3c4d66;font-size:16px}
         <div class="ok-sol" aria-live="polite"><h3><b>Recebido.</b></h3><p>A gente responde no contato que você deixou, o mais rápido possível.</p><button type="button" class="bt" id="outroOrc">Mandar outro</button></div>
       </form>
     </div>
+    </div></details>
   </div>
 </section>
 
@@ -1181,16 +1371,90 @@ form.orc .q{margin:8px 0 22px;color:#3c4d66;font-size:16px}
 </footer>
 </main>
 
-<nav class="dock" id="dock" aria-label="Atalhos"><a class="bt" href="#linha167">Linha 167</a><a class="bt vazio" href="#passagem">Embarcar</a></nav>
+<nav class="dock" id="dock" aria-label="Atalhos"><a class="bt" href="#inicio" id="dockBusca">Quando chega?</a><a class="bt vazio" href="#passagem">Embarcar</a></nav>
 <div class="toast" id="toast" role="status"></div>
 
+<div class="contar" id="contar" role="dialog" aria-modal="true" aria-label="Contar uma história" hidden>
+ <div class="ct-caixa">
+  <div class="ct-topo">
+   <button type="button" class="ct-volta" id="ctVolta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Voltar</button>
+   <div class="ct-prog" id="ctProg" aria-live="polite"><span id="ctProgTxt">Passo 1 de 4</span><div class="ct-trilho" aria-hidden="true"><i id="ctBarra"></i></div></div>
+   <button type="button" class="ct-x" id="ctFecha" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="ct-corpo" id="ctCorpo">
+   <p class="ct-de" id="ctDe" hidden><span>História de <b class="ct-cid"></b></span><button type="button" class="ct-trocar" id="ctTrocar">trocar a cidade</button></p>
+
+   <section data-passo="cidade" hidden>
+    <h2 tabindex="-1">De qual cidade é a sua <b>história</b>?</h2>
+    <p class="ct-sub">Pode ser onde você nasceu, onde mora ou onde tem família. Digite e toque no nome dela.</p>
+    <div class="busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.5-4.5"/></svg><input id="ctCid" autocomplete="off" placeholder="Digite o nome da cidade" aria-label="Nome da cidade"><ul class="sugs" id="ctSugs" role="listbox"></ul></div>
+    <p class="ct-erro" role="alert" hidden></p>
+    <button type="button" class="bt cheio" id="ctCidIr">Continuar</button>
+   </section>
+
+   <section data-passo="tema" hidden>
+    <h2 tabindex="-1">O que você quer contar sobre <b class="ct-cid"></b>?</h2>
+    <p class="ct-sub">Toque numa opção. Depois dá para mandar outra.</p>
+    <div class="ct-temas">
+     <button type="button" data-tema="lugar" aria-pressed="false"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></i><b>Um lugar</b><small>que todo mundo de lá conhece</small></button>
+     <button type="button" data-tema="comida" aria-pressed="false"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5c6.5 2.6 13.5 2.6 20 0"/><path d="M4.5 6.1 8.5 6.9 6.3 12.5zM10 7.3h4l-2 6zM15.5 6.9l4-.8-1.8 5.6z"/><path d="M5 18.5c1.5-1.6 3.5-1.6 5 0s3.5 1.6 5 0 3.5-1.6 5 0"/></svg></i><b>Comida ou festa</b><small>ou uma tradição de lá</small></button>
+     <button type="button" data-tema="causo" aria-pressed="false"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9h8M8 12.5h5"/></svg></i><b>Um causo</b><small>história, lenda ou lembrança</small></button>
+     <button type="button" data-tema="apelido" aria-pressed="false"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12.5V4h8.5L21 13.5 12.5 22z"/><circle cx="7.5" cy="8.5" r="1.6"/></svg></i><b>O apelido</b><small>como o povo chama a cidade</small></button>
+    </div>
+    <button type="button" class="ct-so-foto" data-tema="foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>Só quero mandar uma foto</button>
+   </section>
+
+   <section data-passo="texto" hidden>
+    <h2 tabindex="-1" id="ctTxtTit"></h2>
+    <div class="campo" id="ctCurtoBox"><label for="ctCurto" id="ctCurtoLb"></label><input id="ctCurto" autocomplete="off" enterkeyhint="next"></div>
+    <div class="campo"><label for="ctLongo" id="ctLongoLb"></label><textarea id="ctLongo" maxlength="2000"></textarea></div>
+    <p class="ct-voz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><span>Cansa digitar? Toque no <b>microfone do teclado</b> e fale. O celular escreve para você.</span></p>
+    <p class="ct-erro" role="alert" hidden></p>
+    <button type="button" class="bt cheio" id="ctTxtIr">Continuar</button>
+   </section>
+
+   <section data-passo="foto" hidden>
+    <h2 tabindex="-1" id="ctFotoTit"></h2>
+    <p class="ct-sub" id="ctFotoSub"></p>
+    <div class="ct-fotos" id="ctFotosLista"></div>
+    <label class="ct-escolher" id="ctEscolher"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg></i><span id="ctEscolherTxt">Escolher foto</span><small id="ctEscolherSub">da galeria ou da câmera</small><input type="file" id="ctArquivo" accept="image/*" multiple></label>
+    <label class="ct-aut" id="ctAutBox" hidden><input type="checkbox" id="ctAut"><span><b>Pode usar.</b> As fotos são minhas ou de quem deixou eu mandar. A Parada Potiguar pode mostrar nos vídeos e no Instagram, com o nome de quem tirou.</span></label>
+    <p class="ct-nota" id="ctNotaCrianca" hidden>Foto com criança, só com autorização dos pais.</p>
+    <p class="ct-erro" role="alert" hidden></p>
+    <button type="button" class="bt cheio" id="ctFotoIr">Continuar</button>
+   </section>
+
+   <section data-passo="nome" hidden>
+    <h2 tabindex="-1">Como você quer <b>aparecer</b>?</h2>
+    <p class="ct-sub">Se a sua história entrar no vídeo, o seu nome vai junto. Pode ser apelido ou o seu @ do Instagram.</p>
+    <div class="campo"><label for="ctNome">Seu nome <em id="ctNomeEm">(se quiser)</em></label><input id="ctNome" maxlength="80" autocomplete="nickname" enterkeyhint="send" placeholder="Ex.: Dona Socorro"></div>
+    <div class="ct-resumo" id="ctResumo"></div>
+    <p class="ct-nota">Não precisa mandar telefone nem endereço. Só aparece no site o que a gente aprovar. <button type="button" class="linkpriv" data-priv>Como cuidamos dos seus dados</button></p>
+    <input class="hp" type="text" id="ctSite" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="ct-erro" role="alert" hidden></p>
+    <button type="button" class="bt cheio" id="ctEnviar"><span>Enviar minha história</span></button>
+   </section>
+
+   <section data-passo="ok" hidden>
+    <div class="ct-feito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h2 tabindex="-1">Recebemos a sua <b>história!</b></h2>
+    <p class="ct-sub" id="ctOkTxt"></p>
+    <div class="ct-acoes">
+     <button type="button" class="bt cheio" id="ctOutra"><span>Contar outra coisa de <span class="ct-cid"></span></span></button>
+     <button type="button" class="bt tinta cheio" id="ctCartao"><span>Pegar meu bilhete para o story</span></button>
+     <button type="button" class="bt vazio sem cheio" id="ctFim">Fechar</button>
+    </div>
+   </section>
+  </div>
+ </div>
+</div>
 <script src="assets/qrcode.js"></script>
 <script>
 const GEO = {"H": 599, "state": "M573 432L575 424L593 426L603 407L617 409L630 406L634 413L630 428L631 435L642 437L649 445L663 444L680 444L684 441L684 441L689 437L709 458L719 459L725 461L745 460L770 459L771 458L789 455L801 449L808 451L817 452L823 459L828 461L842 457L861 459L871 460L882 466L889 474L907 475L920 469L928 477L942 477L951 464L955 462L965 471L973 465L990 460L988 441L983 428L976 426L972 412L972 405L971 391L964 388L956 377L955 365L955 342L948 322L940 312L939 299L932 290L932 272L926 257L929 245L922 237L919 221L919 211L912 195L910 185L903 180L902 172L893 158L885 151L881 132L877 128L868 115L857 108L848 97L826 91L814 86L808 87L767 76L735 71L715 66L700 69L683 76L667 81L644 81L631 78L626 82L620 78L600 76L588 73L572 71L563 79L544 76L544 80L516 77L490 62L478 47L472 41L461 40L450 32L438 35L429 41L411 33L401 40L396 40L379 22L371 9L342 16L318 22L312 23L266 34L256 69L243 74L240 82L232 93L225 114L226 120L226 135L219 141L209 147L205 156L206 165L198 178L195 191L186 192L181 201L171 206L168 214L160 224L146 238L144 249L155 254L152 260L136 281L135 295L125 306L124 310L113 317L100 330L100 339L94 345L85 351L76 348L68 351L65 341L58 342L51 348L42 360L39 370L25 380L27 388L13 407L10 414L16 424L24 420L31 424L44 417L36 425L37 433L47 437L59 438L67 451L75 451L90 465L99 458L106 459L116 463L129 461L135 469L149 453L161 456L166 445L184 442L190 439L206 429L211 418L219 407L232 406L229 394L238 378L247 375L257 379L272 375L285 369L298 368L315 366L318 357L332 357L336 350L370 335L376 334L392 340L392 366L397 368L384 383L376 385L366 395L365 403L354 403L349 411L341 415L334 433L336 446L332 466L325 472L313 472L309 492L313 507L308 520L329 517L346 518L354 515L368 526L366 534L370 548L375 551L387 552L398 544L404 535L419 532L429 527L438 520L445 524L450 540L463 533L484 526L501 541L501 555L512 555L504 576L502 582L510 592L518 592L524 579L533 580L546 580L556 565L558 556L563 556L572 550L573 532L565 527L559 520L569 493L571 489L591 498L590 481L580 474L580 469L568 463L567 457L566 450L573 432Z", "mun": [{"n": "Acari", "d": "M504 467L519 473L526 485L544 463L552 456L567 457L566 450L573 432L561 425L557 412L546 406L539 400L518 403L509 411L506 414L509 434L504 457L500 456L504 467Z", "c": [534, 438], "r": 2}, {"n": "Assú", "d": "M483 164L478 164L458 151L431 143L425 135L405 134L392 188L411 233L424 258L441 265L429 297L429 297L435 292L436 283L445 276L444 268L449 259L468 248L471 229L467 219L471 211L465 199L474 185L477 175L483 164Z", "c": [435, 198], "r": 3}, {"n": "Afonso Bezerra", "d": "M521 198L553 199L555 214L583 217L591 155L570 164L564 167L483 161L483 164L477 175L520 181L521 198Z", "c": [548, 183], "r": 2}, {"n": "Água Nova", "d": "M93 376L84 375L71 382L71 386L86 393L94 388L93 376Z", "c": [84, 383], "r": 3}, {"n": "Alexandria", "d": "M178 397L172 411L160 414L153 412L141 417L134 427L144 451L149 453L161 456L166 445L184 442L190 439L206 429L211 418L195 414L193 405L200 401L178 397Z", "c": [170, 427], "r": 3}, {"n": "Almino Afonso", "d": "M222 369L223 386L229 394L238 378L247 375L253 357L246 363L238 360L228 345L225 352L219 358L222 369Z", "c": [233, 369], "r": 3}, {"n": "Alto do Rodrigues", "d": "M483 161L564 167L560 162L530 156L506 129L490 148L483 161Z", "c": [514, 153], "r": 3}, {"n": "Angicos", "d": "M583 217L555 214L553 199L521 198L513 211L501 220L507 231L512 241L520 246L527 247L532 257L539 261L556 261L568 245L590 245L612 247L622 251L636 248L639 240L627 232L583 217Z", "c": [559, 231], "r": 2}, {"n": "Antônio Martins", "d": "M178 397L200 401L209 397L224 397L229 394L223 386L198 372L196 369L182 371L170 384L162 384L157 373L152 380L151 396L178 397Z", "c": [189, 387], "r": 3}, {"n": "Apodi", "d": "M240 303L244 256L247 251L252 232L256 227L241 217L232 213L262 172L265 168L219 141L209 147L205 156L206 165L198 178L195 191L186 192L181 201L171 206L168 214L160 224L146 238L144 249L155 254L152 260L200 244L207 258L201 260L203 294L192 301L196 311L227 307L240 303L240 303Z", "c": [213, 226], "r": 3}, {"n": "Areia Branca", "d": "M402 56L403 63L398 69L402 83L409 88L409 81L425 81L436 60L448 60L448 51L464 52L478 47L472 41L461 40L450 32L438 35L429 41L411 33L401 40L402 56Z", "c": [428, 55], "r": 3}, {"n": "Arez", "d": "M951 378L938 367L933 372L921 373L900 371L904 383L918 393L926 388L940 386L951 378Z", "c": [925, 380], "r": 0}, {"n": "Campo Grande", "d": "M318 300L321 323L330 317L342 329L335 345L336 350L370 335L376 334L392 340L395 333L368 302L386 279L378 270L379 250L354 248L338 251L312 259L318 300Z", "c": [351, 294], "r": 3}, {"n": "Baía Formosa", "d": "M990 460L988 441L983 428L976 426L972 412L963 421L964 425L947 439L951 448L951 464L955 462L965 471L973 465L990 460Z", "c": [969, 445], "r": 0}, {"n": "Baraúna", "d": "M225 114L281 130L307 59L304 54L306 34L312 23L266 34L256 69L243 74L240 82L232 93L225 114Z", "c": [271, 80], "r": 3}, {"n": "Barcelona", "d": "M730 330L755 312L751 304L750 303L719 300L720 317L716 331L701 346L730 330Z", "c": [731, 317], "r": 1}, {"n": "Bento Fernandes", "d": "M779 223L774 228L749 220L741 227L734 226L726 237L728 249L726 254L770 250L803 250L810 249L792 236L789 228L779 223Z", "c": [761, 239], "r": 1}, {"n": "Bodó", "d": "M620 297L605 287L598 288L592 303L581 307L564 324L562 342L569 340L590 338L599 333L604 324L612 318L609 298L620 297Z", "c": [590, 317], "r": 2}, {"n": "Bom Jesus", "d": "M830 340L835 326L826 308L805 320L806 331L826 349L830 340Z", "c": [821, 327], "r": 1}, {"n": "Brejinho", "d": "M886 388L889 377L886 376L878 370L872 384L863 396L867 401L872 394L884 395L886 388Z", "c": [877, 386], "r": 1}, {"n": "Caiçara do Norte", "d": "M669 125L682 133L696 136L710 124L693 117L700 69L683 76L669 125Z", "c": [687, 107], "r": 2}, {"n": "Caiçara do Rio do Vento", "d": "M730 272L731 263L726 254L728 249L718 249L704 245L693 233L679 275L680 284L692 286L706 282L715 273L730 272Z", "c": [703, 263], "r": 2}, {"n": "Caicó", "d": "M380 496L390 494L409 506L411 513L429 527L438 520L444 502L444 495L456 484L452 469L450 461L473 441L477 433L460 407L464 393L467 392L451 379L438 387L427 388L417 406L417 423L419 434L411 441L388 446L386 449L380 479L376 482L380 496Z", "c": [429, 454], "r": 2}, {"n": "Campo Redondo", "d": "M674 384L667 372L649 372L640 370L640 393L630 406L634 413L661 408L668 409L674 384Z", "c": [653, 392], "r": 1}, {"n": "Canguaretama", "d": "M972 405L969 404L966 416L958 419L949 418L949 404L942 408L936 415L936 423L917 422L907 428L908 428L921 442L931 440L941 472L942 477L951 464L951 448L947 439L964 425L963 421L972 412L972 405Z", "c": [940, 434], "r": 0}, {"n": "Caraúbas", "d": "M312 259L319 214L305 209L282 210L256 227L252 232L247 251L244 256L240 303L263 311L278 322L289 316L294 306L305 298L318 300L312 259Z", "c": [281, 263], "r": 3}, {"n": "Carnaúba dos Dantas", "d": "M526 485L538 488L551 486L561 492L569 493L571 489L591 498L590 481L580 474L580 469L568 463L567 457L552 456L544 463L526 485Z", "c": [561, 477], "r": 2}, {"n": "Carnaubais", "d": "M425 135L431 143L458 151L478 164L483 164L483 161L490 148L506 129L513 126L516 113L512 102L507 96L494 102L465 95L458 90L459 135L425 135Z", "c": [478, 126], "r": 3}, {"n": "Ceará-Mirim", "d": "M831 246L846 250L857 250L860 254L883 253L904 225L919 221L919 211L912 195L900 187L891 188L884 183L868 179L845 189L840 212L842 232L847 236L832 242L831 246Z", "c": [874, 216], "r": 0}, {"n": "Cerro Corá", "d": "M598 355L617 354L630 360L634 339L641 322L649 300L640 290L633 289L623 290L620 297L609 298L612 318L604 324L599 333L590 338L594 352L598 355Z", "c": [621, 324], "r": 2}, {"n": "Coronel Ezequiel", "d": "M630 428L650 437L684 441L684 441L672 417L668 409L661 408L634 413L630 428Z", "c": [657, 424], "r": 1}, {"n": "Coronel João Pessoa", "d": "M38 410L44 417L57 407L65 398L71 386L71 382L69 374L55 386L46 387L38 396L38 410Z", "c": [53, 396], "r": 3}, {"n": "Cruzeta", "d": "M500 456L504 457L509 434L506 414L501 408L489 410L483 400L467 392L464 393L460 407L477 433L473 441L488 446L500 456Z", "c": [486, 423], "r": 2}, {"n": "Currais Novos", "d": "M617 409L630 406L640 393L640 370L630 360L617 354L598 355L585 358L577 364L572 360L561 365L546 361L541 363L542 379L550 394L546 406L557 412L561 425L573 432L575 424L593 426L603 407L617 409Z", "c": [590, 388], "r": 2}, {"n": "Doutor Severiano", "d": "M42 360L57 375L67 372L73 361L76 348L68 351L65 341L58 342L51 348L42 360Z", "c": [60, 358], "r": 3}, {"n": "Parnamirim", "d": "M901 315L914 314L924 309L932 310L948 322L940 312L939 299L933 300L922 291L904 286L901 315Z", "c": [918, 303], "r": 0}, {"n": "Encanto", "d": "M76 348L73 361L69 374L71 382L84 375L93 376L101 371L94 345L85 351L76 348Z", "c": [85, 364], "r": 3}, {"n": "Equador", "d": "M558 556L554 546L544 545L538 550L527 549L522 554L513 549L512 555L504 576L502 582L510 592L518 592L524 579L533 580L546 580L556 565L558 556Z", "c": [530, 567], "r": 2}, {"n": "Espírito Santo", "d": "M907 428L909 415L904 383L895 379L893 401L888 413L889 431L897 437L908 428L907 428Z", "c": [899, 410], "r": 0}, {"n": "Extremoz", "d": "M883 253L896 256L909 246L926 257L929 245L922 237L919 221L904 225L883 253Z", "c": [908, 240], "r": 0}, {"n": "Felipe Guerra", "d": "M262 172L232 213L241 217L256 227L282 210L286 188L265 177L262 172Z", "c": [261, 201], "r": 3}, {"n": "Fernando Pedroza", "d": "M636 248L622 251L612 247L590 245L568 245L556 261L561 264L572 260L605 271L613 286L633 289L636 248Z", "c": [604, 262], "r": 2}, {"n": "Florânia", "d": "M467 392L483 400L489 410L501 408L506 414L509 411L519 387L497 380L512 368L515 353L512 342L490 341L478 339L466 350L457 351L459 363L468 366L468 375L451 379L467 392Z", "c": [489, 373], "r": 2}, {"n": "Francisco Dantas", "d": "M117 339L128 353L140 358L156 361L166 353L159 343L145 331L137 316L129 319L118 332L117 339Z", "c": [139, 341], "r": 3}, {"n": "Frutuoso Gomes", "d": "M223 386L222 369L205 355L206 361L198 372L223 386Z", "c": [212, 371], "r": 3}, {"n": "Galinhos", "d": "M683 76L667 81L644 81L631 78L626 82L632 88L635 111L635 133L669 125L683 76Z", "c": [654, 102], "r": 2}, {"n": "Goianinha", "d": "M904 383L909 415L907 428L917 422L936 423L936 415L942 408L939 400L940 386L926 388L918 393L904 383Z", "c": [923, 405], "r": 0}, {"n": "Governador Dix-Sept Rosado", "d": "M262 172L265 177L286 188L282 210L305 209L319 214L335 185L359 185L357 181L359 161L324 139L281 130L225 114L226 120L226 135L219 141L265 168L262 172Z", "c": [294, 162], "r": 3}, {"n": "Grossos", "d": "M401 40L396 40L379 22L366 30L366 40L356 40L382 52L391 46L394 59L402 56L401 40Z", "c": [382, 40], "r": 3}, {"n": "Guamaré", "d": "M610 123L635 133L635 111L632 88L626 82L620 78L600 76L593 91L610 123Z", "c": [617, 102], "r": 2}, {"n": "Ielmo Marinho", "d": "M853 282L860 254L857 250L846 250L831 246L830 251L810 249L810 249L803 250L808 270L820 291L838 295L849 281L853 282Z", "c": [832, 268], "r": 1}, {"n": "Ipanguaçu", "d": "M477 175L474 185L465 199L471 211L467 219L489 230L507 231L501 220L513 211L521 198L520 181L477 175Z", "c": [493, 201], "r": 3}, {"n": "Ipueira", "d": "M375 551L387 552L398 544L404 535L419 532L413 524L396 528L384 534L368 526L366 534L370 548L375 551Z", "c": [388, 538], "r": 2}, {"n": "Itajá", "d": "M467 219L471 229L468 248L480 252L496 260L505 261L520 246L512 241L507 231L489 230L467 219Z", "c": [491, 242], "r": 3}, {"n": "Itaú", "d": "M181 290L191 287L192 301L203 294L201 260L207 258L200 244L192 268L175 277L164 287L167 288L181 290Z", "c": [191, 278], "r": 3}, {"n": "Jaçanã", "d": "M684 441L650 437L630 428L631 435L642 437L649 445L663 444L680 444L684 441Z", "c": [654, 439], "r": 1}, {"n": "Jandaíra", "d": "M650 173L667 173L675 179L693 165L703 176L712 181L707 163L700 137L696 136L682 133L669 125L635 133L650 173Z", "c": [672, 152], "r": 1}, {"n": "Janduís", "d": "M342 329L330 317L321 323L318 300L305 298L294 306L289 316L278 322L288 331L300 344L315 353L324 347L342 329Z", "c": [310, 326], "r": 3}, {"n": "Januário Cicco", "d": "M832 381L836 366L837 352L833 342L833 342L830 340L826 349L820 353L807 364L804 375L786 374L780 377L801 381L802 387L813 383L827 383L832 381Z", "c": [819, 368], "r": 1}, {"n": "Japi", "d": "M745 426L735 423L720 433L719 455L719 459L725 461L745 460L770 459L754 450L749 445L752 430L745 426Z", "c": [737, 444], "r": 1}, {"n": "Jardim de Angicos", "d": "M693 233L704 245L718 249L728 249L726 237L734 226L712 181L693 233Z", "c": [714, 222], "r": 2}, {"n": "Jardim de Piranhas", "d": "M334 433L336 446L353 451L368 437L380 427L380 394L387 385L401 376L397 368L384 383L376 385L366 395L365 403L354 403L349 411L341 415L334 433Z", "c": [361, 419], "r": 2}, {"n": "Jardim do Seridó", "d": "M514 503L521 496L529 493L526 485L519 473L504 467L483 474L465 468L452 469L456 484L463 492L474 499L489 512L503 509L514 503Z", "c": [492, 487], "r": 2}, {"n": "João Câmara", "d": "M734 226L741 227L749 220L774 228L779 223L779 179L774 177L760 181L756 138L717 145L707 163L712 181L734 226Z", "c": [744, 184], "r": 1}, {"n": "João Dias", "d": "M229 394L224 397L209 397L200 401L193 405L195 414L211 418L219 407L232 406L229 394Z", "c": [211, 405], "r": 3}, {"n": "José da Penha", "d": "M77 429L90 434L100 441L103 432L107 424L101 418L101 406L87 403L78 412L78 416L77 429Z", "c": [91, 420], "r": 3}, {"n": "Jucurutu", "d": "M468 320L456 318L452 308L446 303L456 292L445 276L436 283L435 292L429 297L421 323L406 315L397 325L395 333L392 340L392 366L397 368L401 376L413 390L427 388L438 387L451 379L468 375L468 366L459 363L457 351L466 350L478 339L477 323L468 320Z", "c": [433, 343], "r": 3}, {"n": "Jundiá", "d": "M886 388L883 411L888 413L893 401L895 379L889 377L886 388Z", "c": [889, 395], "r": 1}, {"n": "Lagoa d'Anta", "d": "M799 440L830 444L834 441L831 433L819 432L814 422L807 416L799 413L796 424L799 440Z", "c": [811, 431], "r": 1}, {"n": "Lagoa de Pedras", "d": "M827 383L854 390L863 396L872 384L878 370L869 363L861 365L860 369L838 382L832 381L827 383Z", "c": [859, 379], "r": 1}, {"n": "Lagoa de Velhos", "d": "M730 330L758 347L765 338L770 331L755 312L730 330Z", "c": [752, 330], "r": 1}, {"n": "Lagoa Nova", "d": "M598 355L594 352L590 338L569 340L562 342L537 351L541 363L546 361L561 365L572 360L577 364L585 358L598 355Z", "c": [568, 352], "r": 2}, {"n": "Lagoa Salgada", "d": "M861 365L855 360L837 352L836 366L832 381L838 382L860 369L861 365Z", "c": [845, 367], "r": 1}, {"n": "Lajes", "d": "M639 240L636 248L633 289L640 290L649 300L652 292L667 286L673 290L680 284L679 275L693 233L671 216L671 209L663 203L672 191L675 179L667 173L650 173L661 185L639 240Z", "c": [661, 245], "r": 2}, {"n": "Lajes Pintadas", "d": "M649 372L667 372L674 384L689 380L688 355L677 351L663 360L649 366L649 372Z", "c": [674, 367], "r": 1}, {"n": "Lucrécia", "d": "M205 355L222 369L219 358L225 352L210 342L213 349L205 355Z", "c": [216, 355], "r": 3}, {"n": "Luís Gomes", "d": "M47 437L59 438L67 451L75 451L74 449L77 429L78 416L61 421L57 407L44 417L44 417L36 425L37 433L47 437Z", "c": [59, 429], "r": 3}, {"n": "Macaíba", "d": "M904 286L905 280L897 282L864 285L853 282L849 281L838 295L826 308L835 326L830 340L833 342L880 323L901 315L904 286Z", "c": [865, 307], "r": 0}, {"n": "Macau", "d": "M600 76L588 73L572 71L563 79L544 76L544 80L516 77L508 79L514 92L512 102L557 114L565 126L563 137L571 137L570 164L591 155L607 140L610 123L593 91L600 76Z", "c": [569, 108], "r": 2}, {"n": "Major Sales", "d": "M77 429L74 449L85 443L90 434L77 429Z", "c": [81, 438], "r": 3}, {"n": "Marcelino Vieira", "d": "M152 380L133 375L122 380L115 387L101 395L101 406L101 418L107 424L103 432L123 432L134 427L141 417L151 396L152 380Z", "c": [125, 404], "r": 3}, {"n": "Martins", "d": "M182 371L196 369L198 372L206 361L205 355L213 349L210 342L206 335L196 329L186 328L180 335L173 347L184 354L182 371Z", "c": [193, 349], "r": 3}, {"n": "Maxaranguape", "d": "M845 189L868 179L884 183L891 188L900 187L912 195L910 185L903 180L902 172L893 158L872 174L851 178L845 189Z", "c": [885, 177], "r": 0}, {"n": "Messias Targino", "d": "M342 329L324 347L315 353L300 344L288 331L283 336L298 368L315 366L318 357L332 357L336 350L335 345L342 329Z", "c": [309, 351], "r": 3}, {"n": "Montanhas", "d": "M920 469L906 458L905 449L896 449L889 474L907 475L920 469Z", "c": [902, 464], "r": 0}, {"n": "Monte Alegre", "d": "M886 376L893 365L900 347L893 340L882 342L865 341L857 348L842 341L833 342L837 352L855 360L861 365L869 363L878 370L886 376Z", "c": [872, 354], "r": 1}, {"n": "Monte das Gameleiras", "d": "M752 430L749 445L754 450L770 459L771 458L774 441L752 430Z", "c": [762, 444], "r": 1}, {"n": "Mossoró", "d": "M281 130L324 139L359 161L357 181L359 185L392 188L405 134L397 135L397 100L409 100L409 88L402 83L398 69L403 63L402 56L394 59L391 46L382 52L356 40L345 37L340 29L323 30L318 22L312 23L306 34L304 54L307 59L281 130Z", "c": [351, 102], "r": 3}, {"n": "Natal", "d": "M904 286L922 291L933 300L939 299L932 290L932 272L926 257L909 246L902 254L903 262L913 266L913 272L905 280L904 286Z", "c": [919, 273], "r": 0}, {"n": "Nísia Floresta", "d": "M914 314L919 325L917 345L919 347L921 373L933 372L938 367L955 365L955 342L948 322L932 310L924 309L914 314Z", "c": [935, 342], "r": 0}, {"n": "Nova Cruz", "d": "M861 459L871 460L882 466L889 474L896 449L897 437L880 437L870 431L860 437L841 438L834 441L830 444L823 459L828 461L842 457L861 459Z", "c": [865, 449], "r": 1}, {"n": "Olho d'Água do Borges", "d": "M230 327L238 330L243 338L257 340L256 332L261 325L263 311L240 303L240 303L229 316L230 327Z", "c": [246, 321], "r": 3}, {"n": "Ouro Branco", "d": "M456 484L444 495L444 502L438 520L445 524L450 540L463 533L484 526L482 511L489 512L474 499L463 492L456 484Z", "c": [461, 513], "r": 2}, {"n": "Paraná", "d": "M100 441L90 434L85 443L74 449L75 451L90 465L99 458L106 459L100 441Z", "c": [91, 450], "r": 3}, {"n": "Paraú", "d": "M386 279L399 290L429 297L441 265L424 258L411 233L391 252L379 250L378 270L386 279Z", "c": [409, 268], "r": 3}, {"n": "Parazinho", "d": "M756 138L753 118L756 112L723 119L710 124L696 136L700 137L707 163L717 145L756 138Z", "c": [727, 132], "r": 1}, {"n": "Parelhas", "d": "M513 549L522 554L527 549L538 550L544 545L554 546L558 556L563 556L572 550L573 532L565 527L559 520L569 493L561 492L551 486L538 488L526 485L529 493L521 496L514 503L519 512L517 532L512 543L513 549Z", "c": [542, 521], "r": 2}, {"n": "Rio do Fogo", "d": "M893 158L885 151L881 132L877 128L868 145L851 178L872 174L893 158Z", "c": [873, 157], "r": 0}, {"n": "Passa e Fica", "d": "M808 451L817 452L823 459L830 444L799 440L801 449L808 451Z", "c": [815, 447], "r": 1}, {"n": "Passagem", "d": "M884 395L872 394L867 401L866 414L876 415L884 395Z", "c": [874, 404], "r": 1}, {"n": "Patu", "d": "M247 375L257 379L272 375L285 369L298 368L283 336L288 331L278 322L263 311L261 325L256 332L257 340L253 357L247 375Z", "c": [270, 350], "r": 3}, {"n": "Santa Maria", "d": "M808 270L803 250L770 250L770 277L765 287L780 292L796 291L800 271L808 270Z", "c": [786, 270], "r": 1}, {"n": "Pau dos Ferros", "d": "M101 371L112 369L121 373L122 380L133 375L152 380L157 373L156 361L140 358L128 353L117 339L100 330L100 339L94 345L101 371Z", "c": [122, 359], "r": 3}, {"n": "Pedra Grande", "d": "M767 76L735 71L723 119L756 112L767 76Z", "c": [744, 94], "r": 0}, {"n": "Pedra Preta", "d": "M675 179L672 191L663 203L671 209L671 216L693 233L712 181L703 176L693 165L675 179Z", "c": [688, 197], "r": 2}, {"n": "Pedro Avelino", "d": "M650 173L635 133L610 123L607 140L591 155L583 217L627 232L639 240L661 185L650 173Z", "c": [620, 184], "r": 2}, {"n": "Pedro Velho", "d": "M896 449L905 449L906 458L920 469L928 477L942 477L941 472L931 440L921 442L908 428L897 437L896 449Z", "c": [920, 453], "r": 0}, {"n": "Pendências", "d": "M512 102L516 113L513 126L506 129L530 156L560 162L564 167L570 164L571 137L563 137L565 126L557 114L512 102Z", "c": [541, 134], "r": 3}, {"n": "Pilões", "d": "M178 397L151 396L141 417L153 412L160 414L172 411L178 397Z", "c": [160, 405], "r": 3}, {"n": "Poço Branco", "d": "M779 223L789 228L792 236L810 249L810 249L807 226L803 214L800 190L811 189L796 181L779 179L779 223Z", "c": [793, 210], "r": 1}, {"n": "Portalegre", "d": "M173 318L161 324L156 329L145 331L159 343L166 353L173 347L180 335L173 318Z", "c": [166, 335], "r": 3}, {"n": "Porto do Mangue", "d": "M458 90L465 95L494 102L507 96L512 102L514 92L508 79L516 77L490 62L478 47L464 52L464 77L452 77L446 83L446 90L458 90Z", "c": [482, 79], "r": 3}, {"n": "Serra Caiada", "d": "M786 374L804 375L807 364L820 353L795 347L785 347L769 338L765 338L758 347L758 347L759 362L762 365L783 366L786 374Z", "c": [785, 357], "r": 1}, {"n": "Pureza", "d": "M811 189L828 189L835 194L845 189L851 178L868 145L857 143L836 147L822 139L807 146L786 160L774 177L779 179L796 181L811 189Z", "c": [823, 166], "r": 0}, {"n": "Rafael Fernandes", "d": "M94 388L101 395L115 387L122 380L121 373L112 369L101 371L93 376L94 388Z", "c": [107, 381], "r": 3}, {"n": "Rafael Godeiro", "d": "M228 345L238 360L246 363L253 357L257 340L243 338L238 330L230 327L228 345Z", "c": [241, 346], "r": 3}, {"n": "Riacho da Cruz", "d": "M192 301L191 287L181 290L171 296L166 304L156 309L161 324L173 318L176 315L189 316L196 311L192 301Z", "c": [177, 306], "r": 3}, {"n": "Riacho de Santana", "d": "M94 388L86 393L71 386L65 398L57 407L61 421L78 416L78 412L87 403L101 406L101 395L94 388Z", "c": [77, 402], "r": 3}, {"n": "Riachuelo", "d": "M726 254L731 263L730 272L750 303L751 304L755 302L765 287L770 277L770 250L726 254Z", "c": [751, 272], "r": 1}, {"n": "Rodolfo Fernandes", "d": "M164 287L152 260L136 281L135 295L125 306L124 310L135 312L140 306L152 301L167 288L164 287Z", "c": [146, 289], "r": 3}, {"n": "Tibau", "d": "M379 22L371 9L342 16L318 22L323 30L340 29L345 37L356 40L366 40L366 30L379 22Z", "c": [352, 24], "r": 3}, {"n": "Ruy Barbosa", "d": "M719 300L750 303L730 272L715 273L706 282L719 300Z", "c": [727, 288], "r": 1}, {"n": "Santa Cruz", "d": "M672 417L691 409L701 408L719 455L720 433L735 423L745 426L732 371L719 374L714 366L714 354L701 346L688 355L689 380L674 384L668 409L672 417Z", "c": [708, 394], "r": 1}, {"n": "Santana do Matos", "d": "M633 289L613 286L605 271L572 260L561 264L556 261L539 261L532 257L527 247L520 246L505 261L496 260L500 273L500 289L488 303L468 320L477 323L478 339L490 341L512 342L515 353L533 357L537 351L562 342L564 324L581 307L592 303L598 288L605 287L620 297L623 290L633 289Z", "c": [538, 301], "r": 2}, {"n": "Santana do Seridó", "d": "M514 503L503 509L489 512L482 511L484 526L501 541L501 555L512 555L513 549L512 543L517 532L519 512L514 503Z", "c": [503, 526], "r": 2}, {"n": "Santo Antônio", "d": "M834 441L841 438L860 437L870 431L876 415L866 414L867 401L863 396L854 390L854 401L845 408L831 404L807 416L814 422L819 432L831 433L834 441Z", "c": [845, 419], "r": 1}, {"n": "São Bento do Norte", "d": "M723 119L735 71L715 66L700 69L693 117L710 124L723 119Z", "c": [713, 94], "r": 2}, {"n": "São Bento do Trairí", "d": "M684 441L689 437L709 458L719 459L719 455L701 408L691 409L672 417L684 441Z", "c": [697, 431], "r": 1}, {"n": "São Fernando", "d": "M401 376L387 385L380 394L380 427L368 437L388 446L411 441L419 434L417 423L417 406L427 388L413 390L401 376Z", "c": [398, 414], "r": 2}, {"n": "São Francisco do Oeste", "d": "M117 339L118 332L129 319L137 316L135 312L124 310L113 317L100 330L117 339Z", "c": [118, 323], "r": 3}, {"n": "São Gonçalo do Amarante", "d": "M853 282L864 285L897 282L905 280L913 272L913 266L903 262L902 254L909 246L896 256L883 253L860 254L853 282Z", "c": [882, 269], "r": 0}, {"n": "São João do Sabugi", "d": "M354 515L368 526L384 534L396 528L413 524L419 532L429 527L411 513L409 506L390 494L380 496L371 503L357 505L354 515Z", "c": [388, 515], "r": 2}, {"n": "São José de Mipibu", "d": "M882 342L893 340L900 347L893 365L886 376L889 377L895 379L904 383L900 371L921 373L919 347L917 345L919 325L914 314L901 315L880 323L877 333L882 342Z", "c": [903, 344], "r": 0}, {"n": "São José do Campestre", "d": "M802 387L801 381L780 377L774 382L763 414L751 426L745 426L752 430L774 441L796 424L799 413L807 416L800 392L802 387Z", "c": [781, 409], "r": 1}, {"n": "São José do Seridó", "d": "M452 469L465 468L483 474L504 467L500 456L488 446L473 441L450 461L452 469Z", "c": [478, 459], "r": 2}, {"n": "São Miguel", "d": "M38 410L38 396L46 387L55 386L69 374L73 361L67 372L57 375L42 360L39 370L25 380L27 388L13 407L21 405L38 410Z", "c": [40, 385], "r": 3}, {"n": "São Miguel do Gostoso", "d": "M814 86L808 87L767 76L756 112L753 118L756 138L775 134L790 135L796 130L810 109L814 86Z", "c": [781, 107], "r": 0}, {"n": "São Paulo do Potengi", "d": "M765 287L755 302L751 304L755 312L770 331L789 327L800 322L795 305L796 291L780 292L765 287Z", "c": [777, 309], "r": 1}, {"n": "São Pedro", "d": "M838 295L820 291L808 270L800 271L796 291L795 305L800 322L805 320L826 308L838 295Z", "c": [810, 297], "r": 1}, {"n": "São Rafael", "d": "M496 260L480 252L468 248L449 259L444 268L445 276L456 292L446 303L452 308L456 318L468 320L488 303L500 289L500 273L496 260Z", "c": [472, 282], "r": 3}, {"n": "São Tomé", "d": "M706 282L692 286L680 284L673 290L667 286L652 292L649 300L641 322L634 339L630 360L640 370L649 372L649 366L663 360L677 351L688 355L701 346L716 331L720 317L719 300L706 282Z", "c": [675, 324], "r": 1}, {"n": "São Vicente", "d": "M546 406L550 394L542 379L541 363L537 351L533 357L520 366L517 383L519 387L509 411L518 403L539 400L546 406Z", "c": [531, 383], "r": 2}, {"n": "Senador Elói de Souza", "d": "M765 338L769 338L785 347L795 347L820 353L826 349L806 331L805 320L800 322L789 327L770 331L765 338Z", "c": [796, 338], "r": 1}, {"n": "Senador Georgino Avelino", "d": "M938 367L951 378L956 377L955 365L938 367Z", "c": [949, 371], "r": 0}, {"n": "Serra de São Bento", "d": "M801 449L799 440L796 424L774 441L771 458L789 455L801 449Z", "c": [787, 444], "r": 1}, {"n": "Serra do Mel", "d": "M464 52L448 51L448 60L436 60L425 81L409 81L409 88L409 100L397 100L397 135L405 134L425 135L459 135L458 90L446 90L446 83L452 77L464 77L464 52Z", "c": [432, 101], "r": 3}, {"n": "Serra Negra do Norte", "d": "M353 451L336 446L332 466L325 472L313 472L309 492L313 507L308 520L329 517L346 518L354 515L357 505L371 503L380 496L376 482L369 469L353 451Z", "c": [342, 487], "r": 2}, {"n": "Serrinha", "d": "M854 390L827 383L813 383L802 387L800 392L807 416L831 404L845 408L854 401L854 390Z", "c": [825, 397], "r": 1}, {"n": "Serrinha dos Pintos", "d": "M182 371L184 354L173 347L166 353L156 361L157 373L162 384L170 384L182 371Z", "c": [170, 366], "r": 3}, {"n": "Severiano Melo", "d": "M164 287L175 277L192 268L200 244L152 260L164 287Z", "c": [176, 264], "r": 3}, {"n": "Sítio Novo", "d": "M701 346L714 354L714 366L719 374L732 371L758 347L758 347L730 330L701 346Z", "c": [729, 351], "r": 1}, {"n": "Taboleiro Grande", "d": "M181 290L167 288L152 301L140 306L135 312L137 316L145 331L156 329L161 324L156 309L166 304L171 296L181 290Z", "c": [154, 310], "r": 3}, {"n": "Taipu", "d": "M810 249L830 251L831 246L832 242L847 236L842 232L840 212L845 189L835 194L828 189L811 189L800 190L803 214L807 226L810 249Z", "c": [822, 217], "r": 0}, {"n": "Tangará", "d": "M786 374L783 366L762 365L759 362L758 347L732 371L745 426L751 426L763 414L774 382L780 377L786 374Z", "c": [755, 386], "r": 1}, {"n": "Tenente Ananias", "d": "M100 441L106 459L116 463L129 461L135 469L149 453L144 451L134 427L123 432L103 432L100 441Z", "c": [123, 447], "r": 3}, {"n": "Tenente Laurentino Cruz", "d": "M519 387L517 383L520 366L533 357L515 353L512 368L497 380L519 387Z", "c": [515, 370], "r": 2}, {"n": "Tibau do Sul", "d": "M972 405L971 391L964 388L956 377L951 378L940 386L939 400L942 408L949 404L961 399L969 404L972 405Z", "c": [954, 393], "r": 0}, {"n": "Timbaúba dos Batistas", "d": "M368 437L353 451L369 469L376 482L380 479L386 449L388 446L368 437Z", "c": [372, 456], "r": 2}, {"n": "Touros", "d": "M877 128L868 115L857 108L848 97L826 91L814 86L810 109L796 130L790 135L775 134L756 138L760 181L774 177L786 160L807 146L822 139L836 147L857 143L868 145L877 128Z", "c": [816, 131], "r": 0}, {"n": "Triunfo Potiguar", "d": "M386 279L368 302L395 333L397 325L406 315L421 323L429 297L429 297L399 290L386 279Z", "c": [398, 305], "r": 3}, {"n": "Umarizal", "d": "M186 328L196 329L206 335L210 342L225 352L228 345L230 327L229 316L240 303L227 307L196 311L189 316L186 328Z", "c": [214, 325], "r": 3}, {"n": "Upanema", "d": "M379 250L391 252L411 233L392 188L359 185L335 185L319 214L312 259L338 251L354 248L379 250Z", "c": [360, 221], "r": 3}, {"n": "Várzea", "d": "M870 431L880 437L897 437L889 431L888 413L883 411L886 388L884 395L876 415L870 431Z", "c": [882, 422], "r": 1}, {"n": "Venha-Ver", "d": "M16 424L24 420L31 424L44 417L44 417L38 410L21 405L13 407L10 414L16 424Z", "c": [26, 414], "r": 3}, {"n": "Vera Cruz", "d": "M833 342L842 341L857 348L865 341L882 342L877 333L880 323L833 342L833 342Z", "c": [863, 337], "r": 1}, {"n": "Viçosa", "d": "M189 316L176 315L173 318L180 335L186 328L189 316Z", "c": [181, 323], "r": 3}, {"n": "Vila Flor", "d": "M969 404L961 399L949 404L949 418L958 419L966 416L969 404Z", "c": [958, 410], "r": 0}]};
 const VIZ = {"CE": "M-475 -541L-497 -544L-534 -532L-580 -531L-672 -517L-718 -521L-732 -512L-718 -498L-715 -476L-732 -441L-757 -395L-733 -385L-727 -356L-744 -337L-735 -304L-710 -296L-711 -246L-707 -227L-694 -213L-683 -185L-671 -169L-672 -168L-677 -130L-685 -118L-693 -90L-710 -62L-692 -37L-708 3L-712 19L-678 61L-666 79L-626 101L-628 174L-626 189L-620 229L-620 263L-611 320L-619 340L-606 356L-605 388L-585 420L-588 463L-573 490L-566 511L-503 526L-474 546L-489 582L-498 621L-511 657L-516 686L-491 699L-467 689L-439 686L-416 700L-348 691L-344 692L-304 688L-265 716L-251 731L-228 728L-224 755L-209 765L-203 768L-175 780L-143 795L-131 809L-128 833L-108 821L-94 830L-93 829L-74 804L-26 770L-26 769L-17 757L19 690L18 668L0 659L-6 649L-13 612L-14 612L-39 598L-39 575L-14 558L2 540L-9 533L-14 519L-8 498L4 471L3 472L22 442L16 424L14 407L27 388L42 360L58 342L76 348L94 345L100 330L124 310L125 306L152 260L146 238L160 224L195 191L219 141L226 135L226 120L225 114L256 69L266 34L312 23L318 22L342 16L371 9L351 -27L293 -42L276 -50L231 -102L210 -114L128 -190L108 -216L59 -266L42 -298L9 -301L-9 -304L-50 -341L-84 -363L-120 -379L-148 -401L-172 -430L-206 -440L-252 -469L-298 -491L-358 -527L-424 -542L-475 -541Z", "PB": "M284 732L298 719L322 696L335 696L354 678L368 674L391 684L425 703L435 709L443 729L432 735L432 735L418 740L385 772L395 789L398 795L398 812L393 817L344 858L399 878L400 906L396 918L433 951L451 953L464 941L497 923L524 914L540 902L555 854L565 845L589 849L602 820L639 826L651 807L676 813L704 820L709 821L725 814L742 808L757 803L767 801L797 791L813 780L838 775L845 739L847 731L863 727L883 720L888 714L891 712L905 705L939 706L985 725L985 735L1021 746L1026 749L1034 705L1034 666L1024 614L1019 607L1016 593L1008 563L1001 536L1000 523L990 491L990 460L951 464L941 477L928 477L920 469L889 474L882 466L870 460L861 459L823 459L808 451L801 449L771 458L770 459L745 460L719 459L684 441L684 441L663 444L649 445L630 428L634 413L630 406L617 409L573 432L567 457L580 469L591 498L569 493L565 527L563 556L558 556L556 565L533 580L504 576L512 555L484 526L463 533L450 540L438 520L429 527L419 532L398 544L375 551L368 526L354 515L308 520L313 472L336 446L334 433L349 411L376 385L397 368L392 340L370 335L336 350L298 368L272 375L247 375L229 394L211 418L190 439L161 456L149 453L136 469L106 459L90 465L75 451L47 437L44 417L16 424L22 442L3 472L4 471L-8 498L-14 519L-9 533L2 540L-14 558L-39 575L-39 598L-14 612L-13 612L-6 649L0 659L18 668L19 690L-17 757L-26 769L7 805L44 795L50 795L72 784L84 801L108 823L132 816L136 822L149 810L168 811L180 808L194 789L231 778L235 770L237 765L240 762L271 742L284 732Z"};
 </script>
 <script>
-{
+(async () => {
 /* ============ CONFIGURAÇÃO ============ */
 const CONFIG = {
   pixChave:  "00000000000000",   // chave Pix (CNPJ só números, e-mail, telefone +55..., ou chave aleatória)
@@ -1232,7 +1496,7 @@ const VALORES = [
   {v:50, nota:"Paga o lanche da turma"}
 ];
 // Exemplo até o site ir ao ar (substituído pelo ranking real quando CONFIG.rankingURL existir)
-const RANKING_EXEMPLO = [["Mossoró",48],["Caicó",41],["Natal",37],["Currais Novos",22],["Parnamirim",19],["Pau dos Ferros",14],["Santa Cruz",11],["Assú",9],["Apodi",7],["Macaíba",5],["Angicos",4],["Jandaíra",2]];
+const RANKING_EXEMPLO = [["Mossoró",48],["Pau dos Ferros",44],["Caicó",41],["Natal",37],["Currais Novos",22],["Parnamirim",19],["Santa Cruz",11],["Assú",9],["Apodi",7],["Macaíba",5],["Angicos",4],["Jandaíra",2]];
 const PARTIDAS = [
   ["Santuário da Serra da Formiga","Riachuelo","pre"],["A cidade que se chamava Salamandra","São Francisco do Oeste","pre"],
   ["Reserva Ponta do Tubarão","Macau","pre"],["Guamaré e a refinaria","Guamaré","pre"],["Vila Flor e a briga pela sede","Vila Flor","rot"],
@@ -1251,7 +1515,33 @@ const NOMES = GEO.mun.map(m => m.n).sort((a,b)=>a.localeCompare(b,"pt"));
 /* ---------- vídeos e cidades ---------- */
 const URL_ = {ig:c=>`https://www.instagram.com/reel/${c}/`, tt:c=>`https://www.tiktok.com/@paradapotiguar/video/${c}`, yt:c=>`https://youtube.com/shorts/${c}`};
 const VID = Object.fromEntries(VIDEOS.map(v=>[v.id,v]));
-const LINHA = [{"n":1,"c":"Natal","d":"2026-12-01T19:00:00-03:00","v":""},{"n":2,"c":"Parnamirim","d":"2026-12-02T19:00:00-03:00","v":""},{"n":3,"c":"Macaíba","d":"2026-12-03T19:00:00-03:00","v":""},{"n":4,"c":"São Gonçalo do Amarante","d":"2026-12-04T19:00:00-03:00","v":""},{"n":5,"c":"Extremoz","d":"2026-12-05T19:00:00-03:00","v":""},{"n":6,"c":"Ceará-Mirim","d":"2026-12-06T19:00:00-03:00","v":""},{"n":7,"c":"Ielmo Marinho","d":"2026-12-07T19:00:00-03:00","v":""},{"n":8,"c":"São Pedro","d":"2026-12-08T12:00:00-03:00","v":""},{"n":9,"c":"São Paulo do Potengi","d":"2026-12-08T19:00:00-03:00","v":""},{"n":10,"c":"Lagoa de Velhos","d":"2026-12-09T12:00:00-03:00","v":""},{"n":11,"c":"Sítio Novo","d":"2026-12-09T19:00:00-03:00","v":""},{"n":12,"c":"Santa Cruz","d":"2026-12-10T12:00:00-03:00","v":""},{"n":13,"c":"Campo Redondo","d":"2026-12-10T19:00:00-03:00","v":""},{"n":14,"c":"Currais Novos","d":"2026-12-11T12:00:00-03:00","v":""},{"n":15,"c":"Cruzeta","d":"2026-12-11T19:00:00-03:00","v":""},{"n":16,"c":"Caicó","d":"2026-12-12T12:00:00-03:00","v":""},{"n":17,"c":"Jucurutu","d":"2026-12-12T19:00:00-03:00","v":""},{"n":18,"c":"Assú","d":"2026-12-13T12:00:00-03:00","v":""},{"n":19,"c":"Mossoró","d":"2026-12-13T19:00:00-03:00","v":""},{"n":20,"c":"Tibau","d":"2026-12-14T12:00:00-03:00","v":""},{"n":21,"c":"Grossos","d":"2026-12-14T19:00:00-03:00","v":""},{"n":22,"c":"Areia Branca","d":"2026-12-15T12:00:00-03:00","v":""},{"n":23,"c":"Serra do Mel","d":"2026-12-15T19:00:00-03:00","v":""},{"n":24,"c":"Porto do Mangue","d":"2026-12-16T12:00:00-03:00","v":""},{"n":25,"c":"Carnaubais","d":"2026-12-16T19:00:00-03:00","v":""},{"n":26,"c":"Alto do Rodrigues","d":"2026-12-17T12:00:00-03:00","v":""},{"n":27,"c":"Pendências","d":"2026-12-17T19:00:00-03:00","v":""},{"n":28,"c":"Macau","d":"2026-12-18T12:00:00-03:00","v":""},{"n":29,"c":"Guamaré","d":"2026-12-18T19:00:00-03:00","v":""},{"n":30,"c":"Galinhos","d":"2026-12-19T12:00:00-03:00","v":""},{"n":31,"c":"Caiçara do Norte","d":"2026-12-19T19:00:00-03:00","v":""},{"n":32,"c":"São Bento do Norte","d":"2026-12-20T12:00:00-03:00","v":""},{"n":33,"c":"Pedra Grande","d":"2026-12-20T19:00:00-03:00","v":""},{"n":34,"c":"São Miguel do Gostoso","d":"2026-12-21T12:00:00-03:00","v":""},{"n":35,"c":"Parazinho","d":"2026-12-21T19:00:00-03:00","v":""},{"n":36,"c":"Jandaíra","d":"2026-12-22T12:00:00-03:00","v":""},{"n":37,"c":"Pedro Avelino","d":"2026-12-22T19:00:00-03:00","v":""},{"n":38,"c":"Afonso Bezerra","d":"2026-12-23T12:00:00-03:00","v":""},{"n":39,"c":"Ipanguaçu","d":"2026-12-23T19:00:00-03:00","v":""},{"n":40,"c":"Itajá","d":"2026-12-24T12:00:00-03:00","v":""},{"n":41,"c":"São Rafael","d":"2026-12-24T19:00:00-03:00","v":""},{"n":42,"c":"Paraú","d":"2026-12-25T12:00:00-03:00","v":""},{"n":43,"c":"Upanema","d":"2026-12-25T19:00:00-03:00","v":""},{"n":44,"c":"Governador Dix-Sept Rosado","d":"2026-12-26T12:00:00-03:00","v":""},{"n":45,"c":"Baraúna","d":"2026-12-26T19:00:00-03:00","v":""},{"n":46,"c":"Felipe Guerra","d":"2026-12-27T12:00:00-03:00","v":""},{"n":47,"c":"Apodi","d":"2026-12-27T19:00:00-03:00","v":""},{"n":48,"c":"Severiano Melo","d":"2026-12-28T12:00:00-03:00","v":""},{"n":49,"c":"Itaú","d":"2026-12-28T19:00:00-03:00","v":""},{"n":50,"c":"Caraúbas","d":"2026-12-29T12:00:00-03:00","v":""},{"n":51,"c":"Olho d'Água do Borges","d":"2026-12-29T19:00:00-03:00","v":""},{"n":52,"c":"Umarizal","d":"2026-12-30T12:00:00-03:00","v":""},{"n":53,"c":"Viçosa","d":"2026-12-30T19:00:00-03:00","v":""},{"n":54,"c":"Portalegre","d":"2026-12-31T12:00:00-03:00","v":""},{"n":55,"c":"Riacho da Cruz","d":"2026-12-31T19:00:00-03:00","v":""},{"n":56,"c":"Taboleiro Grande","d":"2027-01-01T12:00:00-03:00","v":""},{"n":57,"c":"Rodolfo Fernandes","d":"2027-01-01T19:00:00-03:00","v":""},{"n":58,"c":"São Francisco do Oeste","d":"2027-01-02T12:00:00-03:00","v":""},{"n":59,"c":"Francisco Dantas","d":"2027-01-02T19:00:00-03:00","v":""},{"n":60,"c":"Pau dos Ferros","d":"2027-01-03T12:00:00-03:00","v":""},{"n":61,"c":"Encanto","d":"2027-01-03T19:00:00-03:00","v":""},{"n":62,"c":"Doutor Severiano","d":"2027-01-04T12:00:00-03:00","v":""},{"n":63,"c":"São Miguel","d":"2027-01-04T19:00:00-03:00","v":""},{"n":64,"c":"Venha-Ver","d":"2027-01-05T12:00:00-03:00","v":""},{"n":65,"c":"Luís Gomes","d":"2027-01-05T19:00:00-03:00","v":""},{"n":66,"c":"Major Sales","d":"2027-01-06T12:00:00-03:00","v":""},{"n":67,"c":"Paraná","d":"2027-01-06T19:00:00-03:00","v":""},{"n":68,"c":"Tenente Ananias","d":"2027-01-07T12:00:00-03:00","v":""},{"n":69,"c":"José da Penha","d":"2027-01-07T19:00:00-03:00","v":""},{"n":70,"c":"Riacho de Santana","d":"2027-01-08T12:00:00-03:00","v":""},{"n":71,"c":"Coronel João Pessoa","d":"2027-01-08T19:00:00-03:00","v":""},{"n":72,"c":"Água Nova","d":"2027-01-09T12:00:00-03:00","v":""},{"n":73,"c":"Rafael Fernandes","d":"2027-01-09T19:00:00-03:00","v":""},{"n":74,"c":"Marcelino Vieira","d":"2027-01-10T12:00:00-03:00","v":""},{"n":75,"c":"Pilões","d":"2027-01-10T19:00:00-03:00","v":""},{"n":76,"c":"Alexandria","d":"2027-01-11T12:00:00-03:00","v":""},{"n":77,"c":"João Dias","d":"2027-01-11T19:00:00-03:00","v":""},{"n":78,"c":"Antônio Martins","d":"2027-01-12T12:00:00-03:00","v":""},{"n":79,"c":"Serrinha dos Pintos","d":"2027-01-12T19:00:00-03:00","v":""},{"n":80,"c":"Martins","d":"2027-01-13T12:00:00-03:00","v":""},{"n":81,"c":"Lucrécia","d":"2027-01-13T19:00:00-03:00","v":""},{"n":82,"c":"Frutuoso Gomes","d":"2027-01-14T12:00:00-03:00","v":""},{"n":83,"c":"Almino Afonso","d":"2027-01-14T19:00:00-03:00","v":""},{"n":84,"c":"Rafael Godeiro","d":"2027-01-15T12:00:00-03:00","v":""},{"n":85,"c":"Patu","d":"2027-01-15T19:00:00-03:00","v":""},{"n":86,"c":"Messias Targino","d":"2027-01-16T12:00:00-03:00","v":""},{"n":87,"c":"Janduís","d":"2027-01-16T19:00:00-03:00","v":""},{"n":88,"c":"Campo Grande","d":"2027-01-17T12:00:00-03:00","v":""},{"n":89,"c":"Triunfo Potiguar","d":"2027-01-17T19:00:00-03:00","v":""},{"n":90,"c":"São Fernando","d":"2027-01-18T12:00:00-03:00","v":""},{"n":91,"c":"Jardim de Piranhas","d":"2027-01-18T19:00:00-03:00","v":""},{"n":92,"c":"Timbaúba dos Batistas","d":"2027-01-19T12:00:00-03:00","v":""},{"n":93,"c":"Serra Negra do Norte","d":"2027-01-19T19:00:00-03:00","v":""},{"n":94,"c":"São João do Sabugi","d":"2027-01-20T12:00:00-03:00","v":""},{"n":95,"c":"Ipueira","d":"2027-01-20T19:00:00-03:00","v":""},{"n":96,"c":"Ouro Branco","d":"2027-01-21T12:00:00-03:00","v":""},{"n":97,"c":"Santana do Seridó","d":"2027-01-21T19:00:00-03:00","v":""},{"n":98,"c":"Equador","d":"2027-01-22T12:00:00-03:00","v":""},{"n":99,"c":"Parelhas","d":"2027-01-22T19:00:00-03:00","v":""},{"n":100,"c":"Jardim do Seridó","d":"2027-01-23T12:00:00-03:00","v":""},{"n":101,"c":"São José do Seridó","d":"2027-01-23T19:00:00-03:00","v":""},{"n":102,"c":"Carnaúba dos Dantas","d":"2027-01-24T12:00:00-03:00","v":""},{"n":103,"c":"Acari","d":"2027-01-24T19:00:00-03:00","v":""},{"n":104,"c":"São Vicente","d":"2027-01-25T12:00:00-03:00","v":""},{"n":105,"c":"Tenente Laurentino Cruz","d":"2027-01-25T19:00:00-03:00","v":""},{"n":106,"c":"Florânia","d":"2027-01-26T12:00:00-03:00","v":""},{"n":107,"c":"Santana do Matos","d":"2027-01-26T19:00:00-03:00","v":""},{"n":108,"c":"Angicos","d":"2027-01-27T12:00:00-03:00","v":""},{"n":109,"c":"Fernando Pedroza","d":"2027-01-27T19:00:00-03:00","v":""},{"n":110,"c":"Lajes","d":"2027-01-28T12:00:00-03:00","v":""},{"n":111,"c":"Pedra Preta","d":"2027-01-28T19:00:00-03:00","v":""},{"n":112,"c":"João Câmara","d":"2027-01-29T12:00:00-03:00","v":""},{"n":113,"c":"Jardim de Angicos","d":"2027-01-29T19:00:00-03:00","v":""},{"n":114,"c":"Caiçara do Rio do Vento","d":"2027-01-30T12:00:00-03:00","v":""},{"n":115,"c":"Ruy Barbosa","d":"2027-01-30T19:00:00-03:00","v":""},{"n":116,"c":"Barcelona","d":"2027-01-31T12:00:00-03:00","v":""},{"n":117,"c":"São Tomé","d":"2027-01-31T19:00:00-03:00","v":""},{"n":118,"c":"Cerro Corá","d":"2027-02-01T12:00:00-03:00","v":""},{"n":119,"c":"Bodó","d":"2027-02-01T19:00:00-03:00","v":""},{"n":120,"c":"Lagoa Nova","d":"2027-02-02T12:00:00-03:00","v":""},{"n":121,"c":"Lajes Pintadas","d":"2027-02-02T19:00:00-03:00","v":""},{"n":122,"c":"Coronel Ezequiel","d":"2027-02-03T12:00:00-03:00","v":""},{"n":123,"c":"Jaçanã","d":"2027-02-03T19:00:00-03:00","v":""},{"n":124,"c":"São Bento do Trairí","d":"2027-02-04T12:00:00-03:00","v":""},{"n":125,"c":"Japi","d":"2027-02-04T19:00:00-03:00","v":""},{"n":126,"c":"Monte das Gameleiras","d":"2027-02-05T12:00:00-03:00","v":""},{"n":127,"c":"Serra de São Bento","d":"2027-02-05T19:00:00-03:00","v":""},{"n":128,"c":"Passa e Fica","d":"2027-02-06T12:00:00-03:00","v":""},{"n":129,"c":"Nova Cruz","d":"2027-02-06T19:00:00-03:00","v":""},{"n":130,"c":"Montanhas","d":"2027-02-07T12:00:00-03:00","v":""},{"n":131,"c":"Pedro Velho","d":"2027-02-07T19:00:00-03:00","v":""},{"n":132,"c":"Canguaretama","d":"2027-02-08T12:00:00-03:00","v":""},{"n":133,"c":"Baía Formosa","d":"2027-02-08T19:00:00-03:00","v":""},{"n":134,"c":"Vila Flor","d":"2027-02-09T12:00:00-03:00","v":""},{"n":135,"c":"Tibau do Sul","d":"2027-02-09T19:00:00-03:00","v":""},{"n":136,"c":"Senador Georgino Avelino","d":"2027-02-10T12:00:00-03:00","v":""},{"n":137,"c":"Arez","d":"2027-02-10T19:00:00-03:00","v":""},{"n":138,"c":"Goianinha","d":"2027-02-11T12:00:00-03:00","v":""},{"n":139,"c":"Espírito Santo","d":"2027-02-11T19:00:00-03:00","v":""},{"n":140,"c":"Várzea","d":"2027-02-12T12:00:00-03:00","v":""},{"n":141,"c":"Passagem","d":"2027-02-12T19:00:00-03:00","v":""},{"n":142,"c":"Jundiá","d":"2027-02-13T12:00:00-03:00","v":""},{"n":143,"c":"Brejinho","d":"2027-02-13T19:00:00-03:00","v":""},{"n":144,"c":"Lagoa de Pedras","d":"2027-02-14T12:00:00-03:00","v":""},{"n":145,"c":"Lagoa Salgada","d":"2027-02-14T19:00:00-03:00","v":""},{"n":146,"c":"Januário Cicco","d":"2027-02-15T12:00:00-03:00","v":""},{"n":147,"c":"Serrinha","d":"2027-02-15T19:00:00-03:00","v":""},{"n":148,"c":"Santo Antônio","d":"2027-02-16T12:00:00-03:00","v":""},{"n":149,"c":"Lagoa d'Anta","d":"2027-02-16T19:00:00-03:00","v":""},{"n":150,"c":"São José do Campestre","d":"2027-02-17T12:00:00-03:00","v":""},{"n":151,"c":"Tangará","d":"2027-02-17T19:00:00-03:00","v":""},{"n":152,"c":"Serra Caiada","d":"2027-02-18T12:00:00-03:00","v":""},{"n":153,"c":"Senador Elói de Souza","d":"2027-02-18T19:00:00-03:00","v":""},{"n":154,"c":"Bom Jesus","d":"2027-02-19T12:00:00-03:00","v":""},{"n":155,"c":"Vera Cruz","d":"2027-02-19T19:00:00-03:00","v":""},{"n":156,"c":"Monte Alegre","d":"2027-02-20T12:00:00-03:00","v":""},{"n":157,"c":"São José de Mipibu","d":"2027-02-20T19:00:00-03:00","v":""},{"n":158,"c":"Nísia Floresta","d":"2027-02-21T12:00:00-03:00","v":""},{"n":159,"c":"Santa Maria","d":"2027-02-21T19:00:00-03:00","v":""},{"n":160,"c":"Riachuelo","d":"2027-02-22T12:00:00-03:00","v":""},{"n":161,"c":"Bento Fernandes","d":"2027-02-22T19:00:00-03:00","v":""},{"n":162,"c":"Poço Branco","d":"2027-02-23T12:00:00-03:00","v":""},{"n":163,"c":"Taipu","d":"2027-02-23T19:00:00-03:00","v":""},{"n":164,"c":"Maxaranguape","d":"2027-02-24T12:00:00-03:00","v":""},{"n":165,"c":"Rio do Fogo","d":"2027-02-24T19:00:00-03:00","v":""},{"n":166,"c":"Pureza","d":"2027-02-25T12:00:00-03:00","v":""},{"n":167,"c":"Touros","d":"2027-02-25T19:00:00-03:00","v":""}];
+const DB_ = CONFIG.supabaseURL && CONFIG.supabaseKey ? CONFIG.supabaseURL.replace(/\/$/,"") : "";
+const LOTA = 44;   // poltronas do ônibus: a cidade que lota fura a fila
+// cidades que o dono aprovou para furar a fila (uma por semana). Se o banco demorar, segue a rota normal.
+const EXPRESSOS = await (async () => {
+  if (!DB_) return [{cidade:"Pau dos Ferros", semana:"2026-12-14"}];   // prévia: um exemplo
+  try {
+    const h = {apikey: CONFIG.supabaseKey}; if (/^eyJ/.test(CONFIG.supabaseKey||"")) h.Authorization = "Bearer " + CONFIG.supabaseKey;
+    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 2500);
+    const r = await fetch(DB_ + "/rest/v1/publico_expressos?select=cidade,semana&order=semana.asc", {headers:h, signal:ctl.signal}); clearTimeout(t);
+    const l = r.ok ? await r.json() : [];
+    return Array.isArray(l) ? l.filter(x => x && typeof x.cidade === "string" && /^\d{4}-\d\d-\d\d$/.test(x.semana || "")) : [];
+  } catch { return []; }
+})();
+// a cidade aprovada vira a primeira parada daquela semana; as que estavam na frente andam um horário
+function furaFila(base, exp){
+  const L = base.map(p => ({...p}));
+  for (const e of exp){
+    const i = L.findIndex(p => p.c === e.cidade); if (i < 0 || L[i].v) continue;
+    const ini = new Date(e.semana + "T00:00:00-03:00").getTime();
+    const j = L.findIndex(p => !p.v && new Date(p.d).getTime() >= ini);
+    if (j < 0 || j >= i) continue;
+    const cs = L.map(p => ({c:p.c, v:p.v, fura:p.fura})); const m = cs.splice(i, 1)[0]; m.fura = true; cs.splice(j, 0, m);
+    L.forEach((p, k) => { p.c = cs[k].c; p.v = cs[k].v; p.fura = cs[k].fura; });
+  }
+  return L;
+}
+const LINHA = furaFila([{"n":1,"c":"Natal","d":"2026-12-01T19:00:00-03:00","v":""},{"n":2,"c":"Parnamirim","d":"2026-12-02T19:00:00-03:00","v":""},{"n":3,"c":"Macaíba","d":"2026-12-03T19:00:00-03:00","v":""},{"n":4,"c":"São Gonçalo do Amarante","d":"2026-12-04T19:00:00-03:00","v":""},{"n":5,"c":"Extremoz","d":"2026-12-05T19:00:00-03:00","v":""},{"n":6,"c":"Ceará-Mirim","d":"2026-12-06T19:00:00-03:00","v":""},{"n":7,"c":"Ielmo Marinho","d":"2026-12-07T19:00:00-03:00","v":""},{"n":8,"c":"São Pedro","d":"2026-12-08T12:00:00-03:00","v":""},{"n":9,"c":"São Paulo do Potengi","d":"2026-12-08T19:00:00-03:00","v":""},{"n":10,"c":"Lagoa de Velhos","d":"2026-12-09T12:00:00-03:00","v":""},{"n":11,"c":"Sítio Novo","d":"2026-12-09T19:00:00-03:00","v":""},{"n":12,"c":"Santa Cruz","d":"2026-12-10T12:00:00-03:00","v":""},{"n":13,"c":"Campo Redondo","d":"2026-12-10T19:00:00-03:00","v":""},{"n":14,"c":"Currais Novos","d":"2026-12-11T12:00:00-03:00","v":""},{"n":15,"c":"Cruzeta","d":"2026-12-11T19:00:00-03:00","v":""},{"n":16,"c":"Caicó","d":"2026-12-12T12:00:00-03:00","v":""},{"n":17,"c":"Jucurutu","d":"2026-12-12T19:00:00-03:00","v":""},{"n":18,"c":"Assú","d":"2026-12-13T12:00:00-03:00","v":""},{"n":19,"c":"Mossoró","d":"2026-12-13T19:00:00-03:00","v":""},{"n":20,"c":"Tibau","d":"2026-12-14T12:00:00-03:00","v":""},{"n":21,"c":"Grossos","d":"2026-12-14T19:00:00-03:00","v":""},{"n":22,"c":"Areia Branca","d":"2026-12-15T12:00:00-03:00","v":""},{"n":23,"c":"Serra do Mel","d":"2026-12-15T19:00:00-03:00","v":""},{"n":24,"c":"Porto do Mangue","d":"2026-12-16T12:00:00-03:00","v":""},{"n":25,"c":"Carnaubais","d":"2026-12-16T19:00:00-03:00","v":""},{"n":26,"c":"Alto do Rodrigues","d":"2026-12-17T12:00:00-03:00","v":""},{"n":27,"c":"Pendências","d":"2026-12-17T19:00:00-03:00","v":""},{"n":28,"c":"Macau","d":"2026-12-18T12:00:00-03:00","v":""},{"n":29,"c":"Guamaré","d":"2026-12-18T19:00:00-03:00","v":""},{"n":30,"c":"Galinhos","d":"2026-12-19T12:00:00-03:00","v":""},{"n":31,"c":"Caiçara do Norte","d":"2026-12-19T19:00:00-03:00","v":""},{"n":32,"c":"São Bento do Norte","d":"2026-12-20T12:00:00-03:00","v":""},{"n":33,"c":"Pedra Grande","d":"2026-12-20T19:00:00-03:00","v":""},{"n":34,"c":"São Miguel do Gostoso","d":"2026-12-21T12:00:00-03:00","v":""},{"n":35,"c":"Parazinho","d":"2026-12-21T19:00:00-03:00","v":""},{"n":36,"c":"Jandaíra","d":"2026-12-22T12:00:00-03:00","v":""},{"n":37,"c":"Pedro Avelino","d":"2026-12-22T19:00:00-03:00","v":""},{"n":38,"c":"Afonso Bezerra","d":"2026-12-23T12:00:00-03:00","v":""},{"n":39,"c":"Ipanguaçu","d":"2026-12-23T19:00:00-03:00","v":""},{"n":40,"c":"Itajá","d":"2026-12-24T12:00:00-03:00","v":""},{"n":41,"c":"São Rafael","d":"2026-12-24T19:00:00-03:00","v":""},{"n":42,"c":"Paraú","d":"2026-12-25T12:00:00-03:00","v":""},{"n":43,"c":"Upanema","d":"2026-12-25T19:00:00-03:00","v":""},{"n":44,"c":"Governador Dix-Sept Rosado","d":"2026-12-26T12:00:00-03:00","v":""},{"n":45,"c":"Baraúna","d":"2026-12-26T19:00:00-03:00","v":""},{"n":46,"c":"Felipe Guerra","d":"2026-12-27T12:00:00-03:00","v":""},{"n":47,"c":"Apodi","d":"2026-12-27T19:00:00-03:00","v":""},{"n":48,"c":"Severiano Melo","d":"2026-12-28T12:00:00-03:00","v":""},{"n":49,"c":"Itaú","d":"2026-12-28T19:00:00-03:00","v":""},{"n":50,"c":"Caraúbas","d":"2026-12-29T12:00:00-03:00","v":""},{"n":51,"c":"Olho d'Água do Borges","d":"2026-12-29T19:00:00-03:00","v":""},{"n":52,"c":"Umarizal","d":"2026-12-30T12:00:00-03:00","v":""},{"n":53,"c":"Viçosa","d":"2026-12-30T19:00:00-03:00","v":""},{"n":54,"c":"Portalegre","d":"2026-12-31T12:00:00-03:00","v":""},{"n":55,"c":"Riacho da Cruz","d":"2026-12-31T19:00:00-03:00","v":""},{"n":56,"c":"Taboleiro Grande","d":"2027-01-01T12:00:00-03:00","v":""},{"n":57,"c":"Rodolfo Fernandes","d":"2027-01-01T19:00:00-03:00","v":""},{"n":58,"c":"São Francisco do Oeste","d":"2027-01-02T12:00:00-03:00","v":""},{"n":59,"c":"Francisco Dantas","d":"2027-01-02T19:00:00-03:00","v":""},{"n":60,"c":"Pau dos Ferros","d":"2027-01-03T12:00:00-03:00","v":""},{"n":61,"c":"Encanto","d":"2027-01-03T19:00:00-03:00","v":""},{"n":62,"c":"Doutor Severiano","d":"2027-01-04T12:00:00-03:00","v":""},{"n":63,"c":"São Miguel","d":"2027-01-04T19:00:00-03:00","v":""},{"n":64,"c":"Venha-Ver","d":"2027-01-05T12:00:00-03:00","v":""},{"n":65,"c":"Luís Gomes","d":"2027-01-05T19:00:00-03:00","v":""},{"n":66,"c":"Major Sales","d":"2027-01-06T12:00:00-03:00","v":""},{"n":67,"c":"Paraná","d":"2027-01-06T19:00:00-03:00","v":""},{"n":68,"c":"Tenente Ananias","d":"2027-01-07T12:00:00-03:00","v":""},{"n":69,"c":"José da Penha","d":"2027-01-07T19:00:00-03:00","v":""},{"n":70,"c":"Riacho de Santana","d":"2027-01-08T12:00:00-03:00","v":""},{"n":71,"c":"Coronel João Pessoa","d":"2027-01-08T19:00:00-03:00","v":""},{"n":72,"c":"Água Nova","d":"2027-01-09T12:00:00-03:00","v":""},{"n":73,"c":"Rafael Fernandes","d":"2027-01-09T19:00:00-03:00","v":""},{"n":74,"c":"Marcelino Vieira","d":"2027-01-10T12:00:00-03:00","v":""},{"n":75,"c":"Pilões","d":"2027-01-10T19:00:00-03:00","v":""},{"n":76,"c":"Alexandria","d":"2027-01-11T12:00:00-03:00","v":""},{"n":77,"c":"João Dias","d":"2027-01-11T19:00:00-03:00","v":""},{"n":78,"c":"Antônio Martins","d":"2027-01-12T12:00:00-03:00","v":""},{"n":79,"c":"Serrinha dos Pintos","d":"2027-01-12T19:00:00-03:00","v":""},{"n":80,"c":"Martins","d":"2027-01-13T12:00:00-03:00","v":""},{"n":81,"c":"Lucrécia","d":"2027-01-13T19:00:00-03:00","v":""},{"n":82,"c":"Frutuoso Gomes","d":"2027-01-14T12:00:00-03:00","v":""},{"n":83,"c":"Almino Afonso","d":"2027-01-14T19:00:00-03:00","v":""},{"n":84,"c":"Rafael Godeiro","d":"2027-01-15T12:00:00-03:00","v":""},{"n":85,"c":"Patu","d":"2027-01-15T19:00:00-03:00","v":""},{"n":86,"c":"Messias Targino","d":"2027-01-16T12:00:00-03:00","v":""},{"n":87,"c":"Janduís","d":"2027-01-16T19:00:00-03:00","v":""},{"n":88,"c":"Campo Grande","d":"2027-01-17T12:00:00-03:00","v":""},{"n":89,"c":"Triunfo Potiguar","d":"2027-01-17T19:00:00-03:00","v":""},{"n":90,"c":"São Fernando","d":"2027-01-18T12:00:00-03:00","v":""},{"n":91,"c":"Jardim de Piranhas","d":"2027-01-18T19:00:00-03:00","v":""},{"n":92,"c":"Timbaúba dos Batistas","d":"2027-01-19T12:00:00-03:00","v":""},{"n":93,"c":"Serra Negra do Norte","d":"2027-01-19T19:00:00-03:00","v":""},{"n":94,"c":"São João do Sabugi","d":"2027-01-20T12:00:00-03:00","v":""},{"n":95,"c":"Ipueira","d":"2027-01-20T19:00:00-03:00","v":""},{"n":96,"c":"Ouro Branco","d":"2027-01-21T12:00:00-03:00","v":""},{"n":97,"c":"Santana do Seridó","d":"2027-01-21T19:00:00-03:00","v":""},{"n":98,"c":"Equador","d":"2027-01-22T12:00:00-03:00","v":""},{"n":99,"c":"Parelhas","d":"2027-01-22T19:00:00-03:00","v":""},{"n":100,"c":"Jardim do Seridó","d":"2027-01-23T12:00:00-03:00","v":""},{"n":101,"c":"São José do Seridó","d":"2027-01-23T19:00:00-03:00","v":""},{"n":102,"c":"Carnaúba dos Dantas","d":"2027-01-24T12:00:00-03:00","v":""},{"n":103,"c":"Acari","d":"2027-01-24T19:00:00-03:00","v":""},{"n":104,"c":"São Vicente","d":"2027-01-25T12:00:00-03:00","v":""},{"n":105,"c":"Tenente Laurentino Cruz","d":"2027-01-25T19:00:00-03:00","v":""},{"n":106,"c":"Florânia","d":"2027-01-26T12:00:00-03:00","v":""},{"n":107,"c":"Santana do Matos","d":"2027-01-26T19:00:00-03:00","v":""},{"n":108,"c":"Angicos","d":"2027-01-27T12:00:00-03:00","v":""},{"n":109,"c":"Fernando Pedroza","d":"2027-01-27T19:00:00-03:00","v":""},{"n":110,"c":"Lajes","d":"2027-01-28T12:00:00-03:00","v":""},{"n":111,"c":"Pedra Preta","d":"2027-01-28T19:00:00-03:00","v":""},{"n":112,"c":"João Câmara","d":"2027-01-29T12:00:00-03:00","v":""},{"n":113,"c":"Jardim de Angicos","d":"2027-01-29T19:00:00-03:00","v":""},{"n":114,"c":"Caiçara do Rio do Vento","d":"2027-01-30T12:00:00-03:00","v":""},{"n":115,"c":"Ruy Barbosa","d":"2027-01-30T19:00:00-03:00","v":""},{"n":116,"c":"Barcelona","d":"2027-01-31T12:00:00-03:00","v":""},{"n":117,"c":"São Tomé","d":"2027-01-31T19:00:00-03:00","v":""},{"n":118,"c":"Cerro Corá","d":"2027-02-01T12:00:00-03:00","v":""},{"n":119,"c":"Bodó","d":"2027-02-01T19:00:00-03:00","v":""},{"n":120,"c":"Lagoa Nova","d":"2027-02-02T12:00:00-03:00","v":""},{"n":121,"c":"Lajes Pintadas","d":"2027-02-02T19:00:00-03:00","v":""},{"n":122,"c":"Coronel Ezequiel","d":"2027-02-03T12:00:00-03:00","v":""},{"n":123,"c":"Jaçanã","d":"2027-02-03T19:00:00-03:00","v":""},{"n":124,"c":"São Bento do Trairí","d":"2027-02-04T12:00:00-03:00","v":""},{"n":125,"c":"Japi","d":"2027-02-04T19:00:00-03:00","v":""},{"n":126,"c":"Monte das Gameleiras","d":"2027-02-05T12:00:00-03:00","v":""},{"n":127,"c":"Serra de São Bento","d":"2027-02-05T19:00:00-03:00","v":""},{"n":128,"c":"Passa e Fica","d":"2027-02-06T12:00:00-03:00","v":""},{"n":129,"c":"Nova Cruz","d":"2027-02-06T19:00:00-03:00","v":""},{"n":130,"c":"Montanhas","d":"2027-02-07T12:00:00-03:00","v":""},{"n":131,"c":"Pedro Velho","d":"2027-02-07T19:00:00-03:00","v":""},{"n":132,"c":"Canguaretama","d":"2027-02-08T12:00:00-03:00","v":""},{"n":133,"c":"Baía Formosa","d":"2027-02-08T19:00:00-03:00","v":""},{"n":134,"c":"Vila Flor","d":"2027-02-09T12:00:00-03:00","v":""},{"n":135,"c":"Tibau do Sul","d":"2027-02-09T19:00:00-03:00","v":""},{"n":136,"c":"Senador Georgino Avelino","d":"2027-02-10T12:00:00-03:00","v":""},{"n":137,"c":"Arez","d":"2027-02-10T19:00:00-03:00","v":""},{"n":138,"c":"Goianinha","d":"2027-02-11T12:00:00-03:00","v":""},{"n":139,"c":"Espírito Santo","d":"2027-02-11T19:00:00-03:00","v":""},{"n":140,"c":"Várzea","d":"2027-02-12T12:00:00-03:00","v":""},{"n":141,"c":"Passagem","d":"2027-02-12T19:00:00-03:00","v":""},{"n":142,"c":"Jundiá","d":"2027-02-13T12:00:00-03:00","v":""},{"n":143,"c":"Brejinho","d":"2027-02-13T19:00:00-03:00","v":""},{"n":144,"c":"Lagoa de Pedras","d":"2027-02-14T12:00:00-03:00","v":""},{"n":145,"c":"Lagoa Salgada","d":"2027-02-14T19:00:00-03:00","v":""},{"n":146,"c":"Januário Cicco","d":"2027-02-15T12:00:00-03:00","v":""},{"n":147,"c":"Serrinha","d":"2027-02-15T19:00:00-03:00","v":""},{"n":148,"c":"Santo Antônio","d":"2027-02-16T12:00:00-03:00","v":""},{"n":149,"c":"Lagoa d'Anta","d":"2027-02-16T19:00:00-03:00","v":""},{"n":150,"c":"São José do Campestre","d":"2027-02-17T12:00:00-03:00","v":""},{"n":151,"c":"Tangará","d":"2027-02-17T19:00:00-03:00","v":""},{"n":152,"c":"Serra Caiada","d":"2027-02-18T12:00:00-03:00","v":""},{"n":153,"c":"Senador Elói de Souza","d":"2027-02-18T19:00:00-03:00","v":""},{"n":154,"c":"Bom Jesus","d":"2027-02-19T12:00:00-03:00","v":""},{"n":155,"c":"Vera Cruz","d":"2027-02-19T19:00:00-03:00","v":""},{"n":156,"c":"Monte Alegre","d":"2027-02-20T12:00:00-03:00","v":""},{"n":157,"c":"São José de Mipibu","d":"2027-02-20T19:00:00-03:00","v":""},{"n":158,"c":"Nísia Floresta","d":"2027-02-21T12:00:00-03:00","v":""},{"n":159,"c":"Santa Maria","d":"2027-02-21T19:00:00-03:00","v":""},{"n":160,"c":"Riachuelo","d":"2027-02-22T12:00:00-03:00","v":""},{"n":161,"c":"Bento Fernandes","d":"2027-02-22T19:00:00-03:00","v":""},{"n":162,"c":"Poço Branco","d":"2027-02-23T12:00:00-03:00","v":""},{"n":163,"c":"Taipu","d":"2027-02-23T19:00:00-03:00","v":""},{"n":164,"c":"Maxaranguape","d":"2027-02-24T12:00:00-03:00","v":""},{"n":165,"c":"Rio do Fogo","d":"2027-02-24T19:00:00-03:00","v":""},{"n":166,"c":"Pureza","d":"2027-02-25T12:00:00-03:00","v":""},{"n":167,"c":"Touros","d":"2027-02-25T19:00:00-03:00","v":""}], EXPRESSOS);
 const LINHAN = Object.fromEntries(LINHA.map(p=>[p.c,p]));
 const BORDO = {}
 ;
@@ -1271,8 +1561,8 @@ $("#nVideos").textContent = VIDEOS.length; $("#nFaltam").textContent = 167-total
 $("#leque").insertAdjacentHTML("afterbegin", ["lampiao","sal","natal","santa","cabugi"].map(id=>`<button type="button" data-v="${id}" aria-label="${esc(VID[id].t)}"><img src="assets/capas/${id}.jpg" alt=""></button>`).join(""));
 setTimeout(()=>$("#leque").classList.add("abre"), 600);
 $("#leque").addEventListener("click", e => { const b=e.target.closest("button[data-v]"); if (b) abreVideo(b.dataset.v); });
-$("#capas").innerHTML = VIDEOS.map((v,k)=>`<button class="capa${k>=9?" extra":""}" type="button" data-v="${v.id}"><img src="assets/capas/${v.id}.jpg" alt="" loading="lazy" width="146" height="260"><b>${esc(v.t)}</b><span>${esc(v.cid[0])}${v.cid.length>1?` +${v.cid.length-1}`:""}</span></button>`).join("");
-if (VIDEOS.length<=9) $("#verMais").remove(); else { $("#verMais").textContent = `Ver os outros ${VIDEOS.length-9} vídeos`; $("#verMais").addEventListener("click", () => $(".estante").classList.add("todas")); }
+$("#capas").innerHTML = VIDEOS.map((v,k)=>`<button class="capa${k>=6?" extra":""}" type="button" data-v="${v.id}"><img src="assets/capas/${v.id}.jpg" alt="" loading="lazy" width="146" height="260"><b>${esc(v.t)}</b><span>${esc(v.cid[0])}${v.cid.length>1?` +${v.cid.length-1}`:""}</span></button>`).join("");
+if (VIDEOS.length<=6) $("#verMais").remove(); else { $("#verMais").textContent = `Ver os outros ${VIDEOS.length-6} vídeos`; $("#verMais").addEventListener("click", () => $(".estante").classList.add("todas")); }
 
 /* ---------- letreiro de LED (fonte de pontos 5x7, como nos ônibus) ---------- */
 const F57 = {A:"01110100011000111111100011000110001",B:"11110100011000111110100011000111110",C:"01110100011000010000100001000101110",D:"11110100011000110001100011000111110",E:"11111100001000011110100001000011111",F:"11111100001000011110100001000010000",G:"01110100011000010111100011000101111",H:"10001100011000111111100011000110001",I:"01110001000010000100001000010001110",J:"00111000100001000010000101001001100",K:"10001100101010011000101001001010001",L:"10000100001000010000100001000011111",M:"10001110111010110101100011000110001",N:"10001100011100110101100111000110001",O:"01110100011000110001100011000101110",P:"11110100011000111110100001000010000",Q:"01110100011000110001101011001001101",R:"11110100011000111110101001001010001",S:"01111100001000001110000010000111110",T:"11111001000010000100001000010000100",U:"10001100011000110001100011000101110",V:"10001100011000110001100010101000100",W:"10001100011000110101101011010101010",X:"10001100010101000100010101000110001",Y:"10001100010101000100001000010000100",Z:"11111000010001000100010001000011111",
@@ -1440,16 +1730,45 @@ const enc = encodeURIComponent;
 const DADOS = { cont:{}, ultimos:[], cache:{}, exemplo: !DB };
 const hashTxt = s => { let h=2166136261; for (const ch of String(s)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619)>>>0; } return h; };
 const DEMO_NOMES = ["Maria de Caicó","Seu Didi","@lu.potiguar","Família Medeiros","Tia Neném","João do Alecrim","Rafa","Dona Socorro","@caicoense","Bia e Léo","Zé da Tapioca","Clarinha","Vovó Lourdes","Pedrinho","@sertaneja","Galego","Nanda","Seu Chico do Bar"];
+const DEMO_F = new Set(["Maria de Caicó","@lu.potiguar","Tia Neném","Dona Socorro","Clarinha","@sertaneja","Vovó Lourdes","Nanda"]);
+const instaOk = v => /^[a-z0-9._]{1,30}$/.test(v || "");
+// nome do passageiro; com @ vira link para o perfil (o @ passou pela conferência do banco e é conferido de novo aqui)
+const nomeLink = p => instaOk(p.instagram) ? `<a class="ig" href="https://www.instagram.com/${p.instagram}/" target="_blank" rel="noopener nofollow ugc" title="@${p.instagram}">${esc(p.nome)}</a>` : esc(p.nome);
 function demoPassageiros(c){
   const h = hashTxt(c), n = 3 + h % 12, livres = Array.from({length:44},(_,i)=>i+1), out = [];
   for (let i=0;i<n;i++){ const hh = hashTxt(c+i); const pol = livres.splice(hh % livres.length, 1)[0];
-    out.push({nome: DEMO_NOMES[(h+i*7) % DEMO_NOMES.length] + (i>=DEMO_NOMES.length?" "+i:""), visual: `${CHAPEUS[hh%7][0]}.${(hh>>>4)%6}.${(hh>>>8)%6}`, poltrona: pol, conferido_em: new Date(Date.now()-(i+1)*3.7e6).toISOString()}); }
+    const nm = DEMO_NOMES[(h+i*7) % DEMO_NOMES.length];
+    out.push({nome: nm + (i>=DEMO_NOMES.length?" "+i:""), instagram: nm.startsWith("@") ? nm.slice(1) : "", visual: `${DEMO_F.has(nm)?"f":""}${CHAPEUS[hh%7][0]}.${(hh>>>4)%6}.${(hh>>>8)%6}`, poltrona: pol, conferido_em: new Date(Date.now()-(i+1)*3.7e6).toISOString()}); }
   return out;
 }
 async function passageirosDe(c, fresco){
   if (!fresco && DADOS.cache[c]) return DADOS.cache[c];
-  const l = DB ? await api(`/rest/v1/publico_passageiros?select=nome,visual,poltrona,conferido_em&cidade=eq.${enc(c)}&order=conferido_em.asc`) : demoPassageiros(c);
+  const l = DB ? await api(`/rest/v1/publico_passageiros?select=nome,visual,poltrona,conferido_em,instagram,foto&cidade=eq.${enc(c)}&order=conferido_em.asc`) : demoPassageiros(c);
   return (DADOS.cache[c] = l || []);
+}
+function lotaDe(c){ const x = DADOS.cont[c], n = x ? x.passageiros : 0; return {n, falta: Math.max(0, LOTA - n)}; }
+// furar a fila só faz sentido para cidade que ainda está longe: a que lotar vira a 1ª parada da próxima semana livre,
+// então a cidade que já passa até o fim dessa semana não ganha nada (ex.: Natal, que é a próxima)
+const FURA_ATE = (() => {
+  const hoje = new Date(new Date().toLocaleString("en-US", {timeZone:"America/Sao_Paulo"}));
+  const d = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() + (8 - (hoje.getDay() || 7)));
+  const f = x => `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`;
+  const usadas = new Set(EXPRESSOS.map(e => e.semana)); while (usadas.has(f(d))) d.setDate(d.getDate() + 7);
+  return new Date(f(d) + "T00:00:00-03:00").getTime() + 7 * 864e5;
+})();
+const podeFurar = c => { const L = LINHAN[c]; return !!L && !L.v && !L.fura && new Date(L.d).getTime() >= FURA_ATE; };
+function barraLota(c){
+  const L = LINHAN[c]; if (!L || L.v) return "";
+  if (L.fura) return `<div class="lota furou"><b>Lotou o ônibus e furou a fila!</b> ${esc(c)} passou na frente na rota.</div>`;
+  const {n, falta} = lotaDe(c), pct = Math.min(100, Math.round(n / LOTA * 100)), fura = podeFurar(c);
+  const t = falta ? `Falta${falta>1?"m":""} <b>${falta}</b> para lotar${fura ? " e furar a fila" : ""}.` : (fura ? "Lotou! Logo, logo passa na frente na rota." : "Lotou o ônibus!");
+  return `<div class="lota"><span class="lota-t"><b>${falta ? `${n} de ${LOTA}` : `${n} passageiros`}</b>${falta ? " no ônibus" : ""}. ${t}</span><span class="lota-b"><i style="width:${pct}%"></i></span></div>`;
+}
+function desenhaFura(){
+  const el = $("#furaPerto"); if (!el) return;
+  const l = Object.entries(DADOS.cont).filter(([c,x]) => podeFurar(c) && x.passageiros > 0 && x.passageiros < LOTA)
+    .sort((a,b) => b[1].passageiros - a[1].passageiros).slice(0, 3);
+  el.innerHTML = l.length ? "Mais perto de lotar: " + l.map(([c,x]) => `<b>${esc(c)}</b> (${x.passageiros} de ${LOTA})`).join(", ") + "." : "";
 }
 async function carregaContagem(){
   if (!DB) { RANKING_EXEMPLO.forEach(([c,n])=>DADOS.cont[c]={passageiros:n, no_mes:n}); return; }
@@ -1473,13 +1792,16 @@ const PELES = ["#F6D3AE","#E7B48B","#CF9468","#AF7550","#8E5A3B","#6E432A"];
 const CAMISAS = ["#E8553D","#1D5BA6","#2E9D6B","#FFC21A","#8E5BB5","#FFF1E8"];
 const CABELOS = ["#4A2E1A","#3A2416","#24170F","#1E140E","#151010","#0F0B0A"];
 function parseVis(v, nome=""){
-  const m = /^([a-z]{2,9})\.([0-5])\.([0-5])$/.exec(v||"");
-  if (m && CHAPEUS.some(c=>c[0]===m[1])) return {c:m[1], p:+m[2], k:+m[3]};
-  const h = hashTxt(nome); return {c:CHAPEUS[h%7][0], p:(h>>>4)%6, k:(h>>>8)%6};
+  const m = /^(f?)([a-z]{2,9})\.([0-5])\.([0-5])$/.exec(v||"");
+  if (m && CHAPEUS.some(c=>c[0]===m[2])) return {c:m[2], p:+m[3], k:+m[4], g:m[1]?"f":"m"};
+  const h = hashTxt(nome), c = CHAPEUS[h%7][0]; return {c, p:(h>>>4)%6, k:(h>>>8)%6, g:(c==="coque"||c==="lenco")?"f":"m"};
 }
 // boneco numa caixa 36x36 (ombros, rosto e o que vai na cabeça)
-function boneco(v, nome="", x=0, y=0, s=1){
-  const {c,p,k} = parseVis(v,nome), pele=PELES[p], cab=CABELOS[p], cam=CAMISAS[k], cam2=CAMISAS[(k+2)%6];
+// foto aprovada no painel (só endereço do nosso Storage público, nada de link de fora)
+const fotoOk = u => typeof u === "string" && !!DB_ && u.startsWith(DB_ + "/storage/v1/object/public/aprovadas/rostos/") && /^[A-Za-z0-9:/._-]+$/.test(u);
+function boneco(v, nome="", x=0, y=0, s=1, foto=""){
+  if (fotoOk(foto)) return `<g transform="translate(${x} ${y}) scale(${s})"><image href="${esc(foto)}" width="36" height="36" preserveAspectRatio="xMidYMid slice"/></g>`;
+  const {c,p,k,g} = parseVis(v,nome), f = g==="f", pele=PELES[p], cab=CABELOS[p], cam=CAMISAS[k], cam2=CAMISAS[(k+2)%6];
   const cabelo = `<path d="M10.6 16Q10.2 6.5 18 6.5T25.4 16Q24 10.8 18 10.6T10.6 16Z" fill="${cab}"/>`;
   const T = {
     cabelo,
@@ -1491,9 +1813,16 @@ function boneco(v, nome="", x=0, y=0, s=1){
     lenco: `<path d="M10.4 15.6Q10 5.6 18 5.6T25.6 15.6Q24 10.6 18 10.4T10.4 15.6Z" fill="#E8553D"/><g fill="#FFF1E8"><circle cx="14.5" cy="8.6" r=".9"/><circle cx="18" cy="7.4" r=".9"/><circle cx="21.5" cy="8.6" r=".9"/></g><path d="M25 13.5l3 3.5-3.6.6z" fill="#E8553D"/>`
   };
   const gola = k===5 ? `<path d="M4.5 36Q5 25.4 18 25.4T31.5 36Z" fill="none" stroke="#d9c9bd" stroke-width=".8"/>` : "";
-  return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M4.5 36Q5 25.4 18 25.4T31.5 36Z" fill="${cam}"/>${gola}<rect x="15.6" y="19.5" width="4.8" height="6.4" rx="1.5" fill="${pele}"/><circle cx="18" cy="15.4" r="7.2" fill="${pele}"/><g fill="#fff"><ellipse cx="15.3" cy="15.6" rx="1.55" ry="1.75"/><ellipse cx="20.7" cy="15.6" rx="1.55" ry="1.75"/></g><g fill="#1d1d1d"><circle cx="15.5" cy="15.9" r=".95"/><circle cx="20.5" cy="15.9" r=".95"/></g><path d="M15.7 18.3q2.3 2.6 4.6 0z" fill="#fff" stroke="#3a1d12" stroke-width=".7" stroke-linejoin="round"/>${T[c]||cabelo}</g>`;
+  // mulher: decote, cabelo comprido caindo nos ombros (menos no coque, que é preso), cílios e brinco
+  const decote = f ? `<path d="M14.6 25.4Q18 29.6 21.4 25.4Z" fill="${pele}"/>` : "";
+  const longo = !f || c==="coque" ? "" : c==="cacheado"
+    ? `<g fill="${cab}"><circle cx="10.3" cy="19.2" r="3.7"/><circle cx="10.9" cy="23.6" r="3.3"/><circle cx="25.7" cy="19.2" r="3.7"/><circle cx="25.1" cy="23.6" r="3.3"/></g>`
+    : `<path d="M10.3 13.5Q9.3 21.5 10.4 27.4Q13 28.6 15.1 27.2L16 20.5H20L20.9 27.2Q23 28.6 25.6 27.4Q26.7 21.5 25.7 13.5Z" fill="${cab}"/>`;
+  const traco = f ? `<path d="M14 14.1l-.95-.75M22 14.1l.95-.75" stroke="#1d1d1d" stroke-width=".7" stroke-linecap="round"/><g fill="#F2C14E"><circle cx="10.9" cy="18.6" r="1"/><circle cx="25.1" cy="18.6" r="1"/></g>` : "";
+  const boca = `<path d="M15.7 18.3q2.3 2.6 4.6 0z" fill="#fff" stroke="${f?"#B8482B":"#3a1d12"}" stroke-width="${f?".9":".7"}" stroke-linejoin="round"/>`;
+  return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M4.5 36Q5 25.4 18 25.4T31.5 36Z" fill="${cam}"/>${gola}${decote}${longo}<rect x="15.6" y="19.5" width="4.8" height="6.4" rx="1.5" fill="${pele}"/><circle cx="18" cy="15.4" r="7.2" fill="${pele}"/><g fill="#fff"><ellipse cx="15.3" cy="15.6" rx="1.55" ry="1.75"/><ellipse cx="20.7" cy="15.6" rx="1.55" ry="1.75"/></g><g fill="#1d1d1d"><circle cx="15.5" cy="15.9" r=".95"/><circle cx="20.5" cy="15.9" r=".95"/></g>${boca}${traco}${T[c]||cabelo}</g>`;
 }
-const bonecoSVG = (v, nome="", cls="") => `<svg class="${cls}" viewBox="0 0 36 36" aria-hidden="true">${boneco(v,nome)}</svg>`;
+const bonecoSVG = (v, nome="", cls="", foto="") => `<svg class="${cls}" viewBox="0 0 36 36" aria-hidden="true">${boneco(v,nome,0,0,1,foto)}</svg>`;
 
 /* ---------- ônibus de lado (janelas com passageiros) ---------- */
 let busN = 0;
@@ -1503,7 +1832,7 @@ function onibus(lista, {cidade="", voce=null, inicio=0}={}){
   if (voce) vis[0] = voce;
   const jan = vis.map((p,i)=>{ const x = 30 + i*44;
     return `<clipPath id="${id}j${i}"><rect x="${x}" y="48" width="38" height="38" rx="5"/></clipPath><rect x="${x}" y="48" width="38" height="38" rx="5" class="jan"/>`
-      + (p ? `<g clip-path="url(#${id}j${i})" class="pax${p===voce?" eu":""}" style="animation-delay:${i*.07}s"><title>${esc(p.nome)}</title>${boneco(p.visual,p.nome,x+1,52,1)}</g>` : "")
+      + (p ? `<g clip-path="url(#${id}j${i})" class="pax${p===voce?" eu":""}" style="animation-delay:${i*.07}s"><title>${esc(p.nome)}</title>${boneco(p.visual,p.nome,x+1,52,1,p.foto)}</g>` : "")
       + `<rect x="${x}" y="48" width="38" height="38" rx="5" class="jan-b"/>`
       + (p && p===voce ? `<g class="tuvc"><rect x="${x-2}" y="1" width="42" height="15" rx="7.5" fill="#FFC21A" stroke="#0B1A31" stroke-width="1.5"/><path d="M${x+15} 15.5l4 4.5 4-4.5z" fill="#FFC21A" stroke="#0B1A31" stroke-width="1.5" stroke-linejoin="round"/><path d="M${x+14.5} 15h9" stroke="#FFC21A" stroke-width="2"/><text x="${x+19}" y="11.6" class="tu" text-anchor="middle">VOCÊ</text></g>` : "");
   }).join("");
@@ -1544,7 +1873,7 @@ function poltronas(lista, {escolhida=0, meu=null, mostra=44}={}){
     for (let r=0;r<11;r++) for (const col of [1,2,0,3,4]){
       if (!col){ h += `<span class="corredor"></span>`; continue; }
       const n = b*44 + r*4 + col, p = por[n], sua = escolhida===n;
-      h += p ? `<button type="button" class="pol ocup" data-pol="${n}" aria-label="Poltrona ${n}: ${esc(p.nome)}">${bonecoSVG(p.visual,p.nome)}<i>${String(n).padStart(2,"0")}</i></button>`
+      h += p ? `<button type="button" class="pol ocup" data-pol="${n}" aria-label="Poltrona ${n}: ${esc(p.nome)}">${bonecoSVG(p.visual,p.nome,"",p.foto)}<i>${String(n).padStart(2,"0")}</i></button>`
              : `<button type="button" class="pol${sua?" sua":""}" data-pol="${n}" aria-pressed="${sua}" aria-label="Poltrona ${n} livre">${sua && meu ? bonecoSVG(meu.visual, meu.nome) : ""}<i>${String(n).padStart(2,"0")}</i></button>`;
     }
     h += `</div></div>`;
@@ -1561,7 +1890,7 @@ function busBox(c, lista, {voce=null, titulo=true}={}){
   return `<div class="busbox">${titulo ? `<div class="bb-t"><b>Ônibus de ${esc(c)}</b><span>${n>44?"lotou! ":""}${lotacao(Math.min(n,44))}${n>44?` + ${n-44} no extra`:""}</span></div>` : ""}
     <div class="bb-bus">${onibus(lista, {cidade:c, voce})}</div>
     <div class="bb-lot"><i style="width:${pct}%"></i></div>
-    ${n ? `<div class="bb-nomes">${nomes.slice(0,44).map(p=>`<span${p===voce?' class="eu"':""}>${bonecoSVG(p.visual,p.nome)}${esc(p.nome)}</span>`).join("")}${n>44?`<span class="mais">+${n-44}</span>`:""}</div>`
+    ${n ? `<div class="bb-nomes">${nomes.slice(0,44).map(p=>`<span${p===voce?' class="eu"':""}>${bonecoSVG(p.visual,p.nome,"",p.foto)}${nomeLink(p)}</span>`).join("")}${n>44?`<span class="mais">+${n-44}</span>`:""}</div>`
         : `<p class="bb-vazio">Ainda ninguém embarcou pra ${esc(c)}. O primeiro nome pode ser o seu.</p>`}
     ${DADOS.exemplo ? '<small class="bb-ex">PRÉVIA · nomes de exemplo</small>' : ""}</div>`;
 }
@@ -1582,24 +1911,6 @@ function lembrete(L){
   const ics = "data:text/calendar;charset=utf-8," + encodeURIComponent(["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Parada Potiguar//Linha 167//PT","BEGIN:VEVENT",`UID:linha167-${L.n}@paradapotiguar`,`DTSTAMP:${z(new Date())}`,`DTSTART:${z(ini)}`,`DTEND:${z(fim)}`,`SUMMARY:${tit}`,`DESCRIPTION:${det}`,"BEGIN:VALARM","TRIGGER:-P1D","ACTION:DISPLAY",`DESCRIPTION:Amanhã a Linha 167 chega em ${L.c}`,"END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n"));
   return `<div class="lb" style="margin-top:4px">ME AVISA QUANDO CHEGAR</div><div class="lembrete"><a href="${g}" target="_blank" rel="noopener">Google Agenda</a><a href="${ics}" download="linha167-${L.n}.ics">iPhone ou Outlook</a></div>`;
 }
-function formCorr(n){
-  return `<form class="corr" id="corr" data-n="${esc(n)}" novalidate hidden><div class="campos">
-    <div class="lb">CONTE UMA HISTÓRIA DE ${esc(n).toUpperCase()}</div>
-    <p class="q">Quem é de ${esc(n)} conhece mais do que eu. Responda só o que quiser. Eu pesquiso a fundo cada coisa e escolho o que vai para o vídeo. É grátis e voluntário.</p>
-    <div class="campo"><label for="cApelido">Como o povo chama a cidade? <em>(apelido)</em></label><input id="cApelido" name="apelido" maxlength="120"></div>
-    <div class="campo"><label for="cLugar">Um lugar que todo mundo de lá conhece</label><input id="cLugar" name="lugar" maxlength="200"></div>
-    <div class="campo"><label for="cComida">Uma comida, festa ou tradição de lá</label><input id="cComida" name="comida" maxlength="200"></div>
-    <div class="campo"><label for="cHist">Uma história que todo mundo de lá conta</label><textarea id="cHist" name="historia" maxlength="2000"></textarea></div>
-    <div class="campo"><label for="cFotos">Fotos do lugar, da festa ou de antigamente <em>(até 3, cada uma com o crédito de quem tirou)</em></label><label class="arquivo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg><span id="fotosTxt">Escolher fotos</span><input id="cFotos" name="fotos" type="file" accept="image/*" multiple></label><div class="fotos-prev" id="fotosPrev"></div></div>
-    <div class="campo"><label for="cCred">Seu nome ou @ para o crédito</label><input id="cCred" name="nome" maxlength="80" placeholder="@seuperfil"></div>
-    <label class="check"><input type="checkbox" name="autoriza" id="cAut"> As fotos são minhas ou tenho permissão de quem tirou, e autorizo a Parada Potiguar a usar nos vídeos e no perfil, sempre com o crédito de quem tirou.</label>
-    <p class="priv-nota">Não mande telefone, endereço ou foto de criança sem autorização dos responsáveis. Só vai para o site o que eu aprovar. <button type="button" class="linkpriv" data-priv>Como cuidamos dos seus dados</button></p>
-    <div class="erro" id="erroCorr"></div>
-    <input class="hp" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <button class="bt cheio" type="submit"><span>Enviar minha história</span></button>
-  </div><div class="ok"><h3>Valeu pela <b>história!</b></h3><p>Recebi o que você mandou sobre ${esc(n)}. Vou pesquisar tudo, e o que entrar no vídeo sai com o seu crédito.</p><button type="button" class="bt cheio" data-cartao="historia">Pegar meu bilhete para o story</button></div></form>`;
-}
-function mostraCorr(){ const f=$("#corr"); if (!f) return; f.hidden=false; setTimeout(()=>f.scrollIntoView({behavior:"smooth",block:"start"}),60); }
 async function reduzFoto(file){
   const url = URL.createObjectURL(file); const img = new Image(); img.src = url; await img.decode();
   const k = Math.min(1, 1600/Math.max(img.width,img.height)); const c = document.createElement("canvas");
@@ -1607,6 +1918,7 @@ async function reduzFoto(file){
   return c.toDataURL("image/jpeg",.82).split(",")[1];
 }
 function abreFolha(n, abreCorr){
+  if (abreCorr) return abreContar(n);
   document.querySelectorAll("#mapaGrande .sel").forEach(x=>x.classList.remove("sel")); PATH[n].classList.add("sel");
   const reg = `Região ${REG[REGDE[n]]}` + (ROTA[n] ? ` · ${ROTA[n].length} vídeo${ROTA[n].length>1?"s":""}` : "");
   const L = LINHAN[n];
@@ -1615,8 +1927,7 @@ function abreFolha(n, abreCorr){
   const acoes = L && L.v ? `<div class="acts2"><button type="button" class="bt tinta cheio" data-corr="${esc(n)}">Contar uma história de ${esc(n)}</button></div>`
     : `<div class="acts2"><a class="bt cheio" href="#passagem" data-pass="${esc(n)}">Embarcar como passageiro</a><button type="button" class="bt tinta cheio" data-corr="${esc(n)}">Contar uma história de ${esc(n)} (grátis)</button></div>${L?lembrete(L):""}`;
   const vids = ROTA[n] ? `<h4>Vídeos de ${esc(n)}</h4><div class="vids">${ROTA[n].map(linhaVideo).join("")}</div>` : "";
-  folha.innerHTML = X + `<span class="placa">${esc(n)}</span><div class="regiao">${reg}</div>` + l167 + acoes + bordo + formCorr(n) + vids;
-  if (abreCorr) mostraCorr();
+  folha.innerHTML = X + `<span class="placa">${esc(n)}</span><div class="regiao">${reg}</div>` + l167 + barraLota(n) + acoes + bordo + vids;
   abre_();
   if (L) preencheFolha(n);
 }
@@ -1628,8 +1939,7 @@ function abreVideo(id){
 $("#capas").addEventListener("click", e => { const b=e.target.closest(".capa"); if (b) abreVideo(b.dataset.v); });
 folha.addEventListener("click", e => {
   if (e.target.closest(".x")) return fechaFolha();
-  const bc = e.target.closest("[data-corr]"); if (bc) return mostraCorr();
-  const bk = e.target.closest("[data-cartao]"); if (bk){ const n=$("#corr").dataset.n; return cartaoBilhete({cidade:n, nome:$("#cCred").value.trim(), papel:"historia"}); }
+  const bc = e.target.closest("[data-corr]"); if (bc){ fechaFolha(); return abreContar(bc.dataset.corr); }
   const a = e.target.closest("a"); if (!a || a.classList.contains("rv")) return;
   if (a.dataset.pass) escolhePass(a.dataset.pass);
   fechaFolha();
@@ -1637,7 +1947,7 @@ folha.addEventListener("click", e => {
 folha.addEventListener("click", e => {
   const b = e.target.closest(".pol"); if (!b || !folha.contains(b)) return;
   const n = +b.dataset.pol, c = folha.dataset.cid, info = $("#fPolInfo");
-  if (b.classList.contains("ocup")){ const p = (DADOS.cache[c]||[]).find(x=>x.poltrona===n); info.innerHTML = `Poltrona ${String(n).padStart(2,"0")}: <b>${esc(p?p.nome:"ocupada")}</b>`; return; }
+  if (b.classList.contains("ocup")){ const p = (DADOS.cache[c]||[]).find(x=>x.poltrona===n); info.innerHTML = `Poltrona ${String(n).padStart(2,"0")}: <b>${p ? nomeLink(p) : "ocupada"}</b>`; return; }
   escolhePass(c, n); fechaFolha(); $("#passagem").scrollIntoView({behavior:"smooth"});
 });
 async function preencheFolha(n){
@@ -1666,15 +1976,17 @@ function abrePrivacidade(){
   <p>Este site é da Parada Potiguar (@paradapotiguar), de Natal/RN. A gente pede o mínimo e só usa para a série Linha 167.</p>
   <h3>O que fica guardado, e para quê</h3>
   <ul><li><b>Passagem:</b> o nome que você escolhe mostrar (pode ser apelido), a cidade, o boneco, a poltrona e o valor. Serve para pôr você no ônibus do site e na lista de passageiros no fim do vídeo da cidade. Nome, boneco e poltrona ficam públicos. O valor não aparece para ninguém.</li>
+  <li><b>@ do Instagram (se quiser):</b> fica público junto do seu nome, para quem tocar abrir o seu perfil e para a gente marcar você no vídeo.</li>
+  <li><b>Foto (se quiser):</b> só com o @ e com a sua autorização. Ela fica guardada fechada até o dono da página conferir se é a mesma foto do seu perfil do Instagram. Se for, vai para o ônibus do site e pode aparecer no vídeo da cidade. Se não for, é recusada e fica o boneco.</li>
   <li><b>História:</b> o que você escreve, o nome ou @ para o crédito (se quiser) e as fotos. Serve para pesquisar e contar a história da cidade nos vídeos. Só aparece no site o que for aprovado, e foto só com a sua autorização.</li></ul>
   <h3>O que a gente não pede</h3>
   <p>CPF, telefone, e-mail, endereço ou dados do banco. O Pix é feito pelo Mercado Pago, que segue a política de privacidade dele. Como em qualquer Pix, o nome de quem pagou aparece no extrato da Parada Potiguar. Antes de enviar, o site diminui as fotos e apaga os dados escondidos de localização.</p>
   <h3>Onde fica e quem vê</h3>
   <p>Num banco de dados protegido (Supabase, com servidores no Brasil) e no Mercado Pago. Só o dono da página entra no painel. Ninguém compra nem recebe esses dados. O site não usa cookies de propaganda nem rastreadores. O desafio Meu RN fica guardado só no seu aparelho.</p>
   <h3>Por quanto tempo</h3>
-  <p>Pix que não foi pago some em até 7 dias. Passagens e histórias ficam enquanto a série existir, ou até você pedir para apagar. Se pedir, o nome sai do site e da lista na hora, mas um vídeo que já foi publicado não tem como ser editado.</p>
+  <p>Pix que não foi pago some em até 7 dias, junto com a foto, se tiver. Passagens e histórias ficam enquanto a série existir, ou até você pedir para apagar. Se pedir, o nome sai do site e da lista na hora, mas um vídeo que já foi publicado não tem como ser editado.</p>
   <h3>Seus direitos (LGPD)</h3>
-  <p>Você pode saber o que está guardado, corrigir, apagar e retirar a autorização quando quiser. É só pedir ${esc(CONFIG.privacidadeContato)}, dizendo a cidade e o nome que usou. A resposta sai em até 15 dias. Menores de 18 anos precisam da autorização dos pais ou responsáveis para embarcar ou mandar história.</p>
+  <p>Você pode saber o que está guardado, corrigir, apagar e retirar a autorização quando quiser (a foto, por exemplo, sai do ônibus e volta o boneco). É só pedir ${esc(CONFIG.privacidadeContato)}, dizendo a cidade e o nome que usou. A resposta sai em até 15 dias. Menores de 18 anos precisam da autorização dos pais ou responsáveis para embarcar ou mandar história.</p>
   <button type="button" class="bt tinta sem fecharModal">Entendi</button></div>`;
   modal.classList.add("on"); const cx = modal.querySelector(".priv"); cx.scrollTop = 0; cx.focus({preventScroll:true});
 }
@@ -1712,34 +2024,231 @@ function mostraCard(c, arq, texto){
   }, "image/png");
 }
 
-/* ---------- correspondente ---------- */
-folha.addEventListener("change", e => { const eu = e.target.closest("[data-eu]"); if (eu){ const c = $("#cCredF"+eu.dataset.eu); c.disabled = eu.checked; if (eu.checked) c.value = ""; return; }
-  if (e.target.id!=="cFotos") return;
-  const fs=[...e.target.files].slice(0,3); $("#fotosPrev").innerHTML = fs.map((f,i)=>`<div class="fcred"><img src="${URL.createObjectURL(f)}" alt="Foto ${i+1}"><div><label for="cCredF${i}">Quem tirou essa foto?</label><input type="text" id="cCredF${i}" name="credF${i}" maxlength="80" placeholder="nome ou @" autocomplete="off"><label class="eu"><input type="checkbox" name="euF${i}" data-eu="${i}"> Fui eu</label></div></div>`).join(""); $("#fotosTxt").textContent = fs.length ? `${fs.length} foto${fs.length>1?"s":""} escolhida${fs.length>1?"s":""} · trocar` : "Escolher fotos";
-  if (e.target.files.length>3) toast("Vão só as 3 primeiras fotos"); });
-folha.addEventListener("submit", async e => { if (e.target.id!=="corr") return; e.preventDefault();
-  const f=e.target, fd=new FormData(f); if (fd.get("site")) return; const g=k=>(fd.get(k)||"").trim();
-  const fotos=[...$("#cFotos").files].slice(0,3), erro=$("#erroCorr");
-  const temAlgo = g("apelido")||g("lugar")||g("comida")||g("historia")||fotos.length;
-  const msg = !temAlgo ? "Responda pelo menos uma pergunta ou mande uma foto." : (fotos.length && !fd.get("autoriza")) ? "Para mandar fotos, marque a autorização."
-    : fotos.some((_,i)=>!fd.get("euF"+i) && !g("credF"+i)) ? "Diga quem tirou cada foto (ou marque Fui eu)."
-    : (fotos.some((_,i)=>fd.get("euF"+i)) && !g("nome")) ? "Você marcou Fui eu: coloque seu nome ou @ logo abaixo das fotos." : "";
-  const creditos = fotos.map((_,i)=> fd.get("euF"+i) ? "" : g("credF"+i));
-  if (msg){ erro.textContent=msg; erro.style.display="block"; return; } erro.style.display="none";
-  const b=f.querySelector('button[type=submit]'); b.disabled=true; b.querySelector("span").textContent="Enviando...";
-  try{
-    const cid = f.dataset.n, parada = (LINHAN[cid]||{}).n || null;
-    if (DB){
-      const fotosB64 = []; for (const x of fotos) fotosB64.push(await reduzFoto(x));
-      await api("/functions/v1/envia-historia", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({cidade:cid, parada, apelido:g("apelido"), lugar:g("lugar"), comida:g("comida"), historia:g("historia"), nome:g("nome"), autoriza:!!fd.get("autoriza"), fotos:fotosB64, creditos, site:fd.get("site")||""})});
-    } else if (CONFIG.pedidosURL){
-      const imgs=[]; for (const [k,x] of fotos.entries()) imgs.push({nome:`${cid}-${k+1}.jpg`, b64: await reduzFoto(x)});
-      await fetch(CONFIG.pedidosURL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({categoria:"correspondente", cidade:cid, parada:parada||"", apelido:g("apelido"), lugar:g("lugar"), comida:g("comida"), historia:g("historia"), nome:g("nome"), autoriza:fd.get("autoriza")?"sim":"não", fotos:imgs, quando:new Date().toISOString()})});
-    } else await new Promise(r=>setTimeout(r,600));
-    f.classList.add("enviado");
-  }catch(err){ const m = err && err.status && err.message && err.message.length < 140 && err.message !== "erro" ? err.message : "Não deu para enviar. Tenta de novo."; erro.textContent = m; erro.style.display = "block"; toast(m); }
-  b.disabled=false; b.querySelector("span").textContent="Enviar minha história";
+/* ---------- contar uma história: passo a passo ----------
+   Feito para quem tem pouca prática com celular: uma pergunta por tela, botões grandes e nada de termo
+   técnico. O rascunho fica guardado na memória da página (não no aparelho) até enviar ou sair do site. */
+const ct = $("#contar"), ctCorpo = $("#ctCorpo");
+const CT = {cid:"", pediuCidade:false, passo:"", tema:"", fotos:[], seq:0, enviando:false, nomeEnviado:"", voltaFoco:null};
+const TEMAS = {
+  lugar:  {nome:"Lugar", tit:c=>`Qual lugar de <b>${c}</b> todo mundo conhece?`, curto:"Nome do lugar", ph:"Ex.: a praça da matriz, um açude", max:200,
+           longo:"O que ele tem de especial? <em>(se quiser)</em>", lph:"Conte do seu jeito. Pode ser curtinho.", campo:"lugar", vazio:"Escreva o nome do lugar."},
+  comida: {nome:"Comida ou festa", tit:c=>`Qual comida ou festa é a cara de <b>${c}</b>?`, curto:"Nome da comida, festa ou tradição", ph:"Ex.: a festa da padroeira, um doce", max:200,
+           longo:"Conte um pouco sobre ela <em>(se quiser)</em>", lph:"Quando acontece, como é feita, por que é especial...", campo:"comida", vazio:"Escreva o nome da comida, festa ou tradição."},
+  apelido:{nome:"Apelido", tit:c=>`Como o povo chama <b>${c}</b>?`, curto:"O apelido da cidade", ph:"Ex.: Terra do...", max:120,
+           longo:"Sabe de onde veio esse apelido? <em>(se quiser)</em>", lph:"Se souber, conte aqui.", campo:"apelido", vazio:"Escreva o apelido."},
+  causo:  {nome:"Causo", tit:c=>`Qual história o povo de <b>${c}</b> conta?`, curto:"", longo:"Conte do seu jeito",
+           lph:"Pode ser um causo, uma lenda ou uma lembrança de antigamente. Não precisa escrever bonito.", campo:"historia", vazio:"Escreva a sua história. Pode ser curtinha."},
+};
+const ctOrdem = () => [...(CT.pediuCidade?["cidade"]:[]), "tema", ...(CT.tema==="foto"?[]:["texto"]), "foto", "nome"];
+function ctErro(m, alvo){
+  const s = ct.querySelector(`[data-passo="${CT.passo}"] .ct-erro`); if (!s) return;
+  s.textContent = m || ""; s.hidden = !m;
+  if (m) (alvo || s).scrollIntoView({behavior:"smooth", block:"center"});
+}
+function ctPoeCidade(c){ CT.cid = c; ct.querySelectorAll(".ct-cid").forEach(x => x.textContent = c); $("#ctCid").value = c; }
+function ctVai(p){
+  CT.passo = p;
+  ct.querySelectorAll("[data-passo]").forEach(s => s.hidden = s.dataset.passo !== p);
+  const o = ctOrdem(), i = o.indexOf(p), fim = p === "ok";
+  $("#ctVolta").classList.toggle("some", i <= 0 || fim);
+  $("#ctProg").classList.toggle("some", fim);
+  if (!fim){ $("#ctProgTxt").textContent = `Passo ${i+1} de ${o.length}`; $("#ctBarra").style.width = ((i+1)/o.length*100) + "%"; }
+  $("#ctDe").hidden = p === "cidade" || p === "tema" || fim || !CT.cid;
+  ct.querySelectorAll("[data-tema]").forEach(b => b.setAttribute("aria-pressed", b.dataset.tema === CT.tema));
+  if (p === "texto") ctMontaTexto();
+  if (p === "foto") ctMontaFoto();
+  if (p === "nome") ctMontaResumo();
+  ctErro("");
+  ctCorpo.scrollTop = 0;
+  const h = ct.querySelector(`[data-passo="${p}"] h2`); if (h) h.focus({preventScroll:true});
+}
+function ctLimpa(){
+  CT.tema = ""; CT.fotos.forEach(f => URL.revokeObjectURL(f.url)); CT.fotos = [];
+  $("#ctCurto").value = ""; $("#ctLongo").value = ""; $("#ctAut").checked = false; $("#ctFotosLista").innerHTML = "";
+}
+function abreContar(cid){
+  CT.voltaFoco = document.activeElement;
+  if (cid && !NOMES.includes(cid)) cid = "";
+  const comecou = CT.cid && CT.passo && CT.passo !== "ok";
+  if (comecou && (!cid || cid === CT.cid)) ctVai(CT.passo);          // continua de onde parou
+  else {
+    ctLimpa(); CT.pediuCidade = !cid;
+    if (cid) ctPoeCidade(cid); else { CT.cid = ""; $("#ctCid").value = ""; }
+    ctVai(cid ? "tema" : "cidade");
+  }
+  ct.hidden = false; requestAnimationFrame(() => ct.classList.add("on"));
+  document.body.style.overflow = "hidden"; $("#dock").style.visibility = "hidden";
+  const h = ct.querySelector(`[data-passo="${CT.passo}"] h2`); if (h) setTimeout(() => h.focus({preventScroll:true}), 30);
+}
+function fechaContar(){
+  if (ct.hidden) return;
+  ct.classList.remove("on"); document.body.style.overflow = ""; $("#dock").style.visibility = "";
+  setTimeout(() => { if (!ct.classList.contains("on")) ct.hidden = true; }, 220);
+  const rascunho = CT.passo && CT.passo !== "ok" && CT.passo !== "cidade" && CT.passo !== "tema" && ($("#ctCurto").value.trim() || $("#ctLongo").value.trim() || CT.fotos.length);
+  if (rascunho) toast("Guardei o que você escreveu. É só tocar em Contar uma história de novo.");
+  if (CT.voltaFoco && CT.voltaFoco.focus) CT.voltaFoco.focus({preventScroll:true});
+}
+$("#ctFecha").addEventListener("click", fechaContar);
+$("#ctFim").addEventListener("click", fechaContar);
+ct.addEventListener("click", e => { if (e.target === ct) fechaContar(); });
+$("#ctVolta").addEventListener("click", () => { const o = ctOrdem(), i = o.indexOf(CT.passo); if (i > 0) ctVai(o[i-1]); });
+$("#ctTrocar").addEventListener("click", () => { CT.pediuCidade = true; ctVai("cidade"); $("#ctCid").select(); });
+document.addEventListener("keydown", e => {
+  if (ct.hidden || modal.classList.contains("on")) return;
+  if (e.key === "Escape"){ e.stopPropagation(); fechaContar(); return; }
+  if (e.key !== "Tab") return;
+  const f = [...ct.querySelectorAll("button,input,textarea,[tabindex='0']")].filter(x => x.offsetParent && !x.disabled && x.tabIndex >= 0);
+  if (!f.length) return; const a = f[0], z = f[f.length-1];
+  if (e.shiftKey && document.activeElement === a){ e.preventDefault(); z.focus(); }
+  else if (!e.shiftKey && document.activeElement === z){ e.preventDefault(); a.focus(); }
 });
+
+/* passo: cidade */
+autocompleta($("#ctCid"), $("#ctSugs"), n => { ctPoeCidade(n); ctVai("tema"); });
+$("#ctCidIr").addEventListener("click", () => {
+  const q = norm($("#ctCid").value.trim()); if (!q) return ctErro("Digite o nome da cidade.");
+  const exata = NOMES.find(n => norm(n) === q), parecidas = NOMES.filter(n => norm(n).includes(q));
+  const c = exata || (parecidas.length === 1 ? parecidas[0] : "");
+  if (!c) return ctErro(parecidas.length ? "Toque no nome da cidade na lista que aparece." : "Não achei essa cidade no Rio Grande do Norte. Confira o nome.");
+  ctPoeCidade(c); ctVai("tema");
+});
+
+/* passo: o que contar */
+ct.querySelector(".ct-temas").parentNode.addEventListener("click", e => {
+  const b = e.target.closest("[data-tema]"); if (!b) return;
+  CT.tema = b.dataset.tema; ctVai(CT.tema === "foto" ? "foto" : "texto");
+});
+
+/* passo: escrever */
+function ctMontaTexto(){
+  const t = TEMAS[CT.tema]; if (!t) return;
+  $("#ctTxtTit").innerHTML = t.tit(esc(CT.cid));
+  $("#ctCurtoBox").hidden = !t.curto;
+  if (t.curto){ $("#ctCurtoLb").textContent = t.curto; $("#ctCurto").placeholder = t.ph; $("#ctCurto").maxLength = t.max; }
+  $("#ctLongoLb").innerHTML = t.longo; $("#ctLongo").placeholder = t.lph;
+}
+$("#ctCurto").addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); $("#ctLongo").focus(); } });
+$("#ctTxtIr").addEventListener("click", () => {
+  const t = TEMAS[CT.tema], v = (t.curto ? $("#ctCurto") : $("#ctLongo"));
+  if (!v.value.trim()){ ctErro(t.vazio); v.focus({preventScroll:true}); return; }
+  ctVai("foto");
+});
+
+/* passo: foto */
+function ctMontaFoto(){
+  const so = CT.tema === "foto";
+  $("#ctFotoTit").innerHTML = so ? `Escolha a <b>foto</b>` : `Tem alguma <b>foto</b> para mandar?`;
+  $("#ctFotoSub").textContent = so ? "Pode ser de um lugar, de uma festa ou de antigamente. Até 3 fotos." : "De um lugar, de uma festa ou de antigamente. Se não tiver, é só pular.";
+  ctDesenhaFotos();
+}
+function ctDesenhaFotos(){
+  const n = CT.fotos.length, so = CT.tema === "foto";
+  $("#ctFotosLista").innerHTML = CT.fotos.map((f,k) => `<div class="ct-foto" data-id="${f.id}">
+    <img src="${esc(f.url)}" alt="Foto ${k+1}">
+    <p class="ct-fq" id="ctQ${f.id}">Quem tirou essa foto?</p>
+    <button type="button" class="ct-tira" data-tira="${f.id}" aria-label="Remover a foto ${k+1}">Remover</button>
+    <div class="ct-pills" role="radiogroup" aria-labelledby="ctQ${f.id}">
+     <label><input type="radio" name="ctQuem${f.id}" value="eu"${f.quem==="eu"?" checked":""}><span>Fui eu</span></label>
+     <label><input type="radio" name="ctQuem${f.id}" value="outro"${f.quem==="outro"?" checked":""}><span>Outra pessoa</span></label>
+    </div>
+    <div class="ct-outro"${f.quem==="outro"?"":" hidden"}><label for="ctQn${f.id}">Qual o nome de quem tirou?</label><input id="ctQn${f.id}" data-qn="${f.id}" maxlength="80" autocomplete="off" placeholder="Ex.: minha tia Rosa" value="${esc(f.nome)}"></div>
+   </div>`).join("");
+  $("#ctEscolher").hidden = n >= 3;
+  $("#ctEscolherTxt").textContent = n ? "Pôr mais uma foto" : (so ? "Escolher foto" : "Escolher foto");
+  $("#ctEscolherSub").textContent = n ? `cabe${3-n>1?"m":""} mais ${3-n}` : "da galeria ou da câmera";
+  $("#ctAutBox").hidden = !n; $("#ctNotaCrianca").hidden = !n;
+  const ir = $("#ctFotoIr"); ir.textContent = n || so ? "Continuar" : "Pular, não tenho foto"; ir.classList.toggle("ct-pular", !n && !so);
+}
+$("#ctArquivo").addEventListener("change", async e => {
+  const fs = [...e.target.files]; e.target.value = "";
+  const cabe = 3 - CT.fotos.length;
+  if (fs.length > cabe) toast(cabe === 1 ? "Cabe só mais 1 foto. Fiquei com a primeira." : `Cabem só ${cabe} fotos. Fiquei com as primeiras.`);
+  for (const f of fs.slice(0, cabe)){
+    if (f.type && !/^image\//.test(f.type)){ toast("Esse arquivo não é uma foto."); continue; }
+    const url = URL.createObjectURL(f);
+    const ok = await new Promise(r => { const i = new Image(); i.onload = () => r(true); i.onerror = () => r(false); i.src = url; });
+    if (!ok){ URL.revokeObjectURL(url); toast("Essa foto não abriu aqui. Tenta outra."); continue; }
+    CT.fotos.push({id:++CT.seq, file:f, url, quem:"", nome:""});
+  }
+  ctDesenhaFotos(); ctErro("");
+  const ult = $("#ctFotosLista").lastElementChild; if (ult) ult.scrollIntoView({behavior:"smooth", block:"nearest"});
+});
+$("#ctFotosLista").addEventListener("change", e => {
+  const r = e.target.closest("input[type=radio]"); if (!r) return;
+  const card = r.closest(".ct-foto"), f = CT.fotos.find(x => x.id === +card.dataset.id); if (!f) return;
+  f.quem = r.value; card.classList.remove("falta");
+  const o = card.querySelector(".ct-outro"); o.hidden = f.quem !== "outro";
+  if (f.quem === "outro") o.querySelector("input").focus();
+});
+$("#ctFotosLista").addEventListener("input", e => {
+  const i = e.target.closest("[data-qn]"); if (!i) return;
+  const f = CT.fotos.find(x => x.id === +i.dataset.qn); if (f){ f.nome = i.value; if (i.value.trim()) i.closest(".ct-foto").classList.remove("falta"); }
+});
+$("#ctFotosLista").addEventListener("click", e => {
+  const b = e.target.closest("[data-tira]"); if (!b) return;
+  const k = CT.fotos.findIndex(x => x.id === +b.dataset.tira); if (k < 0) return;
+  URL.revokeObjectURL(CT.fotos[k].url); CT.fotos.splice(k, 1); ctDesenhaFotos();
+  if (!CT.fotos.length) $("#ctAut").checked = false;
+});
+$("#ctAut").addEventListener("change", () => { $("#ctAutBox").classList.remove("falta"); ctErro(""); });
+$("#ctFotoIr").addEventListener("click", () => {
+  const fs = CT.fotos;
+  if (!fs.length){ if (CT.tema === "foto") return ctErro("Toque em Escolher foto para pôr a sua foto."); return ctVai("nome"); }
+  const f = fs.find(x => !x.quem || (x.quem === "outro" && !x.nome.trim()));
+  if (f){
+    const card = $(`#ctFotosLista [data-id="${f.id}"]`); card.classList.add("falta");
+    ctErro(!f.quem ? "Falta dizer quem tirou a foto. Toque em Fui eu ou em Outra pessoa." : "Falta escrever o nome de quem tirou a foto.", card);
+    return;
+  }
+  if (!$("#ctAut").checked){ $("#ctAutBox").classList.add("falta"); ctErro("Para mandar as fotos, marque o quadradinho do Pode usar.", $("#ctAutBox")); return; }
+  ctVai("nome");
+});
+
+/* passo: nome e envio */
+function ctMontaResumo(){
+  const t = TEMAS[CT.tema], n = CT.fotos.length;
+  const txt = t ? (t.curto ? $("#ctCurto").value.trim() : $("#ctLongo").value.trim()) : "";
+  const curto = s => s.length > 80 ? s.slice(0, 78).trim() + "…" : s;
+  $("#ctResumo").innerHTML = `<small>VOCÊ VAI MANDAR</small>` + (txt ? `<p><b>${esc(t.nome)}:</b> ${esc(curto(txt))}</p>` : "")
+    + (n ? `<div class="ct-mini">${CT.fotos.map(f => `<img src="${esc(f.url)}" alt="">`).join("")}</div><p>${n} foto${n>1?"s":""}</p>` : "")
+    + `<button type="button" class="linkpriv" id="ctMudar">Mudar alguma coisa</button>`;
+  const precisa = CT.fotos.some(f => f.quem === "eu");
+  $("#ctNomeEm").textContent = precisa ? "(vai no crédito da sua foto)" : "(se quiser)";
+}
+ctCorpo.addEventListener("click", e => { if (e.target.closest("#ctMudar")) ctVai(CT.tema === "foto" ? "foto" : "texto"); });
+$("#ctNome").addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); $("#ctEnviar").click(); } });
+$("#ctEnviar").addEventListener("click", async () => {
+  if (CT.enviando) return;
+  const nome = $("#ctNome").value.trim();
+  if ($("#ctSite").value){ CT.nomeEnviado = nome; return ctFeito(); }   // campo escondido: só robô preenche
+  if (CT.fotos.some(f => f.quem === "eu") && !nome){ ctErro("Você tirou a foto. Escreva o seu nome para ele sair no crédito."); $("#ctNome").focus({preventScroll:true}); return; }
+  const t = TEMAS[CT.tema], d = {apelido:"", lugar:"", comida:"", historia:""};
+  if (t){ if (t.curto){ d[t.campo] = $("#ctCurto").value.trim(); d.historia = $("#ctLongo").value.trim(); } else d.historia = $("#ctLongo").value.trim(); }
+  const fotos = CT.fotos, creditos = fotos.map(f => f.quem === "eu" ? "" : f.nome.trim()), autoriza = !!fotos.length && $("#ctAut").checked;
+  const b = $("#ctEnviar"), sp = b.querySelector("span"); CT.enviando = true; b.disabled = true; sp.textContent = fotos.length ? "Enviando as fotos..." : "Enviando...";
+  $("#ctVolta").classList.add("some"); ctErro("");
+  try {
+    const cid = CT.cid, parada = (LINHAN[cid]||{}).n || null;
+    if (DB){
+      const fotosB64 = []; for (const f of fotos) fotosB64.push(await reduzFoto(f.file));
+      await api("/functions/v1/envia-historia", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({cidade:cid, parada, ...d, nome, autoriza, fotos:fotosB64, creditos, site:""})});
+    } else if (CONFIG.pedidosURL){
+      const imgs = []; for (const [k,f] of fotos.entries()) imgs.push({nome:`${cid}-${k+1}.jpg`, b64: await reduzFoto(f.file)});
+      await fetch(CONFIG.pedidosURL, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify({categoria:"correspondente", cidade:cid, parada:parada||"", ...d, nome, autoriza: autoriza?"sim":"não", fotos:imgs, creditos, quando:new Date().toISOString()})});
+    } else await new Promise(r => setTimeout(r, 700));
+    CT.nomeEnviado = nome; ctFeito();
+  } catch(err){
+    const m = err && err.status && err.message && err.message.length < 140 && err.message !== "erro" ? err.message : "Não deu para enviar agora. Confira a internet e toque em Enviar de novo. O que você escreveu continua aqui.";
+    ctErro(m); $("#ctVolta").classList.remove("some");
+  }
+  CT.enviando = false; b.disabled = false; sp.textContent = "Enviar minha história";
+});
+function ctFeito(){
+  $("#ctOkTxt").textContent = `Muito obrigado. A gente lê tudo com carinho e confere antes de usar. Se entrar no vídeo de ${CT.cid}, ${CT.nomeEnviado ? "o seu nome vai junto" : "a história vai com o crédito de alguém de lá"}. Pode levar uns dias para aparecer no site.`;
+  ctVai("ok");
+}
+$("#ctOutra").addEventListener("click", () => { ctLimpa(); ctVai("tema"); });
+$("#ctCartao").addEventListener("click", () => cartaoBilhete({cidade:CT.cid, nome:CT.nomeEnviado, papel:"historia"}));
 
 /* ---------- bilhete da Linha 167 para o story ---------- */
 const svgImg = svg => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); });
@@ -1817,13 +2326,12 @@ async function cartaoBilhete({cidade, nome, papel, visual, pol}){
   function desenha(){
     $("#horarios").innerHTML = LINHA.map((p,k)=>{ const st = p.v ? "passou" : (PROX&&p.n===PROX.n ? "prox" : "");
       const q = p.v ? `<em>▶ vídeo</em>` : st==="prox" ? `<em>próxima</em>` : esc(quando167(p,true));
-      return `<li class="${st}${perto.has(k)?"":" longe"}${p.c===sua?" sua":""}"><button type="button" data-n="${esc(p.c)}"><span class="nn">${String(p.n).padStart(3,"0")}</span><span class="cc">${esc(p.c)}</span><span class="qq">${q}</span></button></li>`; }).join("");
+      return `<li class="${st}${perto.has(k)?"":" longe"}${p.c===sua?" sua":""}"><button type="button" data-n="${esc(p.c)}"><span class="nn">${String(p.n).padStart(3,"0")}</span><span class="cc">${esc(p.c)}${p.fura?' <b class="furou-tag">furou a fila</b>':""}</span><span class="qq">${q}</span></button></li>`; }).join("");
   }
   desenha();
   $("#resp167").addEventListener("click", e => { const a=e.target.closest("[data-pass]"); if (a) escolhePass(a.dataset.pass);
     const f=e.target.closest("[data-folha]"); if (f) abreFolha(f.dataset.folha, !!f.dataset.c); });
-  document.addEventListener("click", e => { if (!e.target.closest(".link-hist")) return; e.preventDefault(); const i=$("#busca167"); i.scrollIntoView({behavior:"smooth",block:"center"}); setTimeout(()=>{i.focus(); toast("Escolha a cidade e toque em Contar uma história");},450); });
-  $("#virarCorr").addEventListener("click", () => { const i=$("#busca167"); i.scrollIntoView({behavior:"smooth",block:"center"}); setTimeout(()=>i.focus(),350); });
+  document.addEventListener("click", e => { if (!e.target.closest(".link-hist")) return; e.preventDefault(); abreContar(sua || ""); });
   $("#horarios").addEventListener("click", e => { const b=e.target.closest("button[data-n]"); if (b) abreFolha(b.dataset.n); });
   $("#verLinha").addEventListener("click", e => { const h=$(".horarios"); const t=h.classList.toggle("todas"); e.currentTarget.textContent = t ? "Mostrar só as próximas" : "Ver as 167 paradas"; if (!t) h.scrollIntoView({block:"start"}); });
   autocompleta($("#busca167"), $("#sugs167"), n => {
@@ -1831,7 +2339,7 @@ async function cartaoBilhete({cidade, nome, papel, visual, pol}){
     if (!p) { r.textContent = "Não achei essa cidade na linha."; return; }
     if (p.v) r.innerHTML = `A Linha 167 já passou por <b>${esc(n)}</b>.<div class="acts"><button type="button" class="bt tinta cheio" data-folha="${esc(n)}">Ver o vídeo e o livro de bordo</button><button type="button" class="bt vazio cheio" data-folha="${esc(n)}" data-c="1">Contar uma história de lá</button></div>`;
     else { const falta = PROX ? p.n - PROX.n : 0;
-      r.innerHTML = `<b>${esc(n)}</b> é a parada <b>${p.n} de 167</b>, prevista para <b>${esc(quando167(p))}</b>.` + (falta>0 ? ` Faltam ${falta} parada${falta>1?"s":""} até lá.` : " É a próxima!")
+      r.innerHTML = `<b>${esc(n)}</b> é a parada <b>${p.n} de 167</b>, prevista para <b>${esc(quando167(p))}</b>.` + (falta>0 ? ` Falta${falta>1?"m":""} ${falta} parada${falta>1?"s":""} até lá.` : " É a próxima!") + barraLota(n)
         + `<div class="acts"><a class="bt cheio" href="#passagem" data-pass="${esc(n)}">Embarcar como passageiro</a><button type="button" class="bt tinta cheio" data-folha="${esc(n)}" data-c="1">Contar uma história de ${esc(n)} (grátis)</button></div>` + lembrete(p); }
     perto.add(p.n-1); desenha();
   }, n => LINHAN[n] ? `<small>parada ${LINHAN[n].n}</small>` : "");
@@ -1872,14 +2380,16 @@ function bilhete(){
 function escolhePass(n, pol=0){ const mudou = pass.cid !== n; pass.cid = n; $("#buscaPass").value = n; if (mudou || pol){ pass.pol = pol; carregaPol(); } bilhete(); }
 
 /* boneco do passageiro */
-const meuVis = {c:"couro", p:1, k:0};
-const visStr = () => `${meuVis.c}.${meuVis.p}.${meuVis.k}`;
+const meuVis = {c:"couro", p:1, k:0, g:"m", escolheu:false};
+const visStr = (g=meuVis.g) => `${g==="f"?"f":""}${meuVis.c}.${meuVis.p}.${meuVis.k}`;
 $("#vChap").innerHTML = CHAPEUS.map(([k,t])=>`<button type="button" data-c="${k}">${t}</button>`).join("");
 $("#vPele").innerHTML = PELES.map((c,i)=>`<button type="button" data-p="${i}" style="background:${c}" aria-label="Tom de pele ${i+1}"></button>`).join("");
 $("#vCam").innerHTML = CAMISAS.map((c,i)=>`<button type="button" data-k="${i}" style="background:${c}" aria-label="Camisa ${["vermelha","azul","verde","amarela","roxa","branca"][i]}"></button>`).join("");
 function desenhaBoneco(){
   $("#minhaJanela").innerHTML = bonecoSVG(visStr(), "");
   $("#bAv").innerHTML = bonecoSVG(visStr(), "");
+  $("#vgM").innerHTML = bonecoSVG(visStr("m"), ""); $("#vgF").innerHTML = bonecoSVG(visStr("f"), "");
+  document.querySelectorAll("#vGen button").forEach(b=>b.setAttribute("aria-pressed", meuVis.escolheu && b.dataset.g===meuVis.g));
   document.querySelectorAll("#vChap button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.c===meuVis.c));
   document.querySelectorAll("#vPele button").forEach(b=>b.setAttribute("aria-pressed", +b.dataset.p===meuVis.p));
   document.querySelectorAll("#vCam button").forEach(b=>b.setAttribute("aria-pressed", +b.dataset.k===meuVis.k));
@@ -1889,6 +2399,36 @@ $(".monta").addEventListener("click", e => { const b = e.target.closest("button"
   if (b.dataset.c) meuVis.c = b.dataset.c; else if (b.dataset.p) meuVis.p = +b.dataset.p; else if (b.dataset.k) meuVis.k = +b.dataset.k;
   else if (b.id === "vSorteia"){ meuVis.c = CHAPEUS[Math.floor(Math.random()*7)][0]; meuVis.p = Math.floor(Math.random()*6); meuVis.k = Math.floor(Math.random()*6); }
   desenhaBoneco(); });
+$("#vGen").addEventListener("click", e => { const b = e.target.closest("[data-g]"); if (!b) return;
+  meuVis.g = b.dataset.g; meuVis.escolheu = true;
+  if (meuVis.g === "f" && meuVis.c === "couro") meuVis.c = "cabelo";   // o padrão (chapéu de couro) é mais de homem
+  desenhaBoneco(); });
+
+/* @ do Instagram e foto do passageiro */
+const limpaInsta = v => String(v||"").trim().toLowerCase().replace(/^https?:\/\/(www\.)?instagram\.com\//,"").replace(/^@+/,"").replace(/[/?#].*$/,"");
+let fotoPassageiro = null;
+$("#cInsta").addEventListener("input", () => {
+  const v = limpaInsta($("#cInsta").value), ok = instaOk(v);
+  $("#fotoOp").hidden = !ok; $("#fotoArroba").textContent = "@" + v;
+  if (!ok){ $("#pUsaFoto").checked = false; $("#fotoPass").hidden = true; }
+});
+$("#pUsaFoto").addEventListener("change", () => { $("#fotoPass").hidden = !$("#pUsaFoto").checked; });
+$("#pFoto").addEventListener("change", async e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  if (f.type && !/^image\//.test(f.type)) return toast("Esse arquivo não é uma foto.");
+  const url = URL.createObjectURL(f);
+  const ok = await new Promise(r => { const i = new Image(); i.onload = () => r(true); i.onerror = () => r(false); i.src = url; });
+  if (!ok){ URL.revokeObjectURL(url); return toast("Essa foto não abriu aqui. Tenta outra."); }
+  if (fotoPassageiro) URL.revokeObjectURL(fotoPassageiro.url);
+  fotoPassageiro = {file:f, url}; $("#pFotoPrev").innerHTML = `<img src="${esc(url)}" alt="A sua foto">`; $("#pFotoTxt").textContent = "Trocar a foto";
+});
+// foto quadrada, pequena (480 px) e sem dados escondidos (o canvas não leva localização nem dados da câmera)
+async function rostoJPEG(file){
+  const url = URL.createObjectURL(file), img = new Image(); img.src = url; await img.decode();
+  const l = Math.min(img.width, img.height), t = Math.min(480, l), c = document.createElement("canvas"); c.width = c.height = t;
+  c.getContext("2d").drawImage(img, (img.width-l)/2, (img.height-l)/2, l, l, 0, 0, t, t); URL.revokeObjectURL(url);
+  return c.toDataURL("image/jpeg", .85).split(",")[1];
+}
 
 /* poltronas */
 let polLista = [];
@@ -1939,6 +2479,10 @@ confirma.addEventListener("submit", async e => {
   const falta = !pass.cid ? ["Escolhe a cidade no passo 1.", $("#buscaPass")]
     : nome.length < 2 ? ["Escreve no passo 2 como o seu nome vai aparecer.", $("#cNome")]
     : PROIBIDO.test(nome) ? ["Esse nome não pode entrar no ônibus. Tenta outro.", $("#cNome")]
+    : ($("#cInsta").value.trim() && !instaOk(limpaInsta($("#cInsta").value))) ? ["Confere o seu @. Só pode ter letras, números, ponto e _ (sem espaço).", $("#cInsta")]
+    : PROIBIDO.test(limpaInsta($("#cInsta").value)) ? ["Esse @ não pode entrar no ônibus.", $("#cInsta")]
+    : ($("#pUsaFoto").checked && !fotoPassageiro) ? ["Escolhe a sua foto no passo 2, ou desmarca a opção de usar foto.", $("#pUsaFoto")]
+    : ($("#pUsaFoto").checked && !$("#pFotoAut").checked) ? ["Para usar a sua foto, marca a autorização no passo 2.", $("#pFotoAut")]
     : !(pass.v >= 10) ? ["A passagem é a partir de R$ 10. Escolhe um valor no passo 4.", $("#outro")]
     : !$("#aceito").checked ? ["Marca que entendeu o combinado.", $("#aceito")] : null;
   if (falta){ erro.textContent = falta[0]; erro.style.display = "block"; falta[1].focus(); return; }
@@ -1947,9 +2491,13 @@ confirma.addEventListener("submit", async e => {
   const L = LINHAN[pass.cid];
   try {
     let r;
-    if (DB) r = await api("/functions/v1/cria-pix", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({cidade:pass.cid, parada:L?L.n:null, nome, valor:pass.v, visual:visStr(), poltrona:pass.pol||null})});
+    if (DB) r = await api("/functions/v1/cria-pix", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({cidade:pass.cid, parada:L?L.n:null, nome, instagram: instaOk(limpaInsta($("#cInsta").value)) ? limpaInsta($("#cInsta").value) : null, valor:pass.v, visual:visStr(), poltrona:pass.pol||null})});
     else { await new Promise(x=>setTimeout(x,700)); r = {id:"previa", qr: brcode(pass.v, pass.cid)}; }
     pagando = {id:r.id, cidade:pass.cid, nome, visual:visStr(), pol:pass.pol};
+    // a foto vai separada, logo depois do Pix (fica guardada fechada até o dono conferir com o @)
+    if (DB && $("#pUsaFoto").checked && fotoPassageiro && instaOk(limpaInsta($("#cInsta").value)))
+      rostoJPEG(fotoPassageiro.file).then(b64 => api(`/functions/v1/cria-pix?foto=${enc(r.id)}`, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({foto:b64, autoriza:true})}))
+        .catch(() => toast("A foto não foi enviada agora. No ônibus vai o seu boneco."));
     codigo = r.qr; desenhaQR(codigo);
     canhoto.dataset.est = "pagando";
     $("#espTxt").textContent = DB ? "Esperando o Pix cair. Pode deixar esta página aberta: quando cair, você aparece no ônibus." : "PRÉVIA: aqui o Pix é de mentira e cai sozinho em alguns segundos.";
@@ -2017,7 +2565,7 @@ function desenhaRanking(){
 }
 $("#atalhos").addEventListener("click", e => { const b=e.target.closest("button"); if (b) escolhePass(b.dataset.n); });
 function atualizaRanking(){ if (!DB) return; RANK = Object.values(DADOS.cont).filter(x=>x.no_mes>0).map(x=>[x.cidade, x.no_mes]); const t=$("#exemploTag"); if (t) t.remove(); desenhaRanking(); }
-carregaContagem().then(atualizaRanking).catch(()=>{});
+carregaContagem().then(atualizaRanking).then(desenhaFura).catch(()=>{});
 
 /* ---------- ônibus da próxima parada, ao vivo ---------- */
 async function desenhaNobus(){
@@ -2033,7 +2581,7 @@ async function tickerRoda(){
   const t = $("#ticker"); if (!t) return; const u = DADOS.ultimos;
   if (!u.length){ t.innerHTML = `<i></i><span class="tk">Ninguém embarcou ainda. A primeira passagem pode ser a sua.</span>`; return; }
   const mostra = () => { const x = u[tkI++ % u.length]; t.classList.add("troca");
-    setTimeout(()=>{ t.innerHTML = `<i></i>${bonecoSVG(x.visual,x.nome)}<span class="tk"><b>${esc(x.nome)}</b> embarcou pra ${esc(x.cidade)} <em class="qd">${ha(x.conferido_em)}</em></span>`; t.classList.remove("troca"); }, 300); };
+    setTimeout(()=>{ t.innerHTML = `<i></i>${bonecoSVG(x.visual,x.nome,"",x.foto)}<span class="tk"><b>${esc(x.nome)}</b> embarcou pra ${esc(x.cidade)} <em class="qd">${ha(x.conferido_em)}</em></span>`; t.classList.remove("troca"); }, 300); };
   mostra(); clearInterval(tkT); tkT = setInterval(()=>{ if (!document.hidden) mostra(); }, 4500);
 }
 $("#nobus").addEventListener("click", e => { const a = e.target.closest("[data-pass]"); if (a) escolhePass(a.dataset.pass); });
@@ -2076,8 +2624,11 @@ const bus=$("#onibus"), dock=$("#dock"), fill=$("#viagemFill");
 function rolar(){
   const h = document.documentElement.scrollHeight - innerHeight, p = h>0 ? scrollY/h : 0;
   bus.style.left = `clamp(15px, ${p*100}%, calc(100% - 15px))`; fill.style.width = (p*100)+"%";
-  dock.classList.toggle("on", scrollY > innerHeight*.9 && p < .96);
+  dock.classList.toggle("on", scrollY > innerHeight*.9 && p < .96 && !noEmbarque);
 }
+let noEmbarque = false;
+new IntersectionObserver(es => { noEmbarque = es[0].isIntersecting; rolar(); }, {rootMargin:"-30% 0px -30% 0px"}).observe($("#passagem"));
+$("#dockBusca").addEventListener("click", e => { e.preventDefault(); const i=$("#busca167"); i.scrollIntoView({behavior:"smooth",block:"center"}); setTimeout(()=>i.focus({preventScroll:true}),450); });
 addEventListener("scroll", rolar, {passive:true}); rolar();
 $("#compartilhar").addEventListener("click", async () => {
   const d={title:"Parada Potiguar", text:"O RN tem 167 cidades e a Parada quer contar todas:", url:location.href};
@@ -2086,7 +2637,7 @@ $("#compartilhar").addEventListener("click", async () => {
 });
 const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting){ en.target.classList.add("vis"); io.unobserve(en.target); } }), {threshold:.08});
 document.querySelectorAll(".reveal").forEach(el => io.observe(el));
-}
+})();
 </script>
 </body>
 </html>

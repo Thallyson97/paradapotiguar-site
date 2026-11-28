@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-sZkcLxuyvOflEk8OYAPJnIMuaAIarHv94KCiqnFqZnE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co wss://ikrfrftwfofmucrkbalu.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-GhefiAV8FLHcMQDrSGzZO4MEMx3gaJbAskHuu82biS8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co wss://ikrfrftwfofmucrkbalu.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -20,8 +20,8 @@
 body{margin:0;background:var(--n2);color:var(--e);font:500 16px/1.45 Bric,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 header{position:sticky;top:0;z-index:5;background:var(--n2);padding:14px 16px 0;border-bottom:1px solid rgba(255,241,232,.1)}
 header h1{margin:0 0 10px;font:300 24px Bric;letter-spacing:-.02em}header h1 b{font-weight:800;background:var(--amar);color:var(--n);padding:0 6px}
-nav{display:flex;gap:6px;overflow:hidden}
-nav button{flex:1;min-height:44px;border:0;border-radius:12px 12px 0 0;background:rgba(255,241,232,.07);color:var(--e);font:700 14.5px Bric;cursor:pointer}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{flex:1;white-space:nowrap;padding:0 10px;min-height:44px;border:0;border-radius:12px 12px 0 0;background:rgba(255,241,232,.07);color:var(--e);font:700 14.5px Bric;cursor:pointer}
 nav button[aria-pressed=true]{background:var(--e);color:var(--n)}
 nav button i{font-style:normal;display:inline-block;min-width:20px;margin-left:4px;padding:0 6px;border-radius:99px;background:var(--cam);color:#fff;font:700 12px Mono}
 main{max-width:720px;margin:0 auto;padding:16px}
@@ -53,12 +53,23 @@ textarea{min-height:84px;resize:vertical}
 .filtro{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .filtro button{min-height:36px;padding:0 12px;border-radius:99px;border:0;background:rgba(255,241,232,.1);color:var(--e);font:700 13.5px Bric;cursor:pointer}
 .filtro button[aria-pressed=true]{background:var(--amar);color:var(--n)}
+.fotoc{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:start}
+.fotoc img{width:110px;height:110px;border-radius:50%;object-fit:cover;background:#dde5ef;display:block}
+.fotoc .nm{font:800 18px Bric}.fotoc .nm small{display:block;font:600 12px Mono;color:#6b7890;margin-top:2px}
+.ig{display:inline-flex;align-items:center;gap:6px;margin:8px 0 4px;font:700 15px Bric;color:var(--placa)}
+.passo-a{font:500 14px/1.4 Bric;color:#3c4d66;margin:4px 0 0}
+.fila .lin{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #E6ECF4}
+.fila .lin b{font:800 17px Bric}.fila .lin small{display:block;font:600 12px Mono;color:#6b7890}
+.fila ol{margin:6px 0 0;padding-left:22px}.fila li{margin:3px 0}.fila li em{font-style:normal;font:700 10px Mono;background:var(--amar);border-radius:4px;padding:1px 5px;margin-left:6px}
+.pax .ig2{font:600 12px Mono;color:var(--placa)}
 </style>
 </head>
 <body>
 <header><h1>Painel da <b>Linha 167</b></h1><nav id="abas" hidden>
   <button type="button" data-aba="hist" aria-pressed="true">Histórias <i id="nHist" hidden></i></button>
   <button type="button" data-aba="pax" aria-pressed="false">Passageiros</button>
+  <button type="button" data-aba="fotos" aria-pressed="false">Fotos <i id="nFotos" hidden></i></button>
+  <button type="button" data-aba="fila" aria-pressed="false">Fila <i id="nFila" hidden></i></button>
   <button type="button" data-aba="res" aria-pressed="false">Resumo</button>
 </nav></header>
 <main id="main"><div class="caixa"><p class="vazio">Carregando...</p></div></main>
@@ -78,13 +89,13 @@ const PELES = ["#F6D3AE","#E7B48B","#CF9468","#AF7550","#8E5A3B","#6E432A"];
 const CAMISAS = ["#E8553D","#1D5BA6","#2E9D6B","#FFC21A","#8E5BB5","#FFF1E8"];
 const CABELOS = ["#4A2E1A","#3A2416","#24170F","#1E140E","#151010","#0F0B0A"];
 function parseVis(v, nome=""){
-  const m = /^([a-z]{2,9})\.([0-5])\.([0-5])$/.exec(v||"");
-  if (m && CHAPEUS.some(c=>c[0]===m[1])) return {c:m[1], p:+m[2], k:+m[3]};
-  const h = hashTxt(nome); return {c:CHAPEUS[h%7][0], p:(h>>>4)%6, k:(h>>>8)%6};
+  const m = /^(f?)([a-z]{2,9})\.([0-5])\.([0-5])$/.exec(v||"");
+  if (m && CHAPEUS.some(c=>c[0]===m[2])) return {c:m[2], p:+m[3], k:+m[4], g:m[1]?"f":"m"};
+  const h = hashTxt(nome), c = CHAPEUS[h%7][0]; return {c, p:(h>>>4)%6, k:(h>>>8)%6, g:(c==="coque"||c==="lenco")?"f":"m"};
 }
 // boneco numa caixa 36x36 (ombros, rosto e o que vai na cabeça)
 function boneco(v, nome="", x=0, y=0, s=1){
-  const {c,p,k} = parseVis(v,nome), pele=PELES[p], cab=CABELOS[p], cam=CAMISAS[k], cam2=CAMISAS[(k+2)%6];
+  const {c,p,k,g} = parseVis(v,nome), f = g==="f", pele=PELES[p], cab=CABELOS[p], cam=CAMISAS[k], cam2=CAMISAS[(k+2)%6];
   const cabelo = `<path d="M10.6 16Q10.2 6.5 18 6.5T25.4 16Q24 10.8 18 10.6T10.6 16Z" fill="${cab}"/>`;
   const T = {
     cabelo,
@@ -96,7 +107,14 @@ function boneco(v, nome="", x=0, y=0, s=1){
     lenco: `<path d="M10.4 15.6Q10 5.6 18 5.6T25.6 15.6Q24 10.6 18 10.4T10.4 15.6Z" fill="#E8553D"/><g fill="#FFF1E8"><circle cx="14.5" cy="8.6" r=".9"/><circle cx="18" cy="7.4" r=".9"/><circle cx="21.5" cy="8.6" r=".9"/></g><path d="M25 13.5l3 3.5-3.6.6z" fill="#E8553D"/>`
   };
   const gola = k===5 ? `<path d="M4.5 36Q5 25.4 18 25.4T31.5 36Z" fill="none" stroke="#d9c9bd" stroke-width=".8"/>` : "";
-  return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M4.5 36Q5 25.4 18 25.4T31.5 36Z" fill="${cam}"/>${gola}<rect x="15.6" y="19.5" width="4.8" height="6.4" rx="1.5" fill="${pele}"/><circle cx="18" cy="15.4" r="7.2" fill="${pele}"/><g fill="#fff"><ellipse cx="15.3" cy="15.6" rx="1.55" ry="1.75"/><ellipse cx="20.7" cy="15.6" rx="1.55" ry="1.75"/></g><g fill="#1d1d1d"><circle cx="15.5" cy="15.9" r=".95"/><circle cx="20.5" cy="15.9" r=".95"/></g><path d="M15.7 18.3q2.3 2.6 4.6 0z" fill="#fff" stroke="#3a1d12" stroke-width=".7" stroke-linejoin="round"/>${T[c]||cabelo}</g>`;
+  // mulher: decote, cabelo comprido caindo nos ombros (menos no coque, que é preso), cílios e brinco
+  const decote = f ? `<path d="M14.6 25.4Q18 29.6 21.4 25.4Z" fill="${pele}"/>` : "";
+  const longo = !f || c==="coque" ? "" : c==="cacheado"
+    ? `<g fill="${cab}"><circle cx="10.3" cy="19.2" r="3.7"/><circle cx="10.9" cy="23.6" r="3.3"/><circle cx="25.7" cy="19.2" r="3.7"/><circle cx="25.1" cy="23.6" r="3.3"/></g>`
+    : `<path d="M10.3 13.5Q9.3 21.5 10.4 27.4Q13 28.6 15.1 27.2L16 20.5H20L20.9 27.2Q23 28.6 25.6 27.4Q26.7 21.5 25.7 13.5Z" fill="${cab}"/>`;
+  const traco = f ? `<path d="M14 14.1l-.95-.75M22 14.1l.95-.75" stroke="#1d1d1d" stroke-width=".7" stroke-linecap="round"/><g fill="#F2C14E"><circle cx="10.9" cy="18.6" r="1"/><circle cx="25.1" cy="18.6" r="1"/></g>` : "";
+  const boca = `<path d="M15.7 18.3q2.3 2.6 4.6 0z" fill="#fff" stroke="${f?"#B8482B":"#3a1d12"}" stroke-width="${f?".9":".7"}" stroke-linejoin="round"/>`;
+  return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M4.5 36Q5 25.4 18 25.4T31.5 36Z" fill="${cam}"/>${gola}${decote}${longo}<rect x="15.6" y="19.5" width="4.8" height="6.4" rx="1.5" fill="${pele}"/><circle cx="18" cy="15.4" r="7.2" fill="${pele}"/><g fill="#fff"><ellipse cx="15.3" cy="15.6" rx="1.55" ry="1.75"/><ellipse cx="20.7" cy="15.6" rx="1.55" ry="1.75"/></g><g fill="#1d1d1d"><circle cx="15.5" cy="15.9" r=".95"/><circle cx="20.5" cy="15.9" r=".95"/></g>${boca}${traco}${T[c]||cabelo}</g>`;
 }
 const bonecoSVG = (v, nome="", cls="") => `<svg class="${cls}" viewBox="0 0 36 36" aria-hidden="true">${boneco(v,nome)}</svg>`;
 
@@ -112,7 +130,30 @@ async function entrar(){
     const espera = error && /rate|limit|second|segundo/i.test(error.message || "");
     main.innerHTML = espera ? `<div class="caixa"><h2>Espere um pouco</h2><p>Muitos pedidos seguidos. Tente de novo daqui a alguns minutos.</p></div>` : `<div class="caixa"><h2>Confere o e-mail</h2><p>Se esse e-mail for de um administrador, o link de acesso chega em instantes. Abra pelo celular ou computador onde quer usar o painel.</p></div>`; });
 }
-let ABA = "hist", FILTRO = "novo", CIDADE = "";
+let ABA = "hist", FILTRO = "novo", CIDADE = "", FOTOF = "nova";
+const LINHA = [{"n":1,"c":"Natal","d":"2026-12-01T19:00:00-03:00","v":""},{"n":2,"c":"Parnamirim","d":"2026-12-02T19:00:00-03:00","v":""},{"n":3,"c":"Macaíba","d":"2026-12-03T19:00:00-03:00","v":""},{"n":4,"c":"São Gonçalo do Amarante","d":"2026-12-04T19:00:00-03:00","v":""},{"n":5,"c":"Extremoz","d":"2026-12-05T19:00:00-03:00","v":""},{"n":6,"c":"Ceará-Mirim","d":"2026-12-06T19:00:00-03:00","v":""},{"n":7,"c":"Ielmo Marinho","d":"2026-12-07T19:00:00-03:00","v":""},{"n":8,"c":"São Pedro","d":"2026-12-08T12:00:00-03:00","v":""},{"n":9,"c":"São Paulo do Potengi","d":"2026-12-08T19:00:00-03:00","v":""},{"n":10,"c":"Lagoa de Velhos","d":"2026-12-09T12:00:00-03:00","v":""},{"n":11,"c":"Sítio Novo","d":"2026-12-09T19:00:00-03:00","v":""},{"n":12,"c":"Santa Cruz","d":"2026-12-10T12:00:00-03:00","v":""},{"n":13,"c":"Campo Redondo","d":"2026-12-10T19:00:00-03:00","v":""},{"n":14,"c":"Currais Novos","d":"2026-12-11T12:00:00-03:00","v":""},{"n":15,"c":"Cruzeta","d":"2026-12-11T19:00:00-03:00","v":""},{"n":16,"c":"Caicó","d":"2026-12-12T12:00:00-03:00","v":""},{"n":17,"c":"Jucurutu","d":"2026-12-12T19:00:00-03:00","v":""},{"n":18,"c":"Assú","d":"2026-12-13T12:00:00-03:00","v":""},{"n":19,"c":"Mossoró","d":"2026-12-13T19:00:00-03:00","v":""},{"n":20,"c":"Tibau","d":"2026-12-14T12:00:00-03:00","v":""},{"n":21,"c":"Grossos","d":"2026-12-14T19:00:00-03:00","v":""},{"n":22,"c":"Areia Branca","d":"2026-12-15T12:00:00-03:00","v":""},{"n":23,"c":"Serra do Mel","d":"2026-12-15T19:00:00-03:00","v":""},{"n":24,"c":"Porto do Mangue","d":"2026-12-16T12:00:00-03:00","v":""},{"n":25,"c":"Carnaubais","d":"2026-12-16T19:00:00-03:00","v":""},{"n":26,"c":"Alto do Rodrigues","d":"2026-12-17T12:00:00-03:00","v":""},{"n":27,"c":"Pendências","d":"2026-12-17T19:00:00-03:00","v":""},{"n":28,"c":"Macau","d":"2026-12-18T12:00:00-03:00","v":""},{"n":29,"c":"Guamaré","d":"2026-12-18T19:00:00-03:00","v":""},{"n":30,"c":"Galinhos","d":"2026-12-19T12:00:00-03:00","v":""},{"n":31,"c":"Caiçara do Norte","d":"2026-12-19T19:00:00-03:00","v":""},{"n":32,"c":"São Bento do Norte","d":"2026-12-20T12:00:00-03:00","v":""},{"n":33,"c":"Pedra Grande","d":"2026-12-20T19:00:00-03:00","v":""},{"n":34,"c":"São Miguel do Gostoso","d":"2026-12-21T12:00:00-03:00","v":""},{"n":35,"c":"Parazinho","d":"2026-12-21T19:00:00-03:00","v":""},{"n":36,"c":"Jandaíra","d":"2026-12-22T12:00:00-03:00","v":""},{"n":37,"c":"Pedro Avelino","d":"2026-12-22T19:00:00-03:00","v":""},{"n":38,"c":"Afonso Bezerra","d":"2026-12-23T12:00:00-03:00","v":""},{"n":39,"c":"Ipanguaçu","d":"2026-12-23T19:00:00-03:00","v":""},{"n":40,"c":"Itajá","d":"2026-12-24T12:00:00-03:00","v":""},{"n":41,"c":"São Rafael","d":"2026-12-24T19:00:00-03:00","v":""},{"n":42,"c":"Paraú","d":"2026-12-25T12:00:00-03:00","v":""},{"n":43,"c":"Upanema","d":"2026-12-25T19:00:00-03:00","v":""},{"n":44,"c":"Governador Dix-Sept Rosado","d":"2026-12-26T12:00:00-03:00","v":""},{"n":45,"c":"Baraúna","d":"2026-12-26T19:00:00-03:00","v":""},{"n":46,"c":"Felipe Guerra","d":"2026-12-27T12:00:00-03:00","v":""},{"n":47,"c":"Apodi","d":"2026-12-27T19:00:00-03:00","v":""},{"n":48,"c":"Severiano Melo","d":"2026-12-28T12:00:00-03:00","v":""},{"n":49,"c":"Itaú","d":"2026-12-28T19:00:00-03:00","v":""},{"n":50,"c":"Caraúbas","d":"2026-12-29T12:00:00-03:00","v":""},{"n":51,"c":"Olho d'Água do Borges","d":"2026-12-29T19:00:00-03:00","v":""},{"n":52,"c":"Umarizal","d":"2026-12-30T12:00:00-03:00","v":""},{"n":53,"c":"Viçosa","d":"2026-12-30T19:00:00-03:00","v":""},{"n":54,"c":"Portalegre","d":"2026-12-31T12:00:00-03:00","v":""},{"n":55,"c":"Riacho da Cruz","d":"2026-12-31T19:00:00-03:00","v":""},{"n":56,"c":"Taboleiro Grande","d":"2027-01-01T12:00:00-03:00","v":""},{"n":57,"c":"Rodolfo Fernandes","d":"2027-01-01T19:00:00-03:00","v":""},{"n":58,"c":"São Francisco do Oeste","d":"2027-01-02T12:00:00-03:00","v":""},{"n":59,"c":"Francisco Dantas","d":"2027-01-02T19:00:00-03:00","v":""},{"n":60,"c":"Pau dos Ferros","d":"2027-01-03T12:00:00-03:00","v":""},{"n":61,"c":"Encanto","d":"2027-01-03T19:00:00-03:00","v":""},{"n":62,"c":"Doutor Severiano","d":"2027-01-04T12:00:00-03:00","v":""},{"n":63,"c":"São Miguel","d":"2027-01-04T19:00:00-03:00","v":""},{"n":64,"c":"Venha-Ver","d":"2027-01-05T12:00:00-03:00","v":""},{"n":65,"c":"Luís Gomes","d":"2027-01-05T19:00:00-03:00","v":""},{"n":66,"c":"Major Sales","d":"2027-01-06T12:00:00-03:00","v":""},{"n":67,"c":"Paraná","d":"2027-01-06T19:00:00-03:00","v":""},{"n":68,"c":"Tenente Ananias","d":"2027-01-07T12:00:00-03:00","v":""},{"n":69,"c":"José da Penha","d":"2027-01-07T19:00:00-03:00","v":""},{"n":70,"c":"Riacho de Santana","d":"2027-01-08T12:00:00-03:00","v":""},{"n":71,"c":"Coronel João Pessoa","d":"2027-01-08T19:00:00-03:00","v":""},{"n":72,"c":"Água Nova","d":"2027-01-09T12:00:00-03:00","v":""},{"n":73,"c":"Rafael Fernandes","d":"2027-01-09T19:00:00-03:00","v":""},{"n":74,"c":"Marcelino Vieira","d":"2027-01-10T12:00:00-03:00","v":""},{"n":75,"c":"Pilões","d":"2027-01-10T19:00:00-03:00","v":""},{"n":76,"c":"Alexandria","d":"2027-01-11T12:00:00-03:00","v":""},{"n":77,"c":"João Dias","d":"2027-01-11T19:00:00-03:00","v":""},{"n":78,"c":"Antônio Martins","d":"2027-01-12T12:00:00-03:00","v":""},{"n":79,"c":"Serrinha dos Pintos","d":"2027-01-12T19:00:00-03:00","v":""},{"n":80,"c":"Martins","d":"2027-01-13T12:00:00-03:00","v":""},{"n":81,"c":"Lucrécia","d":"2027-01-13T19:00:00-03:00","v":""},{"n":82,"c":"Frutuoso Gomes","d":"2027-01-14T12:00:00-03:00","v":""},{"n":83,"c":"Almino Afonso","d":"2027-01-14T19:00:00-03:00","v":""},{"n":84,"c":"Rafael Godeiro","d":"2027-01-15T12:00:00-03:00","v":""},{"n":85,"c":"Patu","d":"2027-01-15T19:00:00-03:00","v":""},{"n":86,"c":"Messias Targino","d":"2027-01-16T12:00:00-03:00","v":""},{"n":87,"c":"Janduís","d":"2027-01-16T19:00:00-03:00","v":""},{"n":88,"c":"Campo Grande","d":"2027-01-17T12:00:00-03:00","v":""},{"n":89,"c":"Triunfo Potiguar","d":"2027-01-17T19:00:00-03:00","v":""},{"n":90,"c":"São Fernando","d":"2027-01-18T12:00:00-03:00","v":""},{"n":91,"c":"Jardim de Piranhas","d":"2027-01-18T19:00:00-03:00","v":""},{"n":92,"c":"Timbaúba dos Batistas","d":"2027-01-19T12:00:00-03:00","v":""},{"n":93,"c":"Serra Negra do Norte","d":"2027-01-19T19:00:00-03:00","v":""},{"n":94,"c":"São João do Sabugi","d":"2027-01-20T12:00:00-03:00","v":""},{"n":95,"c":"Ipueira","d":"2027-01-20T19:00:00-03:00","v":""},{"n":96,"c":"Ouro Branco","d":"2027-01-21T12:00:00-03:00","v":""},{"n":97,"c":"Santana do Seridó","d":"2027-01-21T19:00:00-03:00","v":""},{"n":98,"c":"Equador","d":"2027-01-22T12:00:00-03:00","v":""},{"n":99,"c":"Parelhas","d":"2027-01-22T19:00:00-03:00","v":""},{"n":100,"c":"Jardim do Seridó","d":"2027-01-23T12:00:00-03:00","v":""},{"n":101,"c":"São José do Seridó","d":"2027-01-23T19:00:00-03:00","v":""},{"n":102,"c":"Carnaúba dos Dantas","d":"2027-01-24T12:00:00-03:00","v":""},{"n":103,"c":"Acari","d":"2027-01-24T19:00:00-03:00","v":""},{"n":104,"c":"São Vicente","d":"2027-01-25T12:00:00-03:00","v":""},{"n":105,"c":"Tenente Laurentino Cruz","d":"2027-01-25T19:00:00-03:00","v":""},{"n":106,"c":"Florânia","d":"2027-01-26T12:00:00-03:00","v":""},{"n":107,"c":"Santana do Matos","d":"2027-01-26T19:00:00-03:00","v":""},{"n":108,"c":"Angicos","d":"2027-01-27T12:00:00-03:00","v":""},{"n":109,"c":"Fernando Pedroza","d":"2027-01-27T19:00:00-03:00","v":""},{"n":110,"c":"Lajes","d":"2027-01-28T12:00:00-03:00","v":""},{"n":111,"c":"Pedra Preta","d":"2027-01-28T19:00:00-03:00","v":""},{"n":112,"c":"João Câmara","d":"2027-01-29T12:00:00-03:00","v":""},{"n":113,"c":"Jardim de Angicos","d":"2027-01-29T19:00:00-03:00","v":""},{"n":114,"c":"Caiçara do Rio do Vento","d":"2027-01-30T12:00:00-03:00","v":""},{"n":115,"c":"Ruy Barbosa","d":"2027-01-30T19:00:00-03:00","v":""},{"n":116,"c":"Barcelona","d":"2027-01-31T12:00:00-03:00","v":""},{"n":117,"c":"São Tomé","d":"2027-01-31T19:00:00-03:00","v":""},{"n":118,"c":"Cerro Corá","d":"2027-02-01T12:00:00-03:00","v":""},{"n":119,"c":"Bodó","d":"2027-02-01T19:00:00-03:00","v":""},{"n":120,"c":"Lagoa Nova","d":"2027-02-02T12:00:00-03:00","v":""},{"n":121,"c":"Lajes Pintadas","d":"2027-02-02T19:00:00-03:00","v":""},{"n":122,"c":"Coronel Ezequiel","d":"2027-02-03T12:00:00-03:00","v":""},{"n":123,"c":"Jaçanã","d":"2027-02-03T19:00:00-03:00","v":""},{"n":124,"c":"São Bento do Trairí","d":"2027-02-04T12:00:00-03:00","v":""},{"n":125,"c":"Japi","d":"2027-02-04T19:00:00-03:00","v":""},{"n":126,"c":"Monte das Gameleiras","d":"2027-02-05T12:00:00-03:00","v":""},{"n":127,"c":"Serra de São Bento","d":"2027-02-05T19:00:00-03:00","v":""},{"n":128,"c":"Passa e Fica","d":"2027-02-06T12:00:00-03:00","v":""},{"n":129,"c":"Nova Cruz","d":"2027-02-06T19:00:00-03:00","v":""},{"n":130,"c":"Montanhas","d":"2027-02-07T12:00:00-03:00","v":""},{"n":131,"c":"Pedro Velho","d":"2027-02-07T19:00:00-03:00","v":""},{"n":132,"c":"Canguaretama","d":"2027-02-08T12:00:00-03:00","v":""},{"n":133,"c":"Baía Formosa","d":"2027-02-08T19:00:00-03:00","v":""},{"n":134,"c":"Vila Flor","d":"2027-02-09T12:00:00-03:00","v":""},{"n":135,"c":"Tibau do Sul","d":"2027-02-09T19:00:00-03:00","v":""},{"n":136,"c":"Senador Georgino Avelino","d":"2027-02-10T12:00:00-03:00","v":""},{"n":137,"c":"Arez","d":"2027-02-10T19:00:00-03:00","v":""},{"n":138,"c":"Goianinha","d":"2027-02-11T12:00:00-03:00","v":""},{"n":139,"c":"Espírito Santo","d":"2027-02-11T19:00:00-03:00","v":""},{"n":140,"c":"Várzea","d":"2027-02-12T12:00:00-03:00","v":""},{"n":141,"c":"Passagem","d":"2027-02-12T19:00:00-03:00","v":""},{"n":142,"c":"Jundiá","d":"2027-02-13T12:00:00-03:00","v":""},{"n":143,"c":"Brejinho","d":"2027-02-13T19:00:00-03:00","v":""},{"n":144,"c":"Lagoa de Pedras","d":"2027-02-14T12:00:00-03:00","v":""},{"n":145,"c":"Lagoa Salgada","d":"2027-02-14T19:00:00-03:00","v":""},{"n":146,"c":"Januário Cicco","d":"2027-02-15T12:00:00-03:00","v":""},{"n":147,"c":"Serrinha","d":"2027-02-15T19:00:00-03:00","v":""},{"n":148,"c":"Santo Antônio","d":"2027-02-16T12:00:00-03:00","v":""},{"n":149,"c":"Lagoa d'Anta","d":"2027-02-16T19:00:00-03:00","v":""},{"n":150,"c":"São José do Campestre","d":"2027-02-17T12:00:00-03:00","v":""},{"n":151,"c":"Tangará","d":"2027-02-17T19:00:00-03:00","v":""},{"n":152,"c":"Serra Caiada","d":"2027-02-18T12:00:00-03:00","v":""},{"n":153,"c":"Senador Elói de Souza","d":"2027-02-18T19:00:00-03:00","v":""},{"n":154,"c":"Bom Jesus","d":"2027-02-19T12:00:00-03:00","v":""},{"n":155,"c":"Vera Cruz","d":"2027-02-19T19:00:00-03:00","v":""},{"n":156,"c":"Monte Alegre","d":"2027-02-20T12:00:00-03:00","v":""},{"n":157,"c":"São José de Mipibu","d":"2027-02-20T19:00:00-03:00","v":""},{"n":158,"c":"Nísia Floresta","d":"2027-02-21T12:00:00-03:00","v":""},{"n":159,"c":"Santa Maria","d":"2027-02-21T19:00:00-03:00","v":""},{"n":160,"c":"Riachuelo","d":"2027-02-22T12:00:00-03:00","v":""},{"n":161,"c":"Bento Fernandes","d":"2027-02-22T19:00:00-03:00","v":""},{"n":162,"c":"Poço Branco","d":"2027-02-23T12:00:00-03:00","v":""},{"n":163,"c":"Taipu","d":"2027-02-23T19:00:00-03:00","v":""},{"n":164,"c":"Maxaranguape","d":"2027-02-24T12:00:00-03:00","v":""},{"n":165,"c":"Rio do Fogo","d":"2027-02-24T19:00:00-03:00","v":""},{"n":166,"c":"Pureza","d":"2027-02-25T12:00:00-03:00","v":""},{"n":167,"c":"Touros","d":"2027-02-25T19:00:00-03:00","v":""}], LINHAN = Object.fromEntries(LINHA.map(p=>[p.c,p])), LOTA = 44;
+const instaOk = v => /^[a-z0-9._]{1,30}$/.test(v || "");
+function furaFila(base, exp){
+  const L = base.map(p => ({...p}));
+  for (const e of exp){
+    const i = L.findIndex(p => p.c === e.cidade); if (i < 0 || L[i].v) continue;
+    const ini = new Date(e.semana + "T00:00:00-03:00").getTime();
+    const j = L.findIndex(p => !p.v && new Date(p.d).getTime() >= ini);
+    if (j < 0 || j >= i) continue;
+    const cs = L.map(p => ({c:p.c, v:p.v, fura:p.fura})); const m = cs.splice(i, 1)[0]; m.fura = true; cs.splice(j, 0, m);
+    L.forEach((p, k) => { p.c = cs[k].c; p.v = cs[k].v; p.fura = cs[k].fura; });
+  }
+  return L;
+}
+// segunda-feira (horário de Brasília) da semana que vem, em AAAA-MM-DD
+function proxSegunda(depoisDe){
+  const hoje = new Date(new Date().toLocaleString("en-US", {timeZone:"America/Sao_Paulo"}));
+  const d = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() + (8 - (hoje.getDay() || 7)));
+  const f = x => `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`;
+  while (depoisDe.has(f(d))) d.setDate(d.getDate() + 7);
+  return f(d);
+}
+const diaMes = iso => iso.slice(8,10) + "/" + iso.slice(5,7);
 async function inicia(){
   const { data: { session } } = await sb.auth.getSession();
   if (!session) return entrar();
@@ -121,10 +162,10 @@ async function inicia(){
     main.innerHTML = `<div class="caixa"><h2>Quase lá</h2><p>Você entrou, mas esta conta ainda não é dona do painel. No Supabase, abra o SQL Editor e rode:</p><div class="aviso">insert into admins(user_id) values ('${esc(session.user.id)}');</div><p>Depois, recarregue esta página.</p><div class="linha"><button class="bt vazio" id="sair">Sair</button></div></div>`;
     $("#sair").onclick = async () => { await sb.auth.signOut(); location.reload(); }; return;
   }
-  $("#abas").hidden = false; desenha();
+  $("#abas").hidden = false; contaPendentes(); desenha();
 }
 $("#abas").addEventListener("click", e => { const b=e.target.closest("button"); if (!b) return; ABA=b.dataset.aba; document.querySelectorAll("#abas button").forEach(x=>x.setAttribute("aria-pressed", x===b)); desenha(); });
-function desenha(){ if (ABA==="hist") return historias(); if (ABA==="pax") return passageiros(); return resumo(); }
+function desenha(){ if (ABA==="hist") return historias(); if (ABA==="pax") return passageiros(); if (ABA==="fotos") return fotos(); if (ABA==="fila") return fila(); return resumo(); }
 
 /* ---------- histórias ---------- */
 async function historias(){
@@ -153,10 +194,13 @@ async function historias(){
 }
 main.addEventListener("click", async e => {
   const f = e.target.closest("[data-f]"); if (f){ FILTRO=f.dataset.f; return historias(); }
+  const ff = e.target.closest("[data-ff]"); if (ff){ FOTOF=ff.dataset.ff; return fotos(); }
   const b = e.target.closest("[data-acao]"); if (!b) return;
   const card = b.closest("[data-id]"), id = card.dataset.id; b.disabled = true;
   try {
     if (card.classList.contains("hist")) await decideHistoria(id, b.dataset.acao, card.querySelector("textarea").value.trim());
+    else if (card.classList.contains("fotoc")) await decideFoto(id, b.dataset.acao);
+    else if (card.classList.contains("filac")) await decideFila(id, b.dataset.acao, b.dataset.semana);
     else await decidePassagem(id, b.dataset.acao);
     b.disabled = false;
   } catch (err) { toast("Não deu: " + (err.message||err)); b.disabled = false; }
@@ -183,7 +227,7 @@ async function decideHistoria(id, acao, destaque){
 }
 /* ---------- passageiros ---------- */
 async function passageiros(){
-  const { data, error } = await sb.from("passagens").select("id,criado_em,conferido_em,cidade,nome,valor,visual,poltrona,situacao").in("situacao",["confirmado","oculto"]).order("conferido_em",{ascending:true}).limit(5000);
+  const { data, error } = await sb.from("passagens").select("id,criado_em,conferido_em,cidade,nome,valor,visual,poltrona,situacao,instagram,foto,foto_situacao").in("situacao",["confirmado","oculto"]).order("conferido_em",{ascending:true}).limit(5000);
   if (error) { main.innerHTML = `<div class="caixa">${esc(error.message)}</div>`; return; }
   const cidades = [...new Set(data.map(x=>x.cidade))].sort((a,b)=>a.localeCompare(b,"pt"));
   if (!CIDADE || !cidades.includes(CIDADE)) CIDADE = cidades[0] || "";
@@ -193,18 +237,101 @@ async function passageiros(){
    `<div class="caixa"><label class="lb" for="selCid">Cidade</label><select id="selCid">${cidades.map(c=>`<option${c===CIDADE?" selected":""}>${esc(c)}</option>`).join("")}</select>
     <div class="nums" style="margin-top:12px"><div><b>${vis.length}</b><small>passageiros</small></div><div><b>${brl(tot)}</b><small>arrecadado</small></div><div><b>${lista.length-vis.length}</b><small>escondidos</small></div></div>
     <div class="linha"><button class="bt" id="copiaLista">Copiar lista pro fim do vídeo</button></div></div>
-    <div class="caixa">${lista.map(x=>`<div class="pax${x.situacao==="oculto"?" oculto":""}" data-id="${x.id}"><span class="pt">${x.poltrona?String(x.poltrona).padStart(2,"0"):"--"}</span>${bonecoSVG(x.visual,x.nome)}<span class="nm">${esc(x.nome)}<small>${brl(x.valor)} · ${dt(x.conferido_em||x.criado_em)}</small></span><span class="acoes">${x.situacao==="oculto"?`<button class="bt vazio mini" data-acao="confirmado">Mostrar</button>`:`<button class="bt vazio mini" data-acao="oculto">Esconder</button>`}<button class="bt perigo mini" data-acao="apagar">Apagar</button></span></div>`).join("")}</div>`;
+    <div class="caixa">${lista.map(x=>`<div class="pax${x.situacao==="oculto"?" oculto":""}" data-id="${x.id}"><span class="pt">${x.poltrona?String(x.poltrona).padStart(2,"0"):"--"}</span>${bonecoSVG(x.visual,x.nome)}<span class="nm">${esc(x.nome)}${instaOk(x.instagram)?` <a class="ig2" href="https://www.instagram.com/${x.instagram}/" target="_blank" rel="noopener">@${esc(x.instagram)}</a>`:""}<small>${brl(x.valor)} · ${dt(x.conferido_em||x.criado_em)}${x.foto_situacao?` · foto ${x.foto_situacao}`:""}</small></span><span class="acoes">${x.situacao==="oculto"?`<button class="bt vazio mini" data-acao="confirmado">Mostrar</button>`:`<button class="bt vazio mini" data-acao="oculto">Esconder</button>`}<button class="bt perigo mini" data-acao="apagar">Apagar</button></span></div>`).join("")}</div>`;
   $("#selCid")?.addEventListener("change", e => { CIDADE = e.target.value; passageiros(); });
   $("#copiaLista")?.addEventListener("click", async () => { const t = vis.map(x=>x.nome).join("\n"); try { await navigator.clipboard.writeText(t); toast(`${vis.length} nomes copiados`); } catch { prompt("Copie a lista:", t); } });
 }
 async function decidePassagem(id, acao){
   if (acao === "apagar"){
     if (!confirm("Apagar este passageiro do banco para sempre? O Pix continua registrado no Mercado Pago.")) return;
+    const { data: fx } = await sb.from("passagens").select("foto").eq("id", id).single();
+    if (fx && fx.foto){ await sb.storage.from("enviadas").remove([fx.foto]); await sb.storage.from("aprovadas").remove([fx.foto]); }
     const { error } = await sb.from("passagens").delete().eq("id", id); if (error) throw error;
     toast("Passageiro apagado"); return passageiros();
   }
   const { error } = await sb.from("passagens").update({ situacao: acao }).eq("id", id); if (error) throw error;
   toast(acao==="oculto" ? "Nome escondido do site e da lista" : "Nome de volta no ônibus"); passageiros();
+}
+
+/* ---------- fotos dos passageiros (conferir com a foto do perfil do Instagram) ---------- */
+async function contaPendentes(){
+  const { count } = await sb.from("passagens").select("id",{count:"exact",head:true}).eq("situacao","confirmado").eq("foto_situacao","nova");
+  const n=$("#nFotos"); n.hidden=!count; n.textContent=count||"";
+}
+async function fotos(){
+  contaPendentes();
+  const { data, error } = await sb.from("passagens").select("id,cidade,nome,instagram,foto,foto_publica,foto_situacao,conferido_em").eq("situacao","confirmado").eq("foto_situacao", FOTOF).order("conferido_em",{ascending:true}).limit(60);
+  const filtros = [["nova","Para conferir"],["aprovada","No ônibus"],["recusada","Recusadas"]];
+  let h = `<div class="filtro">${filtros.map(([k,t])=>`<button type="button" data-ff="${k}" aria-pressed="${k===FOTOF}">${t}</button>`).join("")}</div>`;
+  if (error) h += `<div class="caixa">${esc(error.message)}</div>`;
+  else if (!data.length) h += `<div class="caixa"><p class="vazio">${FOTOF==="nova"?"Nenhuma foto para conferir. Quando alguém pagar e mandar foto, aparece aqui.":"Nada aqui ainda."}</p></div>`;
+  else {
+    const caminhos = data.map(x=>x.foto).filter(Boolean);
+    const { data: urls } = caminhos.length ? await sb.storage.from("enviadas").createSignedUrls(caminhos, 3600) : {data:[]};
+    const url = Object.fromEntries((urls||[]).map(u=>[u.path, u.signedUrl]));
+    for (const x of data){
+      const src = x.foto_publica || url[x.foto] || "";
+      h += `<div class="caixa fotoc" data-id="${x.id}">${src?`<img src="${esc(src)}" alt="Foto que ${esc(x.nome)} mandou">`:`<span></span>`}<div>
+        <div class="nm">${esc(x.nome)}<small>${esc(x.cidade)} · ${dt(x.conferido_em)}</small></div>
+        ${instaOk(x.instagram)?`<a class="ig" href="https://www.instagram.com/${x.instagram}/" target="_blank" rel="noopener">Abrir o perfil @${esc(x.instagram)} ↗</a>`:""}
+        ${FOTOF==="nova"?`<p class="passo-a">Confira se é a mesma foto do perfil. Se não for, recuse: a pessoa continua com o boneco.</p>`:""}
+        <div class="linha">${FOTOF==="nova"?`<button class="bt verde" data-acao="aprovar">É a mesma, aprovar</button><button class="bt perigo" data-acao="recusar">Recusar</button>`
+          : FOTOF==="aprovada" ? `<button class="bt perigo" data-acao="recusar">Tirar do ônibus</button>` : `<button class="bt vazio" data-acao="aprovar">Aprovar mesmo assim</button>`}</div></div></div>`;
+    }
+  }
+  main.innerHTML = h;
+}
+async function decideFoto(id, acao){
+  const { data: x, error: e0 } = await sb.from("passagens").select("foto, instagram, foto_autoriza").eq("id", id).single(); if (e0) throw e0;
+  if (!x.foto) throw new Error("essa passagem não tem foto");
+  if (acao === "aprovar"){
+    if (!x.foto_autoriza) throw new Error("a pessoa não autorizou a foto");
+    const { data: blob, error } = await sb.storage.from("enviadas").download(x.foto); if (error) throw error;
+    const up = await sb.storage.from("aprovadas").upload(x.foto, blob, { upsert: true, contentType: "image/jpeg" }); if (up.error) throw up.error;
+    const pub = sb.storage.from("aprovadas").getPublicUrl(x.foto).data.publicUrl;
+    const { error: e1 } = await sb.from("passagens").update({ foto_situacao: "aprovada", foto_publica: pub }).eq("id", id); if (e1) throw e1;
+    toast("Foto aprovada: já aparece no ônibus");
+  } else {
+    await sb.storage.from("aprovadas").remove([x.foto]);
+    const { error: e1 } = await sb.from("passagens").update({ foto_situacao: "recusada", foto_publica: null }).eq("id", id); if (e1) throw e1;
+    toast("Foto fora do ônibus: fica o boneco");
+  }
+  fotos();
+}
+
+/* ---------- Lotou, fura a fila ---------- */
+async function fila(){
+  const [{ data: pax, error: e1 }, { data: exp, error: e2 }] = await Promise.all([
+    sb.from("passagens").select("cidade").eq("situacao","confirmado").limit(20000),
+    sb.from("expressos").select("cidade,semana,aprovado_em").order("semana")]);
+  if (e1 || e2){ main.innerHTML = `<div class="caixa">${esc((e1||e2).message)}</div>`; return; }
+  const cont = {}; (pax||[]).forEach(x => cont[x.cidade] = (cont[x.cidade]||0) + 1);
+  const usadas = new Set((exp||[]).map(e=>e.semana)), ja = new Set((exp||[]).map(e=>e.cidade)), sem = proxSegunda(usadas);
+  const ini = new Date(sem + "T00:00:00-03:00").getTime(), fim = ini + 7 * 864e5;   // quem já passa até o fim dessa semana não precisa furar
+  const lotadas = Object.entries(cont).filter(([c,n]) => n >= LOTA && LINHAN[c] && !LINHAN[c].v && !ja.has(c)).sort((a,b)=>b[1]-a[1]);
+  const quase = Object.entries(cont).filter(([c,n]) => n < LOTA && n >= LOTA*0.6 && LINHAN[c] && !LINHAN[c].v && !ja.has(c) && new Date(LINHAN[c].d).getTime() >= fim).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  const n=$("#nFila"), podem = lotadas.filter(([c]) => new Date(LINHAN[c].d).getTime() >= fim); n.hidden=!podem.length; n.textContent=podem.length||"";
+  const rota = furaFila(LINHA, exp||[]), agora = Date.now(), prox = rota.filter(p => !p.v && new Date(p.d).getTime() > agora - 3600e3).slice(0, 12);
+  main.innerHTML = `<div class="caixa fila"><h2>Lotou, fura a fila</h2><p class="vazio">Cidade com ${LOTA} passageiros pagos pode passar na frente: vira a primeira parada da semana que você escolher (uma por semana). As cidades da frente andam um horário. O site muda sozinho quando você aprova.</p>
+    ${lotadas.length ? lotadas.map(([c,k]) => { const L = LINHAN[c], vale = new Date(L.d).getTime() >= fim;
+      return `<div class="lin filac" data-id="${esc(c)}"><span><b>${esc(c)}</b><small>${k} passageiros · parada ${L.n}, prevista para ${diaMes(L.d)}</small></span>${vale ? `<button class="bt verde mini" data-acao="furar" data-semana="${sem}">Furar a fila na semana de ${diaMes(sem)}</button>` : `<small>Já é das próximas (${diaMes(L.d)}), não precisa furar.</small>`}</div>`; }).join("")
+      : `<p class="vazio" style="margin-top:10px">Nenhuma cidade lotou ainda.</p>`}</div>
+   ${quase.length ? `<div class="caixa fila"><h2>Quase lotando</h2>${quase.map(([c,k])=>`<div class="lin"><span><b>${esc(c)}</b><small>faltam ${LOTA-k}</small></span><span>${k} de ${LOTA}</span></div>`).join("")}</div>` : ""}
+   ${(exp||[]).length ? `<div class="caixa fila"><h2>Já furaram a fila</h2>${exp.map(e=>`<div class="lin filac" data-id="${esc(e.cidade)}"><span><b>${esc(e.cidade)}</b><small>semana de ${diaMes(e.semana)}</small></span>${new Date(e.semana+"T00:00:00-03:00").getTime() > agora ? `<button class="bt perigo mini" data-acao="desfazer">Desfazer</button>` : ""}</div>`).join("")}</div>` : ""}
+   <div class="caixa fila"><h2>Próximas paradas</h2><p class="vazio">Já com quem furou a fila. É esta a ordem dos vídeos.</p><ol>${prox.map(p=>`<li>${diaMes(p.d)}: <b>${esc(p.c)}</b>${p.fura?"<em>furou a fila</em>":""}</li>`).join("")}</ol></div>`;
+}
+async function decideFila(cidade, acao, semana){
+  if (acao === "furar"){
+    if (!LINHAN[cidade] || !/^\d{4}-\d\d-\d\d$/.test(semana||"")) throw new Error("dados esquisitos");
+    if (!confirm(`${cidade} fura a fila e vira a primeira parada da semana de ${diaMes(semana)}. As cidades da frente andam um horário. Confirmar?`)) return;
+    const { error } = await sb.from("expressos").insert({ cidade, semana }); if (error) throw error;
+    toast(`${cidade} furou a fila`);
+  } else if (acao === "desfazer"){
+    if (!confirm(`Desfazer o fura-fila de ${cidade}? A cidade volta para o lugar dela na rota.`)) return;
+    const { error } = await sb.from("expressos").delete().eq("cidade", cidade); if (error) throw error;
+    toast("Desfeito");
+  }
+  fila();
 }
 
 /* ---------- resumo ---------- */
