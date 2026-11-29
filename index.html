@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Lan3HeKEJgTll/PGBAnd8P7k5JGhrOFWWFJoo5L9VOM=' 'sha256-onXSAiIUCVg+47/nxi3pUsKpDcVUhMTEeJgdMnRCBB0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; font-src 'self'; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Lan3HeKEJgTll/PGBAnd8P7k5JGhrOFWWFJoo5L9VOM=' 'sha256-t3u3uNXDidNaudPDbychAiWUVgHPG03VWWbVVNPZtJg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; font-src 'self'; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -737,6 +737,7 @@ form.orc .q{margin:8px 0 22px;color:#3c4d66;font-size:16px}
 .poltronas .volante:after{content:"";position:absolute;left:50%;top:50%;width:4px;height:12px;background:#C9D3E0;transform:translate(-50%,-10%)}
 .assentos{display:grid;grid-template-columns:1fr 1fr 14px 1fr 1fr;gap:7px}
 .corredor{display:block}
+.escada{grid-column:span 2;display:grid;place-items:center;border:2px dashed #E1E7EF;border-radius:10px;font:700 9.5px Mono;letter-spacing:.14em;text-transform:uppercase;color:#A3AEBF}
 .pol{position:relative;aspect-ratio:1/1.06;border:0;border-radius:12px 12px 7px 7px;background:#EEF2F7;box-shadow:inset 0 -6px 0 #D9E1EC;cursor:pointer;padding:0;display:grid;place-items:center;overflow:hidden;transition:transform .15s,background .2s}
 .pol i{position:absolute;left:0;right:0;bottom:7px;font:700 11px Mono;font-style:normal;color:#8A97AB;text-align:center}
 .pol svg{width:86%;height:86%;margin-top:-6px}
@@ -977,10 +978,16 @@ a.ig{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;tex
 @media(min-width:900px){.hero h1{font-size:clamp(46px,4.6vw,64px)}}
 .hero .tag b{color:var(--e);font-weight:700}
 .guiche{position:relative;z-index:7;margin-top:20px;max-width:600px;background:var(--papel);color:var(--n);border-radius:20px;padding:8px 8px 14px;box-shadow:0 18px 44px rgba(0,0,0,.32)}
-.g-abas{display:flex;gap:6px;padding:4px 4px 10px}
-.g-abas button{flex:1;border:0;border-radius:12px;min-height:44px;padding:6px 10px;font:700 15.5px/1.1 Bric;cursor:pointer;background:transparent;color:#4a5872}
+.g-abas{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:6px 6px 12px}
+.g-abas button{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;min-height:52px;padding:8px 12px;font:700 16px/1.15 Bric;cursor:pointer;background:transparent;color:var(--n);text-decoration:none;text-align:left}
+.g-abas button svg{flex:none;width:22px;height:22px}
 .g-abas button.on{background:var(--n);color:var(--e)}
-.g-abas button small{display:block;font:600 11px Mono;letter-spacing:.06em;text-transform:uppercase;color:#2E8F5B;margin-top:2px}
+.g-abas button.on svg{color:var(--amar)}
+.g-abas .g-hist{background:#FFE9A8;box-shadow:inset 0 0 0 2px #F2C335}
+.g-abas .g-hist:hover{background:#FFE08A}
+.g-abas .g-hist svg{color:var(--n)}
+.g-abas .g-hist small{position:absolute;top:-9px;right:10px;font:700 10.5px/1 Mono;letter-spacing:.08em;text-transform:uppercase;background:#2E8F5B;color:#fff;padding:4px 7px;border-radius:999px}
+.g-abas button:focus-visible{outline:3px solid var(--placa);outline-offset:2px}
 .g-campos{display:grid;gap:8px;padding:0 6px}
 .g-c{position:relative;background:#fff;border-radius:14px;box-shadow:inset 0 0 0 1.5px #D8DEE8;padding:9px 14px 10px;min-height:62px}
 .g-c>small,.g-c>label{display:block;font:700 11px Mono;letter-spacing:.1em;text-transform:uppercase;color:#6A778C}
@@ -991,7 +998,8 @@ a.ig{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;tex
 .g-dest .busca167{margin-top:2px}
 .g-dest .busca input{min-height:46px;background:transparent;color:var(--n);box-shadow:none;padding-left:40px;font-size:18px;border-radius:10px}
 .g-dest .busca input::placeholder{color:#8A95A8}
-.g-dest .busca input:focus{box-shadow:inset 0 0 0 2px var(--placa)}
+.g-dest .busca input:focus{box-shadow:none;outline:0}
+.g-dest:focus-within{box-shadow:inset 0 0 0 1.5px #A9B5C8}
 .g-dest .busca>svg{left:10px;top:12px;color:var(--placa)}
 .g-dest .sugs{box-shadow:0 0 0 2px var(--n),0 14px 30px rgba(0,0,0,.25)}
 .g-par{display:grid;grid-template-columns:1fr;gap:8px}
@@ -1145,8 +1153,8 @@ a.ig{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;tex
       <p class="lead">Um vídeo para cada cidade do Rio Grande do Norte, com pesquisa checada e maquete 3D feita do zero. Compre a sua passagem e apareça no vídeo da sua cidade.</p>
       <div class="guiche" role="search" aria-label="Buscar passagem">
         <div class="g-abas">
-          <button type="button" class="on" aria-pressed="true" id="gAbaPass">Passagem</button>
-          <button type="button" class="link-hist" id="virarCorr" aria-pressed="false">Contar uma história<small>grátis</small></button>
+          <button type="button" class="on" aria-pressed="true" id="gAbaPass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2.5a2.5 2.5 0 0 0 0 5V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2.5a2.5 2.5 0 0 0 0-5z"/><path d="M14.5 5.5v13" stroke-dasharray="2 2.2"/></svg>Passagem</button>
+          <button type="button" class="link-hist g-hist" id="virarCorr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-9l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8 10h8M8 13h5"/></svg>Contar uma história<small>grátis</small></button>
         </div>
         <div class="g-campos">
           <div class="g-c g-orig"><small>Saindo de</small><b>Natal <em>· garagem</em></b><span class="g-troca" aria-hidden="true">→</span></div>
@@ -1283,7 +1291,7 @@ a.ig{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;tex
     <div class="plat reveal"><i></i><span>bilheteria</span></div>
     <h2 class="reveal">Compre a sua <b>passagem.</b></h2>
     <p class="sub reveal"><b>Passagem simbólica, ninguém viaja.</b> Com uma <b>doação a partir de R$ 10</b> no Pix, seu nome entra na lista de <b>passageiros</b> no fim do vídeo da sua cidade. É voluntário. Só quer mandar uma história? <a href="#inicio" class="link-hist">É grátis, por aqui.</a></p>
-    <div class="fura-box reveal"><b>Lotou, fura a fila.</b> A cidade que juntar 44 passageiros passa na frente na rota e ganha o vídeo antes. Vale para as cidades que ainda estão longe, não para as próximas. <span id="furaPerto"></span></div>
+    <div class="fura-box reveal"><b>Lotou, fura a fila.</b> A cidade que juntar 50 passageiros passa na frente na rota e ganha o vídeo antes. Vale para as cidades que ainda estão longe, não para as próximas. <span id="furaPerto"></span></div>
     <div class="combinado topo-comb curto reveal">O nome entra quando o Pix cair, se for até 3 dias antes da parada (depois disso, vai para o vídeo seguinte). Nome ofensivo ou de campanha política não entra.</div>
 
     <ol class="etapas" id="etapas" aria-label="Etapas da compra"><li data-e="cid">Destino</li><li data-e="nome">Passageiro</li><li data-e="pol">Poltrona</li><li data-e="val">Valor</li><li data-e="pix">Pix</li></ol>
@@ -1528,7 +1536,7 @@ a.ig{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;tex
       <details><summary>Quando o ônibus passa na minha cidade?</summary><p>Digite a cidade na busca lá em cima. A Linha 167 passa por uma cidade de cada vez, com dia e hora previstos no <a href="#linha167">quadro de horários</a>. Se algo mudar, aparece aqui no site.</p></details>
       <details><summary>Até quando dá para embarcar?</summary><p>Até 3 dias antes da parada. Depois disso, o nome vai para o próximo vídeo da Parada.</p></details>
       <details><summary>Como eu pago?</summary><p>Só com Pix. O código sai com o valor certo, gerado pelo Mercado Pago. Quando o Pix cai, você aparece no ônibus na hora.</p></details>
-      <details><summary>O que é furar a fila?</summary><p>A cidade que juntar 44 passageiros lota o ônibus e passa na frente na rota, ganhando o vídeo antes. Vale para as cidades que ainda estão longe, não para as próximas.</p></details>
+      <details><summary>O que é furar a fila?</summary><p>A cidade que juntar 50 passageiros lota o ônibus e passa na frente na rota, ganhando o vídeo antes. Vale para as cidades que ainda estão longe, não para as próximas.</p></details>
       <details><summary>Contar uma história custa alguma coisa?</summary><p>Não, é grátis. A história pode entrar no roteiro do vídeo da cidade. <a href="#inicio" class="link-hist">Contar uma história</a>.</p></details>
       <details><summary>O que fica público?</summary><p>O nome, o @ (se você colocar), o boneco ou a foto aprovada e a poltrona. O valor não aparece para ninguém. Nome ofensivo ou de campanha política não entra. <button type="button" class="linkpriv" data-priv>Como cuidamos dos seus dados</button></p></details>
       <details><summary>Posso encomendar um vídeo?</summary><p>Pode. A Parada faz vídeos sob encomenda para empresa, cidade ou escola. <a href="#encomenda">Ver como funciona</a>.</p></details>
@@ -1695,7 +1703,7 @@ const VALORES = [
   {v:50, nota:"Paga o lanche da turma"}
 ];
 // Exemplo até o site ir ao ar (substituído pelo ranking real quando CONFIG.rankingURL existir)
-const RANKING_EXEMPLO = [["Mossoró",48],["Pau dos Ferros",44],["Caicó",41],["Natal",37],["Currais Novos",22],["Parnamirim",19],["Santa Cruz",11],["Assú",9],["Apodi",7],["Macaíba",5],["Angicos",4],["Jandaíra",2]];
+const RANKING_EXEMPLO = [["Mossoró",48],["Pau dos Ferros",50],["Caicó",41],["Natal",37],["Currais Novos",22],["Parnamirim",19],["Santa Cruz",11],["Assú",9],["Apodi",7],["Macaíba",5],["Angicos",4],["Jandaíra",2]];
 const PARTIDAS = [
   ["Santuário da Serra da Formiga","Riachuelo","pre"],["A cidade que se chamava Salamandra","São Francisco do Oeste","ok"],
   ["Reserva Ponta do Tubarão","Macau","pre"],["Guamaré e a refinaria","Guamaré","ok"],["Vila Flor e a briga pela sede","Vila Flor","rot"],
@@ -1715,7 +1723,7 @@ const NOMES = GEO.mun.map(m => m.n).sort((a,b)=>a.localeCompare(b,"pt"));
 const URL_ = {ig:c=>`https://www.instagram.com/reel/${c}/`, tt:c=>`https://www.tiktok.com/@paradapotiguar/video/${c}`, yt:c=>`https://youtube.com/shorts/${c}`};
 const VID = Object.fromEntries(VIDEOS.map(v=>[v.id,v]));
 const DB_ = CONFIG.supabaseURL && CONFIG.supabaseKey ? CONFIG.supabaseURL.replace(/\/$/,"") : "";
-const LOTA = 44;   // poltronas do ônibus: a cidade que lota fura a fila
+const LOTA = 50;   // poltronas do ônibus: a cidade que lota fura a fila
 // cidades que o dono aprovou para furar a fila (uma por semana). Se o banco demorar, segue a rota normal.
 const EXPRESSOS = await (async () => {
   if (!DB_) return [{cidade:"Pau dos Ferros", semana:"2026-12-14"}];   // prévia: um exemplo
@@ -1934,7 +1942,7 @@ const instaOk = v => /^[a-z0-9._]{1,30}$/.test(v || "");
 // nome do passageiro; com @ vira link para o perfil (o @ passou pela conferência do banco e é conferido de novo aqui)
 const nomeLink = p => instaOk(p.instagram) ? `<a class="ig" href="https://www.instagram.com/${p.instagram}/" target="_blank" rel="noopener nofollow ugc" title="@${p.instagram}">${esc(p.nome)}</a>` : esc(p.nome);
 function demoPassageiros(c){
-  const h = hashTxt(c), n = 3 + h % 12, livres = Array.from({length:44},(_,i)=>i+1), out = [];
+  const h = hashTxt(c), n = 3 + h % 12, livres = Array.from({length:LOTA},(_,i)=>i+1), out = [];
   for (let i=0;i<n;i++){ const hh = hashTxt(c+i); const pol = livres.splice(hh % livres.length, 1)[0];
     const nm = DEMO_NOMES[(h+i*7) % DEMO_NOMES.length];
     out.push({nome: nm + (i>=DEMO_NOMES.length?" "+i:""), instagram: nm.startsWith("@") ? nm.slice(1) : "", visual: `${DEMO_F.has(nm)?"f":""}${CHAPEUS[hh%7][0]}.${(hh>>>4)%6}.${(hh>>>8)%6}`, poltrona: pol, conferido_em: new Date(Date.now()-(i+1)*3.7e6).toISOString()}); }
@@ -2062,34 +2070,34 @@ function giraJanelas(el, lista, op){
   giros.set(el, setInterval(()=>{ if (document.hidden || !el.isConnected) return; i = (i+6) % lista.length; el.innerHTML = onibus(lista, {...op, inicio:i}); }, 3200));
 }
 
-/* ---------- mapa de poltronas (vista de cima, 44 lugares como ônibus de linha) ---------- */
-function poltronas(lista, {escolhida=0, meu=null, mostra=44}={}){
+/* ---------- mapa de poltronas (vista de cima, 50 lugares como ônibus de linha) ---------- */
+function poltronas(lista, {escolhida=0, meu=null, mostra=LOTA}={}){
   const por = Object.fromEntries(lista.filter(p=>p.poltrona).map(p=>[p.poltrona,p]));
-  const total = Math.max(mostra, lista.length > 40 ? 88 : 44);
+  const total = Math.max(mostra, lista.length > LOTA - 4 ? LOTA*2 : LOTA);
+  const banco = n => { const p = por[n], sua = escolhida===n;
+    return p ? `<button type="button" class="pol ocup" data-pol="${n}" aria-label="Poltrona ${n}: ${esc(p.nome)}">${bonecoSVG(p.visual,p.nome,"",p.foto)}<i>${String(n).padStart(2,"0")}</i></button>`
+             : `<button type="button" class="pol${sua?" sua":""}" data-pol="${n}" aria-pressed="${sua}" aria-label="Poltrona ${n} livre">${sua && meu ? bonecoSVG(meu.visual, meu.nome) : ""}<i>${String(n).padStart(2,"0")}</i></button>`; };
   let h = "";
-  for (let b=0; b<total/44; b++){
+  for (let b=0; b<total/LOTA; b++){
+    const o = b*LOTA;
     h += `<div class="frota">${b ? '<div class="extra-t">Ônibus extra (lotou o primeiro!)</div>' : ""}<div class="frente"><span class="volante"></span><span>FRENTE</span><span class="porta">PORTA</span></div><div class="assentos">`;
-    for (let r=0;r<11;r++) for (const col of [1,2,0,3,4]){
-      if (!col){ h += `<span class="corredor"></span>`; continue; }
-      const n = b*44 + r*4 + col, p = por[n], sua = escolhida===n;
-      h += p ? `<button type="button" class="pol ocup" data-pol="${n}" aria-label="Poltrona ${n}: ${esc(p.nome)}">${bonecoSVG(p.visual,p.nome,"",p.foto)}<i>${String(n).padStart(2,"0")}</i></button>`
-             : `<button type="button" class="pol${sua?" sua":""}" data-pol="${n}" aria-pressed="${sua}" aria-label="Poltrona ${n} livre">${sua && meu ? bonecoSVG(meu.visual, meu.nome) : ""}<i>${String(n).padStart(2,"0")}</i></button>`;
-    }
+    h += banco(o+1) + banco(o+2) + `<span class="corredor"></span><span class="escada" aria-hidden="true">escada</span>`;
+    for (let r=0;r<12;r++) for (const col of [1,2,0,3,4]) h += col ? banco(o + 2 + r*4 + col) : `<span class="corredor"></span>`;
     h += `</div></div>`;
   }
   return h;
 }
-const livreDe = (lista, pref=0) => { const t = new Set(lista.map(p=>p.poltrona)); if (pref && !t.has(pref)) return pref; for (const n of [3,4,7,8,1,2,5,6]) if (!t.has(n)) return n; for (let n=1;n<=88;n++) if (!t.has(n)) return n; return 0; };
-const lotacao = n => `${n} de 44 poltronas`;
+const livreDe = (lista, pref=0) => { const t = new Set(lista.map(p=>p.poltrona)); if (pref && !t.has(pref)) return pref; for (const n of [3,4,7,8,1,2,5,6]) if (!t.has(n)) return n; for (let n=1;n<=LOTA*2;n++) if (!t.has(n)) return n; return 0; };
+const lotacao = n => `${n} de ${LOTA} poltronas`;
 
 /* caixinha "ônibus da cidade": ônibus de lado + contagem + nomes */
 function busBox(c, lista, {voce=null, titulo=true}={}){
-  const n = lista.length + (voce ? 1 : 0), pct = Math.min(100, n/44*100);
+  const n = lista.length + (voce ? 1 : 0), pct = Math.min(100, n/LOTA*100);
   const nomes = (voce ? [voce, ...lista] : lista);
-  return `<div class="busbox">${titulo ? `<div class="bb-t"><b>Ônibus de ${esc(c)}</b><span>${n>44?"lotou! ":""}${lotacao(Math.min(n,44))}${n>44?` + ${n-44} no extra`:""}</span></div>` : ""}
+  return `<div class="busbox">${titulo ? `<div class="bb-t"><b>Ônibus de ${esc(c)}</b><span>${n>LOTA?"lotou! ":""}${lotacao(Math.min(n,LOTA))}${n>LOTA?` + ${n-LOTA} no extra`:""}</span></div>` : ""}
     <div class="bb-bus">${onibus(lista, {cidade:c, voce})}</div>
     <div class="bb-lot"><i style="width:${pct}%"></i></div>
-    ${n ? `<div class="bb-nomes">${nomes.slice(0,44).map(p=>`<span${p===voce?' class="eu"':""}>${bonecoSVG(p.visual,p.nome,"",p.foto)}${nomeLink(p)}</span>`).join("")}${n>44?`<span class="mais">+${n-44}</span>`:""}</div>`
+    ${n ? `<div class="bb-nomes">${nomes.slice(0,LOTA).map(p=>`<span${p===voce?' class="eu"':""}>${bonecoSVG(p.visual,p.nome,"",p.foto)}${nomeLink(p)}</span>`).join("")}${n>LOTA?`<span class="mais">+${n-LOTA}</span>`:""}</div>`
         : `<p class="bb-vazio">Ainda ninguém embarcou pra ${esc(c)}. O primeiro nome pode ser o seu.</p>`}
     ${DADOS.exemplo ? '<small class="bb-ex">PRÉVIA · nomes de exemplo</small>' : ""}</div>`;
 }
