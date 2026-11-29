@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Lan3HeKEJgTll/PGBAnd8P7k5JGhrOFWWFJoo5L9VOM=' 'sha256-uBSLnqiOTaEEbx2A1BeH5QHy44sSo7Ipe+URZqYkqLw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; font-src 'self'; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Lan3HeKEJgTll/PGBAnd8P7k5JGhrOFWWFJoo5L9VOM=' 'sha256-qHUAjErhUZ/T2ZYG5TYHeuAPjStFvojDHahxen8wM2Q='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; font-src 'self'; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -1130,6 +1130,34 @@ a.ig{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;tex
 .v-st.pv{background:#FFF4DA;color:#8A5A00}
 .v-st svg{display:inline-block;width:10px;height:11px}
 .v-st.pv svg{width:11px}
+
+/* ===== zoom no mapa (28/11) ===== */
+.mapa{position:relative}
+.mapa svg{touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.mapa.zoomado svg{cursor:grab}
+.mapa.zoomado svg:active{cursor:grabbing}
+.mapa .nomes text{display:none;font-family:Bric,system-ui,sans-serif;font-weight:700;fill:#FFF1E8;paint-order:stroke;stroke:#0B1A31;stroke-linejoin:round;text-anchor:middle;dominant-baseline:middle;pointer-events:none}
+.mapa .nomes text.on,.mapa .nomes.medindo text{display:inline}
+.mapa .nomes.medindo{visibility:hidden}
+.mapa .nomes text.sel{fill:#FFC845}
+.mapa.zoomado .lbn{display:none}
+.mapa.zoomado .m{vector-effect:non-scaling-stroke;stroke-width:1px}
+.mapa.zoomado .borda{vector-effect:non-scaling-stroke;stroke-width:2.5px}
+.mapa.zoomado .rota{vector-effect:non-scaling-stroke;stroke-width:2.5px}
+.mapa.zoomado .rota-sombra{vector-effect:non-scaling-stroke;stroke-width:5px}
+.mapa.zoomado .rota-feita{vector-effect:non-scaling-stroke;stroke-width:3px}
+.mapa.zoomado .viz{vector-effect:non-scaling-stroke;stroke-width:1px}
+.zoom-ctl{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.zoom-ctl button{width:42px;height:42px;border-radius:12px;border:0;background:rgba(11,26,49,.88);color:#FFF1E8;font:700 24px/1 Bric;box-shadow:inset 0 0 0 1.5px rgba(255,241,232,.28);cursor:pointer;display:grid;place-items:center;padding:0}
+.zoom-ctl button svg{width:18px;height:18px}
+.zoom-ctl button:disabled{opacity:.35;cursor:default}
+@media (max-width:520px){.zoom-ctl{right:8px;top:8px;gap:5px}.zoom-ctl button{width:38px;height:38px;font-size:22px}}
+.zoom-ctl button[hidden]{display:none}
+.zoom-ctl button:focus-visible{outline:2px solid var(--sol);outline-offset:2px}
+.zoom-dica{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(11,26,49,.92);color:#FFF1E8;font:600 14px/1.35 Bric;padding:10px 14px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s;text-align:center;width:max-content;max-width:80%;margin:0;z-index:2}
+.zoom-dica.on{opacity:1}
+@media (pointer:coarse){.dica-mouse{display:none}}
+@media (pointer:fine){.dica-toque{display:none}}
 </style>
 </head>
 <body>
@@ -1278,7 +1306,7 @@ a.ig{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;tex
 <section class="sec mapasec linha167 enxuta" id="mapa" data-modo="rota">
   <div class="wrap">
     <h2 class="reveal so-meu">Quantas cidades do RN <b>você já conhece?</b></h2>
-    <p class="sub reveal so-rota">No mapa, a cor mostra o mês em que o ônibus chega. Toque na sua cidade.</p>
+    <p class="sub reveal so-rota">No mapa, a cor mostra o mês em que o ônibus chega. Toque na sua cidade.<span class="dica-toque"> Use dois dedos para aproximar e ver o nome das cidades.</span><span class="dica-mouse"> Use o + e o − do mapa (ou Ctrl + rolagem) para aproximar e ver o nome das cidades.</span></p>
     <p class="sub reveal so-meu">Marque no mapa as cidades onde você já esteve (ou busque pelo nome) e gere um card com o seu mapa para postar no story.</p>
     <div class="abas reveal" role="tablist">
       <button role="tab" aria-selected="true" data-modo="rota">Linha 167</button>
@@ -1919,6 +1947,107 @@ mapa.innerHTML = `<svg viewBox="${VIEW}" role="img" aria-label="Mapa do Rio Gran
   <g class="busg" id="busMapa" transform="translate(${ONDE.pos[0]} ${ONDE.pos[1]-26})"><g transform="translate(-21 -14) scale(1.25)"><rect width="34" height="22" rx="5" fill="#FFC845" stroke="#0B1A31" stroke-width="3"/><rect x="5" y="4" width="8" height="7" fill="#0B1A31"/><rect x="15" y="4" width="8" height="7" fill="#0B1A31"/><rect x="25" y="4" width="5" height="7" fill="#0B1A31"/></g></g>
 </svg>`;
 const PATH = Object.fromEntries([...mapa.querySelectorAll(".m")].map(p=>[p.dataset.n,p]));
+
+/* ---------- zoom no mapa (28/11): dois dedos, Ctrl + rolagem ou botões; os nomes das cidades aparecem ao aproximar ---------- */
+(() => {
+  const svg = mapa.querySelector("svg"); if (!svg) return;
+  const B = VIEW.split(" ").map(Number), KMAX = 10, NS = "http://www.w3.org/2000/svg";
+  let v = {x:B[0], y:B[1], w:B[2], h:B[3]};
+  // camada com o nome de todas as cidades (cada uma aparece quando cabe na tela)
+  const g = document.createElementNS(NS, "g"); g.setAttribute("class", "nomes"); g.setAttribute("aria-hidden", "true");
+  svg.insertBefore(g, svg.querySelector(".proxg") || svg.querySelector("#busMapa"));
+  const LB = GEO.mun.map(m => { const t = document.createElementNS(NS, "text"); t.setAttribute("x", m.c[0]); t.setAttribute("y", m.c[1]); t.textContent = m.n; g.append(t); return {t, n:m.n, x:m.c[0], y:m.c[1], w:0, tw:m.n.length * .56}; });
+  // mede uma vez: largura de cada cidade e largura de cada nome (por unidade de fonte), para não encavalar nomes
+  let medido = false;
+  const mede = () => { if (medido) return;
+    LB.forEach(l => { try { l.w = PATH[l.n].getBBox().width; } catch {} });
+    g.style.fontSize = "100px"; g.classList.add("medindo");
+    LB.forEach(l => { try { const c = l.t.getComputedTextLength(); if (c > 0) l.tw = c / 100; } catch {} });
+    g.classList.remove("medindo"); medido = LB.some(l => l.w > 0);
+    LB.sort((a, b) => b.w - a.w);   // cidade maior ganha o nome primeiro
+  };
+  let selN = "";
+  const ctl = document.createElement("div"); ctl.className = "zoom-ctl";
+  ctl.innerHTML = `<button type="button" data-z="in" aria-label="Aproximar o mapa">+</button><button type="button" data-z="out" aria-label="Afastar o mapa">−</button>`
+    + `<button type="button" data-z="tudo" aria-label="Ver o mapa inteiro" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>`;
+  const dica = document.createElement("p"); dica.className = "zoom-dica"; dica.setAttribute("role", "status");
+  mapa.append(ctl, dica);
+  const bt = z => ctl.querySelector(`[data-z="${z}"]`);
+  const kDe = () => B[2] / v.w;
+  function aplica(){
+    v.x = Math.min(Math.max(v.x, B[0]), B[0] + B[2] - v.w); v.y = Math.min(Math.max(v.y, B[1]), B[1] + B[3] - v.h);
+    svg.setAttribute("viewBox", `${v.x.toFixed(2)} ${v.y.toFixed(2)} ${v.w.toFixed(2)} ${v.h.toFixed(2)}`);
+    const k = kDe(), z = k > 1.02, ppu = (svg.getBoundingClientRect().width || 360) / v.w, s = Math.sqrt(k);
+    mapa.classList.toggle("zoomado", z); bt("tudo").hidden = !z; bt("out").hidden = !z;   // sem zoom só o + aparece (o − cobriria o litoral) bt("in").disabled = k >= KMAX - .01;
+    svg.style.touchAction = z ? "none" : "";
+    const ve = k >= 1.6; if (ve) mede();
+    const fs = 13 / ppu; g.style.fontSize = fs.toFixed(3) + "px"; g.style.strokeWidth = (3.6 / ppu).toFixed(3) + "px";
+    // nomes: só os que cabem na cidade (ou todos, bem de perto), sem encostar uns nos outros; a cidade escolhida vem primeiro
+    const ok = [], folga = 3 / ppu, alt = fs * 1.05;
+    const vis = l => l.x > v.x - 40 && l.x < v.x + v.w + 40 && l.y > v.y - 20 && l.y < v.y + v.h + 20;
+    const tenta = l => { if (!ve || !vis(l) || !(l.n === selN || k >= KMAX * .7 || l.w * ppu >= l.tw * 13 * .62)) return false;
+      const w = l.tw * fs / 2 + folga, r = [l.x - w, l.y - alt / 2 - folga, l.x + w, l.y + alt / 2 + folga];
+      if (ok.some(o => r[0] < o[2] && r[2] > o[0] && r[1] < o[3] && r[3] > o[1])) return false; ok.push(r); return true; };
+    const sel = LB.find(l => l.n === selN), on = new Set(); if (sel && tenta(sel)) on.add(sel);
+    LB.forEach(l => { if (l !== sel && tenta(l)) on.add(l); });
+    LB.forEach(l => l.t.classList.toggle("on", on.has(l)));
+    svg.querySelectorAll(".pt").forEach(c => c.setAttribute("r", (4 / s).toFixed(2)));
+    const bi = svg.querySelector("#busMapa > g"); if (bi) bi.setAttribute("transform", `scale(${(1 / s).toFixed(3)}) translate(-21 -14) scale(1.25)`);
+    const pp = svg.querySelector(".prox-pt"), pu = svg.querySelector(".prox-pulso");
+    if (pp) pp.setAttribute("r", (11 / s).toFixed(2)); if (pu) pu.setAttribute("r", (16 / s).toFixed(2));
+  }
+  function zoom(f, cx, cy){
+    const r = svg.getBoundingClientRect(), k = Math.min(KMAX, Math.max(1, kDe() * f));
+    const fx = cx == null ? .5 : (cx - r.left) / r.width, fy = cy == null ? .5 : (cy - r.top) / r.height;
+    const ux = v.x + fx * v.w, uy = v.y + fy * v.h, w = B[2] / k, h = B[3] / k;
+    v = {x: ux - fx * w, y: uy - fy * h, w, h}; aplica();
+  }
+  function arrasta(dx, dy){ const r = svg.getBoundingClientRect(); v.x -= dx / r.width * v.w; v.y -= dy / r.height * v.h; aplica(); }
+  function anima(f){
+    if (reduz) return zoom(f);
+    const k0 = kDe(), k1 = Math.min(KMAX, Math.max(1, k0 * f)), t0 = performance.now();
+    const passo = t => { const a = Math.min(1, (t - t0) / 240), e = 1 - Math.pow(1 - a, 3); zoom(k0 * Math.pow(k1 / k0, e) / kDe()); if (a < 1) requestAnimationFrame(passo); };
+    requestAnimationFrame(passo);
+  }
+  let tDica;
+  const avisa = txt => { dica.textContent = txt; dica.classList.add("on"); clearTimeout(tDica); tDica = setTimeout(() => dica.classList.remove("on"), 1800); };
+  ctl.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+    anima(b.dataset.z === "in" ? 2 : b.dataset.z === "out" ? 1 / 2 : 1 / kDe()); });
+  // dedos e mouse
+  const toques = new Map(); let arrastou = false, ini = null;
+  svg.addEventListener("pointerdown", e => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    toques.set(e.pointerId, {x:e.clientX, y:e.clientY}); ini = {x:e.clientX, y:e.clientY}; if (toques.size === 1) arrastou = false;
+  });
+  svg.addEventListener("pointermove", e => {
+    const p = toques.get(e.pointerId); if (!p) return;
+    if (toques.size >= 2){
+      const [a, b] = [...toques.values()], d0 = Math.hypot(a.x - b.x, a.y - b.y), m0 = [(a.x + b.x) / 2, (a.y + b.y) / 2];
+      p.x = e.clientX; p.y = e.clientY;
+      const [a2, b2] = [...toques.values()], d1 = Math.hypot(a2.x - b2.x, a2.y - b2.y), m1 = [(a2.x + b2.x) / 2, (a2.y + b2.y) / 2];
+      if (d0 > 0 && d1 > 0) zoom(d1 / d0, m0[0], m0[1]);
+      arrasta(m1[0] - m0[0], m1[1] - m0[1]); arrastou = true; return;
+    }
+    if (kDe() <= 1.02) return;   // sem zoom, um dedo continua rolando a página
+    if (!arrastou && Math.hypot(e.clientX - ini.x, e.clientY - ini.y) < 6) return;
+    arrastou = true; const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY; arrasta(dx, dy);
+  });
+  const solta = e => { toques.delete(e.pointerId); const [q] = toques.values(); if (q) ini = {x:q.x, y:q.y}; };
+  ["pointerup", "pointercancel"].forEach(t => svg.addEventListener(t, solta));
+  svg.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") solta(e); });
+  // dois dedos no mapa não rolam a página
+  svg.addEventListener("touchmove", e => { if (e.touches.length > 1 && e.cancelable) e.preventDefault(); }, {passive:false});
+  // depois de arrastar, soltar o dedo não abre a cidade
+  svg.addEventListener("click", e => { if (arrastou){ e.stopPropagation(); e.preventDefault(); arrastou = false; } }, true);
+  svg.addEventListener("wheel", e => {
+    if (e.ctrlKey || e.metaKey){ e.preventDefault(); zoom(Math.exp(-e.deltaY * .0025), e.clientX, e.clientY); return; }
+    if (kDe() <= 1.02) avisa("Para aproximar, use o + do mapa ou segure Ctrl e role");
+  }, {passive:false});
+  // cidade escolhida na ficha fica com o nome em amarelo
+  mapa.addEventListener("click", e => { const m = e.target.closest(".m"); if (!m) return; selN = m.dataset.n; LB.forEach(l => l.t.classList.toggle("sel", l.n === selN)); aplica(); });
+  addEventListener("resize", aplica);
+  aplica();
+})();
 // placar com odômetro
 let modo = "rota";
 let meu = new Set(); try { meu = new Set(JSON.parse(localStorage.getItem("pp-meu-rn")||"[]")); } catch {}
