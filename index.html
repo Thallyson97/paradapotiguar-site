@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Lan3HeKEJgTll/PGBAnd8P7k5JGhrOFWWFJoo5L9VOM=' 'sha256-8AMSkfJ/D1Ba4SFc0amc6/44qEwtVK5XKZhbTjb20XE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; font-src 'self'; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Lan3HeKEJgTll/PGBAnd8P7k5JGhrOFWWFJoo5L9VOM=' 'sha256-JGExmnWKkjuT9nwVtboTbU4kj1fPdPwRR54tDeaASKs='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; font-src 'self'; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -96,6 +96,8 @@ p{margin:0}
 .estrada{position:relative;height:4px;background:rgba(255,241,232,.08)}
 .estrada i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--sol)}
 .estrada b{position:absolute;top:-9px;left:0;width:30px;height:20px;margin-left:-15px}
+.estrada b svg{display:block;transition:transform .25s}
+.estrada b.volta svg{transform:scaleX(-1)}
 .menu{position:fixed;inset:0;z-index:60;background:var(--n);display:flex;flex-direction:column;padding:12px 20px calc(22px + env(safe-area-inset-bottom));overflow:auto;visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s}
 .menu.on{visibility:visible;opacity:1}
 .menu .mtopo{display:flex;justify-content:space-between;align-items:center;height:50px}
@@ -1186,7 +1188,7 @@ a.ig{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;tex
       <button class="btn-menu" id="abreMenu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="#FFF1E8" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
     </div>
   </div>
-  <div class="estrada" aria-hidden="true"><i id="viagemFill"></i><b id="onibus"><svg viewBox="0 0 34 22"><rect x="1" y="1" width="32" height="16" rx="3" fill="#FFC21A" stroke="#13294B" stroke-width="2"/><rect x="5" y="4" width="7" height="6" fill="#13294B"/><rect x="14" y="4" width="7" height="6" fill="#13294B"/><rect x="23" y="4" width="7" height="6" fill="#13294B"/><circle cx="9" cy="18" r="3" fill="#13294B"/><circle cx="25" cy="18" r="3" fill="#13294B"/></svg></b></div>
+  <div class="estrada" aria-hidden="true"><i id="viagemFill"></i><b id="onibus"><svg viewBox="0 0 34 22"><rect x="1" y="1" width="32" height="16" rx="3" fill="#FFC21A" stroke="#13294B" stroke-width="2"/><rect x="5" y="4" width="7" height="6" fill="#13294B"/><rect x="14" y="4" width="7" height="6" fill="#13294B"/><path d="M23 4h6a3 3 0 0 1 3 3v4h-9z" fill="#13294B"/><rect x="29.4" y="12.6" width="2.6" height="2.2" rx=".6" fill="#FFF1E8"/><circle cx="9" cy="18" r="3" fill="#13294B"/><circle cx="25" cy="18" r="3" fill="#13294B"/></svg></b></div>
 </header>
 
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
@@ -1263,7 +1265,7 @@ a.ig{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;tex
       <g stroke="#13294B" stroke-width="2.5" stroke-linejoin="round"><path d="M1000 156q8-50-4-92" fill="none" stroke="#8B5A2B" stroke-width="9"/><path d="M996 64q-30-14-56 6 28-4 56-6zM996 64q26-22 58-10-30 0-58 10zM996 64q-8-30-36-38 24 16 36 38zM996 64q20-28 48-30-26 10-48 30z" fill="#3F9A55"/></g>
       <rect y="164" width="1200" height="46" fill="#2B2B2E"/>
       <path d="M0 187H1200" stroke="#FFC21A" stroke-width="5" stroke-dasharray="34 26"/>
-      <g class="bus-anda"><g transform="translate(0 124) scale(.62)"><path d="M12 4h220a11 11 0 0 1 11 11v57a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V24Q2 4 12 4z" fill="#FFC21A" stroke="#13294B" stroke-width="3"/><rect x="28" y="8" width="124" height="15" fill="#111"/><text x="90" y="19.5" text-anchor="middle" font-family="Mono" font-weight="700" font-size="8.6" fill="#FFB020" letter-spacing=".6">PARADA POTIGUAR</text><path d="M5 26q1-16 13-16h6v34H5z" fill="#13294B"/><g fill="#13294B"><rect x="28" y="27" width="20" height="45"/><rect x="54" y="27" width="34" height="21"/><rect x="92" y="27" width="34" height="21"/><rect x="130" y="27" width="34" height="21"/><rect x="168" y="27" width="34" height="21"/><rect x="206" y="27" width="31" height="21"/></g><rect x="3" y="58" width="239" height="7" fill="#E0503A"/><g fill="#13294B"><circle cx="48" cy="76" r="11"/><circle cx="198" cy="76" r="11"/></g><g fill="#B8BEC6"><circle cx="48" cy="76" r="4.5"/><circle cx="198" cy="76" r="4.5"/></g></g></g>
+      <g class="bus-anda"><g transform="translate(152 124) scale(-.62 .62)"><path d="M12 4h220a11 11 0 0 1 11 11v57a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V24Q2 4 12 4z" fill="#FFC21A" stroke="#13294B" stroke-width="3"/><rect x="28" y="8" width="124" height="15" fill="#111"/><path d="M5 26q1-16 13-16h6v34H5z" fill="#13294B"/><g fill="#13294B"><rect x="28" y="27" width="20" height="45"/><rect x="54" y="27" width="34" height="21"/><rect x="92" y="27" width="34" height="21"/><rect x="130" y="27" width="34" height="21"/><rect x="168" y="27" width="34" height="21"/><rect x="206" y="27" width="31" height="21"/></g><rect x="3" y="58" width="239" height="7" fill="#E0503A"/><g fill="#13294B"><circle cx="48" cy="76" r="11"/><circle cx="198" cy="76" r="11"/></g><g fill="#B8BEC6"><circle cx="48" cy="76" r="4.5"/><circle cx="198" cy="76" r="4.5"/></g></g><text x="96.2" y="136.1" text-anchor="middle" font-family="Mono" font-weight="700" font-size="5.33" fill="#FFB020" letter-spacing=".37">PARADA POTIGUAR</text></g>
     </svg>
   </div>
 </section>
@@ -1298,7 +1300,7 @@ a.ig{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;tex
         <div class="conta" id="conta"><div><b id="cD">00</b><small>dias</small></div><div><b id="cH">00</b><small>horas</small></div><div><b id="cM">00</b><small>min</small></div></div>
       </div>
       <p class="rastreio" id="rastreio"></p>
-      <div class="trilho"><div class="trilho-b"><i id="trilhoFill"></i><span id="trilhoBus"><svg viewBox="0 0 34 22"><rect x="1" y="1" width="32" height="16" rx="3" fill="#FFC21A" stroke="#0B1A31" stroke-width="2"/><rect x="5" y="4" width="7" height="6" fill="#0B1A31"/><rect x="14" y="4" width="7" height="6" fill="#0B1A31"/><rect x="23" y="4" width="7" height="6" fill="#0B1A31"/><circle cx="9" cy="18" r="3" fill="#0B1A31"/><circle cx="25" cy="18" r="3" fill="#0B1A31"/></svg></span></div><p id="trilhoTxt"></p></div>
+      <div class="trilho"><div class="trilho-b"><i id="trilhoFill"></i><span id="trilhoBus"><svg viewBox="0 0 34 22"><rect x="1" y="1" width="32" height="16" rx="3" fill="#FFC21A" stroke="#0B1A31" stroke-width="2"/><rect x="5" y="4" width="7" height="6" fill="#0B1A31"/><rect x="14" y="4" width="7" height="6" fill="#0B1A31"/><path d="M23 4h6a3 3 0 0 1 3 3v4h-9z" fill="#0B1A31"/><rect x="29.4" y="12.6" width="2.6" height="2.2" rx=".6" fill="#FFF1E8"/><circle cx="9" cy="18" r="3" fill="#0B1A31"/><circle cx="25" cy="18" r="3" fill="#0B1A31"/></svg></span></div><p id="trilhoTxt"></p></div>
     </div>
     <div class="nobus reveal" id="nobus"></div>
     <details class="dobra"><summary><span>Quadro de horários<small>as próximas paradas e as 167 da linha</small></span></summary><div class="dentro">
@@ -1382,7 +1384,7 @@ a.ig{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;tex
           <div class="campo">
             <label for="cInsta">Seu @ do Instagram <em>(se quiser)</em></label>
             <div class="arroba"><span aria-hidden="true">@</span><input id="cInsta" maxlength="60" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="seuperfil"></div>
-            <small class="dica">Quem tocar no seu nome no site abre o seu perfil, e a gente pode te marcar no vídeo.</small>
+            <small class="dica">Ele não aparece no site para ninguém. Fica só com a gente, para conferir a sua foto e te marcar no vídeo.</small>
           </div>
           <div class="campo">
             <span class="lb" id="vGenLb">Seu boneco no ônibus</span>
@@ -1604,7 +1606,7 @@ a.ig{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;tex
       <details><summary>Como eu pago?</summary><p>Só com Pix. O código sai com o valor certo, gerado pelo Mercado Pago. Quando o Pix cai, você aparece no ônibus na hora.</p></details>
       <details><summary>O que é furar a fila?</summary><p>A cidade que juntar 50 passageiros lota o ônibus e passa na frente na rota, ganhando o vídeo antes. A nova data sai com pelo menos 7 dias de antecedência, então as paradas dos próximos 7 dias nunca mudam. Vale para as cidades que ainda estão longe.</p></details>
       <details><summary>Contar uma história custa alguma coisa?</summary><p>Não, é grátis. A história pode entrar no roteiro do vídeo da cidade. <a href="#inicio" class="link-hist">Contar uma história</a>.</p></details>
-      <details><summary>O que fica público?</summary><p>O nome, o @ (se você colocar), o boneco ou a foto aprovada e a poltrona. O valor não aparece para ninguém. Nome ofensivo ou de campanha política não entra. <button type="button" class="linkpriv" data-priv>Como cuidamos dos seus dados</button></p></details>
+      <details><summary>O que fica público?</summary><p>O nome, o boneco ou a foto aprovada e a poltrona. O @ do Instagram e o valor não aparecem para ninguém. Nome ofensivo ou de campanha política não entra. <button type="button" class="linkpriv" data-priv>Como cuidamos dos seus dados</button></p></details>
       <details><summary>Posso encomendar um vídeo?</summary><p>Pode. A Parada faz vídeos sob encomenda para empresa, cidade ou escola. <a href="#encomenda">Ver como funciona</a>.</p></details>
     </div>
   </div>
@@ -1941,6 +1943,11 @@ function ondeEsta(agora=Date.now()){
   return {fase:"andando", a, b, pos:[A[0]+(B[0]-A[0])*f, A[1]+(B[1]-A[1])*f], falta:t[i]-agora};
 }
 const ONDE = ondeEsta();
+// o ônibus do mapa olha para a próxima cidade (desenhado de frente para a direita; espelha se ela fica a oeste)
+function busVira(o){
+  const de = o.b ? o.a : o.fase === "fim" ? LINHA[165] : LINHA[0], para = o.b || (o.fase === "fim" ? LINHA[166] : LINHA[1]);
+  return CENTRO[para.c][0] < CENTRO[de.c][0] ? "translate(34 0) scale(-1 1)" : "scale(1 1)";
+}
 const ondas = Array.from({length:9},(_,k)=>{ const y=-70+k*26, x0=420+k*30; return `<path d="M${x0} ${y}q14 -8 28 0t28 0"/><path d="M${x0+180} ${y+8}q14 -8 28 0t28 0"/>`; }).join("") + Array.from({length:8},(_,k)=>`<path d="M${1010+(k%2)*26} ${60+k*62}q14 -8 28 0t28 0"/>`).join("");
 const VIEW = `-20 -70 1060 ${GEO.H+120}`;
 mapa.innerHTML = `<svg viewBox="${VIEW}" role="img" aria-label="Mapa do Rio Grande do Norte com as cidades por onde a Parada já passou">
@@ -1956,7 +1963,7 @@ mapa.innerHTML = `<svg viewBox="${VIEW}" role="img" aria-label="Mapa do Rio Gran
   <text class="lbn" x="${nat[0]+22}" y="${nat[1]+8}">Natal</text>
   ${["Mossoró","Caicó","Pau dos Ferros","Assú"].filter(c=>CENTRO[c]).map(c=>`<text class="lbn lbp" x="${CENTRO[c][0]}" y="${CENTRO[c][1]+30}" text-anchor="middle">${c}</text>`).join("")}
   ${PROX&&CENTRO[PROX.c]?`<g class="proxg"><circle class="prox-pulso" cx="${CENTRO[PROX.c][0]}" cy="${CENTRO[PROX.c][1]}" r="16"/><circle class="prox-pt" cx="${CENTRO[PROX.c][0]}" cy="${CENTRO[PROX.c][1]}" r="11"/></g>`:""}
-  <g class="busg" id="busMapa" transform="translate(${ONDE.pos[0]} ${ONDE.pos[1]-26})"><g transform="translate(-21 -14) scale(1.25)"><rect width="34" height="22" rx="5" fill="#FFC845" stroke="#0B1A31" stroke-width="3"/><rect x="5" y="4" width="8" height="7" fill="#0B1A31"/><rect x="15" y="4" width="8" height="7" fill="#0B1A31"/><rect x="25" y="4" width="5" height="7" fill="#0B1A31"/></g></g>
+  <g class="busg" id="busMapa" transform="translate(${ONDE.pos[0]} ${ONDE.pos[1]-26})"><g transform="translate(-21 -14) scale(1.25)"><g class="bus-vira" transform="${busVira(ONDE)}"><rect width="34" height="22" rx="5" fill="#FFC845" stroke="#0B1A31" stroke-width="3"/><rect x="5" y="4" width="8" height="7" fill="#0B1A31"/><rect x="15" y="4" width="8" height="7" fill="#0B1A31"/><path d="M25 4h4.5a2.5 2.5 0 0 1 2.5 2.5V14h-7z" fill="#0B1A31"/><rect x="28.4" y="15.6" width="3.4" height="2.8" rx=".8" fill="#FFF1E8"/></g></g></g>
 </svg>`;
 const PATH = Object.fromEntries([...mapa.querySelectorAll(".m")].map(p=>[p.dataset.n,p]));
 
@@ -2104,21 +2111,21 @@ async function api(caminho, op={}){
 const enc = encodeURIComponent;
 const DADOS = { cont:{}, ultimos:[], cache:{}, exemplo: !DB };
 const hashTxt = s => { let h=2166136261; for (const ch of String(s)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619)>>>0; } return h; };
-const DEMO_NOMES = ["Maria de Caicó","Seu Didi","@lu.potiguar","Família Medeiros","Tia Neném","João do Alecrim","Rafa","Dona Socorro","@caicoense","Bia e Léo","Zé da Tapioca","Clarinha","Vovó Lourdes","Pedrinho","@sertaneja","Galego","Nanda","Seu Chico do Bar"];
-const DEMO_F = new Set(["Maria de Caicó","@lu.potiguar","Tia Neném","Dona Socorro","Clarinha","@sertaneja","Vovó Lourdes","Nanda"]);
+const DEMO_NOMES = ["Maria de Caicó","Seu Didi","Lu Potiguar","Família Medeiros","Tia Neném","João do Alecrim","Rafa","Dona Socorro","Caicoense","Bia e Léo","Zé da Tapioca","Clarinha","Vovó Lourdes","Pedrinho","Sertaneja","Galego","Nanda","Seu Chico do Bar"];
+const DEMO_F = new Set(["Maria de Caicó","Lu Potiguar","Tia Neném","Dona Socorro","Clarinha","Sertaneja","Vovó Lourdes","Nanda"]);
 const instaOk = v => /^[a-z0-9._]{1,30}$/.test(v || "");
-// nome do passageiro; com @ vira link para o perfil (o @ passou pela conferência do banco e é conferido de novo aqui)
-const nomeLink = p => instaOk(p.instagram) ? `<a class="ig" href="https://www.instagram.com/${p.instagram}/" target="_blank" rel="noopener nofollow ugc" title="@${p.instagram}">${esc(p.nome)}</a>` : esc(p.nome);
+// nome do passageiro: só o nome. O @ do Instagram não aparece no site (fica só com o dono, no painel)
+const nomeLink = p => esc(p.nome);
 function demoPassageiros(c){
   const h = hashTxt(c), n = 3 + h % 12, livres = Array.from({length:LOTA},(_,i)=>i+1), out = [];
   for (let i=0;i<n;i++){ const hh = hashTxt(c+i); const pol = livres.splice(hh % livres.length, 1)[0];
     const nm = DEMO_NOMES[(h+i*7) % DEMO_NOMES.length];
-    out.push({nome: nm + (i>=DEMO_NOMES.length?" "+i:""), instagram: nm.startsWith("@") ? nm.slice(1) : "", visual: `${DEMO_F.has(nm)?"f":""}${CHAPEUS[hh%7][0]}.${(hh>>>4)%6}.${(hh>>>8)%6}`, poltrona: pol, conferido_em: new Date(Date.now()-(i+1)*3.7e6).toISOString()}); }
+    out.push({nome: nm + (i>=DEMO_NOMES.length?" "+i:""), visual: `${DEMO_F.has(nm)?"f":""}${CHAPEUS[hh%7][0]}.${(hh>>>4)%6}.${(hh>>>8)%6}`, poltrona: pol, conferido_em: new Date(Date.now()-(i+1)*3.7e6).toISOString()}); }
   return out;
 }
 async function passageirosDe(c, fresco){
   if (!fresco && DADOS.cache[c]) return DADOS.cache[c];
-  const l = DB ? await api(`/rest/v1/publico_passageiros?select=nome,visual,poltrona,conferido_em,instagram,foto&cidade=eq.${enc(c)}&order=conferido_em.asc`) : demoPassageiros(c);
+  const l = DB ? await api(`/rest/v1/publico_passageiros?select=nome,visual,poltrona,conferido_em,foto&cidade=eq.${enc(c)}&order=conferido_em.asc`) : demoPassageiros(c);
   return (DADOS.cache[c] = l || []);
 }
 function lotaDe(c){ const x = DADOS.cont[c], n = x ? x.passageiros : 0; return {n, falta: Math.max(0, LOTA - n)}; }
@@ -2161,7 +2168,7 @@ async function carregaContagem(){
   const l = await api("/rest/v1/publico_contagem?select=*"); DADOS.cont = Object.fromEntries((l||[]).map(x=>[x.cidade,x]));
 }
 async function carregaUltimos(){
-  if (!DB) { DADOS.ultimos = [["Maria de Caicó","Caicó",2,"couro.2.0"],["@lu.potiguar","Mossoró",11,"cacheado.4.4"],["Seu Didi","Natal",26,"palha.1.2"],["Família Medeiros","Currais Novos",58,"bone.0.1"]].map(([nome,cidade,m,visual])=>({nome,cidade,visual,conferido_em:new Date(Date.now()-m*60000).toISOString()})); return; }
+  if (!DB) { DADOS.ultimos = [["Maria de Caicó","Caicó",2,"couro.2.0"],["Lu Potiguar","Mossoró",11,"cacheado.4.4"],["Seu Didi","Natal",26,"palha.1.2"],["Família Medeiros","Currais Novos",58,"bone.0.1"]].map(([nome,cidade,m,visual])=>({nome,cidade,visual,conferido_em:new Date(Date.now()-m*60000).toISOString()})); return; }
   DADOS.ultimos = await api("/rest/v1/publico_ultimos?select=*") || [];
 }
 async function historiasDe(c){
@@ -2362,7 +2369,7 @@ function abrePrivacidade(){
   <p>Este site é da Parada Potiguar (@paradapotiguar), de Natal/RN. A gente pede o mínimo e só usa para a série Linha 167.</p>
   <h3>O que fica guardado, e para quê</h3>
   <ul><li><b>Passagem:</b> o nome que você escolhe mostrar (pode ser apelido), a cidade, o boneco, a poltrona e o valor. Serve para pôr você no ônibus do site e na lista de passageiros no fim do vídeo da cidade. Nome, boneco e poltrona ficam públicos. O valor não aparece para ninguém.</li>
-  <li><b>@ do Instagram (se quiser):</b> fica público junto do seu nome, para quem tocar abrir o seu perfil e para a gente marcar você no vídeo.</li>
+  <li><b>@ do Instagram (se quiser):</b> não aparece no site para ninguém. Fica guardado só com o dono da página, para conferir a sua foto e marcar você no vídeo da cidade.</li>
   <li><b>Foto (se quiser):</b> só com o @ e com a sua autorização. Ela fica guardada fechada até o dono da página conferir se é a mesma foto do seu perfil do Instagram. Se for, vai para o ônibus do site e pode aparecer no vídeo da cidade. Se não for, é recusada e fica o boneco.</li>
   <li><b>História:</b> o que você escreve, o nome ou @ para o crédito (se quiser) e as fotos. Serve para pesquisar e contar a história da cidade nos vídeos. Só aparece no site o que for aprovado, e foto só com a sua autorização.</li></ul>
   <h3>O que a gente não pede</h3>
@@ -2700,7 +2707,7 @@ async function cartaoBilhete({cidade, nome, papel, visual, pol}){
         : o.fase==="andando" ? `Agora o ônibus está entre <b>${esc(o.a.c)}</b> e <b>${esc(o.b.c)}</b>. Chega em ${esc(o.b.c)} em ${h(o.falta)}.`
         : o.fase==="parado" ? `O ônibus está parado em <b>${esc(o.a.c)}</b>: o vídeo está saindo do forno.`
         : `O ônibus chegou ao fim da linha.`;
-      const bm = $("#busMapa"); if (bm) bm.setAttribute("transform", `translate(${o.pos[0]} ${o.pos[1]-26})`); };
+      const bm = $("#busMapa"); if (bm){ bm.setAttribute("transform", `translate(${o.pos[0]} ${o.pos[1]-26})`); const bv = bm.querySelector(".bus-vira"); if (bv) bv.setAttribute("transform", busVira(o)); } };
     rs(); setInterval(rs, 60000);
   } else {
     $("#proxRot").textContent = "fim da linha"; $("#proxCid").textContent = "167 de 167"; $("#proxQuando").textContent = "A Parada passou por todas as cidades do RN."; $("#conta").classList.add("chegando");
@@ -2950,6 +2957,7 @@ confirma.addEventListener("submit", async e => {
   const falta = !pass.cid ? ["Escolhe a cidade no passo 1.", $("#buscaPass")]
     : nome.length < 2 ? ["Escreve no passo 2 como o seu nome vai aparecer.", $("#cNome")]
     : PROIBIDO.test(nome) ? ["Esse nome não pode entrar no ônibus. Tenta outro.", $("#cNome")]
+    : /@/.test(nome) ? ["O nome aparece para todo mundo no site, então o @ não vai aqui. Se quiser, coloque o seu @ no campo do Instagram, que fica só com a gente.", $("#cNome")]
     : ($("#cInsta").value.trim() && !instaOk(limpaInsta($("#cInsta").value))) ? ["Confere o seu @. Só pode ter letras, números, ponto e _ (sem espaço).", $("#cInsta")]
     : PROIBIDO.test(limpaInsta($("#cInsta").value)) ? ["Esse @ não pode entrar no ônibus.", $("#cInsta")]
     : ($("#pUsaFoto").checked && !fotoPassageiro) ? ["Escolhe a sua foto no passo 2, ou desmarca a opção de usar foto.", $("#pUsaFoto")]
@@ -3093,8 +3101,10 @@ $("#outroOrc").addEventListener("click", () => { orc.reset(); orc.classList.remo
 
 /* ---------- estrada (progresso), dock, revelar ---------- */
 const bus=$("#onibus"), dock=$("#dock"), fill=$("#viagemFill");
+let ultY = scrollY;
 function rolar(){
   const h = document.documentElement.scrollHeight - innerHeight, p = h>0 ? scrollY/h : 0;
+  if (Math.abs(scrollY - ultY) > 4){ bus.classList.toggle("volta", scrollY < ultY); ultY = scrollY; }
   bus.style.left = `clamp(15px, ${p*100}%, calc(100% - 15px))`; fill.style.width = (p*100)+"%";
   dock.classList.toggle("on", scrollY > innerHeight*.9 && p < .96 && !noEmbarque);
 }
