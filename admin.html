@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-GLLg7Xkil6Xa0Coy2LgkQK3ZepNonj0fmhXfX5mgrpk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co wss://ikrfrftwfofmucrkbalu.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-mHUvk1q6OIi3NhiWzGVfoAkNoot/kCXNC4cQJ9zalas='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co wss://ikrfrftwfofmucrkbalu.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -256,10 +256,14 @@ function furaFila(base, exp){
   }
   return L;
 }
-// segunda-feira (horário de Brasília) da semana que vem, em AAAA-MM-DD
+// segunda-feira (horário de Brasília) da primeira semana livre que começa pelo menos DIAS_FURA dias depois de hoje, em AAAA-MM-DD
+const DIAS_FURA = 7;   // os próximos 7 dias nunca mudam: dá tempo de fazer o vídeo da cidade que lotou
+const isoDe = x => `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`;
+const minFura = () => { const h = new Date(new Date().toLocaleString("en-US", {timeZone:"America/Sao_Paulo"})); return isoDe(new Date(h.getFullYear(), h.getMonth(), h.getDate() + DIAS_FURA)); };
 function proxSegunda(depoisDe){
   const hoje = new Date(new Date().toLocaleString("en-US", {timeZone:"America/Sao_Paulo"}));
-  const d = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() + (8 - (hoje.getDay() || 7)));
+  const d = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() + DIAS_FURA);   // os próximos 7 dias nunca mudam
+  d.setDate(d.getDate() + (8 - d.getDay()) % 7);                                         // e a cidade que lota entra numa segunda
   const f = x => `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`;
   while (depoisDe.has(f(d))) d.setDate(d.getDate() + 7);
   return f(d);
@@ -501,7 +505,7 @@ async function fila(){
   const quase = Object.entries(cont).filter(([c,n]) => n < LOTA && n >= LOTA*0.6 && LINHAN[c] && !LINHAN[c].v && !ja.has(c) && new Date(LINHAN[c].d).getTime() >= fim).sort((a,b)=>b[1]-a[1]).slice(0,8);
   const n=$("#nFila"), podem = lotadas.filter(([c]) => new Date(LINHAN[c].d).getTime() >= fim); n.hidden=!podem.length; n.textContent=podem.length||"";
   const rota = furaFila(LINHA, exp||[]), agora = Date.now(), prox = rota.filter(p => !p.v && new Date(p.d).getTime() > agora - 3600e3).slice(0, 12);
-  main.innerHTML = `<div class="caixa fila"><h2>Lotou, fura a fila</h2><p class="vazio">Cidade com ${LOTA} passageiros pagos pode passar na frente: vira a primeira parada da semana que você escolher (uma por semana). As cidades da frente andam um horário. O site muda sozinho quando você aprova.</p>
+  main.innerHTML = `<div class="caixa fila"><h2>Lotou, fura a fila</h2><p class="vazio">Cidade com ${LOTA} passageiros pagos pode passar na frente: vira a primeira parada da primeira semana livre que começa pelo menos 7 dias depois (uma por semana), para dar tempo de fazer o vídeo. As paradas dos próximos 7 dias nunca mudam e as que vêm depois andam um horário. O site muda sozinho quando você aprova.</p>
     ${lotadas.length ? lotadas.map(([c,k]) => { const L = LINHAN[c], vale = new Date(L.d).getTime() >= fim;
       return `<div class="lin filac" data-id="${esc(c)}"><span><b>${esc(c)}</b><small>${k} passageiros · parada ${L.n}, prevista para ${diaMes(L.d)}</small></span>${vale ? `<button class="bt verde mini" data-acao="furar" data-semana="${sem}">Furar a fila na semana de ${diaMes(sem)}</button>` : `<small>Já é das próximas (${diaMes(L.d)}), não precisa furar.</small>`}</div>`; }).join("")
       : `<p class="vazio" style="margin-top:10px">Nenhuma cidade lotou ainda.</p>`}</div>
@@ -512,6 +516,7 @@ async function fila(){
 async function decideFila(cidade, acao, semana){
   if (acao === "furar"){
     if (!LINHAN[cidade] || !/^\d{4}-\d\d-\d\d$/.test(semana||"")) throw new Error("dados esquisitos");
+    if (semana < minFura()){ toast("A página ficou aberta muito tempo. Abra a aba Fila de novo."); return desenha(); }
     if (!(await pergunta(`${cidade} fura a fila?`, `${cidade} vira a primeira parada da semana de ${diaMes(semana)}. As cidades da frente andam um horário e o site muda na hora.`, "Furar a fila"))) return;
     const { error } = await sb.from("expressos").insert({ cidade, semana }); if (error) throw error;
     toast(`${cidade} furou a fila`);

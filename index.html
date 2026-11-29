@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Lan3HeKEJgTll/PGBAnd8P7k5JGhrOFWWFJoo5L9VOM=' 'sha256-t3u3uNXDidNaudPDbychAiWUVgHPG03VWWbVVNPZtJg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; font-src 'self'; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Lan3HeKEJgTll/PGBAnd8P7k5JGhrOFWWFJoo5L9VOM=' 'sha256-uBSLnqiOTaEEbx2A1BeH5QHy44sSo7Ipe+URZqYkqLw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; font-src 'self'; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -1104,6 +1104,32 @@ a.ig{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;tex
 .faq-l details[open] summary:after{transform:rotate(45deg)}
 .faq-l details p{margin:0;padding:0 18px 16px;font-size:16px;line-height:1.5;color:#33435c}
 .faq-l details p a,.faq-l .linkpriv{color:var(--placa);font-weight:700}
+
+/* ===== quadro de horários: confirmado x previsto (28/11) ===== */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.leg-fixo{display:grid;gap:6px;padding:12px 0 10px;border-bottom:1px solid #2a2a2a;font:500 12.5px/1.35 Bric;color:#d8cfb6}
+.leg-fixo>span{display:flex;gap:8px;align-items:flex-start}
+.leg-fixo b{font-weight:700}
+.leg-fixo .ok b{color:#6ee3a8}
+.leg-fixo .pv b{color:#FFB020}
+.leg-fixo svg{flex:none;width:13px;height:14px;margin-top:1px}
+.leg-fixo .ok svg{color:#6ee3a8}
+.leg-fixo .pv svg{color:#FFB020;width:14px}
+.horarios .qq .cad{display:inline-block;width:10px;height:12px;color:#6ee3a8;margin-left:7px;vertical-align:-1px}
+.horarios li.prev .cc{color:#d9a440;text-shadow:none}
+.horarios li.prev .qq{color:#8d8366}
+.horarios li.corte{margin:4px -12px;padding:10px 12px;background:repeating-linear-gradient(90deg,#3a3320 0 8px,transparent 8px 14px) top/100% 1.5px no-repeat,#141208;border-top:0}
+.horarios li.corte+li{border-top:0}
+.horarios li.corte b{display:block;font:700 10.5px Mono;letter-spacing:.12em;text-transform:uppercase;color:#6ee3a8}
+.horarios li.corte span{display:block;font:500 12.5px/1.35 Bric;color:#d8cfb6;margin-top:4px}
+.horarios li.corte span i{font-style:normal;color:#FFB020;font-weight:700}
+.horarios li.corte.longe{display:none}
+.horarios.todas li.corte.longe{display:block}
+.v-st{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font:700 10px Mono;letter-spacing:.06em;text-transform:uppercase;font-style:normal;padding:3px 6px;border-radius:5px;white-space:nowrap}
+.v-st.ok{background:#E3F4EA;color:#1F7A4B}
+.v-st.pv{background:#FFF4DA;color:#8A5A00}
+.v-st svg{display:inline-block;width:10px;height:11px}
+.v-st.pv svg{width:11px}
 </style>
 </head>
 <body>
@@ -1239,11 +1265,12 @@ a.ig{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;tex
     <div class="nobus reveal" id="nobus"></div>
     <details class="dobra"><summary><span>Quadro de horários<small>as próximas paradas e as 167 da linha</small></span></summary><div class="dentro">
     <div class="horarios">
+      <div class="leg-fixo" id="legFixo"></div>
       <div class="hd"><span>Nº</span><span>Parada</span><span>Quando</span></div>
       <ol id="horarios"></ol>
     </div>
     <button type="button" class="bt vazio cheio" id="verLinha">Ver as 167 paradas</button>
-    <p class="nota167">Horários previstos. A cidade que lota o ônibus fura a fila e passa na frente, e as outras andam um horário. Se algo mudar, aparece aqui.</p>
+    <p class="nota167">As paradas dos próximos 7 dias estão confirmadas e não mudam mais. As outras são previsão: a cidade que lotar o ônibus passa na frente, sempre com pelo menos 7 dias de antecedência, e as de depois andam um horário. Se algo mudar, aparece aqui.</p>
     </div></details>
   </div>
 </section>
@@ -1291,7 +1318,7 @@ a.ig{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;tex
     <div class="plat reveal"><i></i><span>bilheteria</span></div>
     <h2 class="reveal">Compre a sua <b>passagem.</b></h2>
     <p class="sub reveal"><b>Passagem simbólica, ninguém viaja.</b> Com uma <b>doação a partir de R$ 10</b> no Pix, seu nome entra na lista de <b>passageiros</b> no fim do vídeo da sua cidade. É voluntário. Só quer mandar uma história? <a href="#inicio" class="link-hist">É grátis, por aqui.</a></p>
-    <div class="fura-box reveal"><b>Lotou, fura a fila.</b> A cidade que juntar 50 passageiros passa na frente na rota e ganha o vídeo antes. Vale para as cidades que ainda estão longe, não para as próximas. <span id="furaPerto"></span></div>
+    <div class="fura-box reveal"><b>Lotou, fura a fila.</b> A cidade que juntar 50 passageiros passa na frente na rota e ganha o vídeo antes. Vale para as cidades que ainda estão longe, e a nova data sai com pelo menos 7 dias de antecedência. <span id="furaPerto"></span></div>
     <div class="combinado topo-comb curto reveal">O nome entra quando o Pix cair, se for até 3 dias antes da parada (depois disso, vai para o vídeo seguinte). Nome ofensivo ou de campanha política não entra.</div>
 
     <ol class="etapas" id="etapas" aria-label="Etapas da compra"><li data-e="cid">Destino</li><li data-e="nome">Passageiro</li><li data-e="pol">Poltrona</li><li data-e="val">Valor</li><li data-e="pix">Pix</li></ol>
@@ -1536,7 +1563,7 @@ a.ig{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;tex
       <details><summary>Quando o ônibus passa na minha cidade?</summary><p>Digite a cidade na busca lá em cima. A Linha 167 passa por uma cidade de cada vez, com dia e hora previstos no <a href="#linha167">quadro de horários</a>. Se algo mudar, aparece aqui no site.</p></details>
       <details><summary>Até quando dá para embarcar?</summary><p>Até 3 dias antes da parada. Depois disso, o nome vai para o próximo vídeo da Parada.</p></details>
       <details><summary>Como eu pago?</summary><p>Só com Pix. O código sai com o valor certo, gerado pelo Mercado Pago. Quando o Pix cai, você aparece no ônibus na hora.</p></details>
-      <details><summary>O que é furar a fila?</summary><p>A cidade que juntar 50 passageiros lota o ônibus e passa na frente na rota, ganhando o vídeo antes. Vale para as cidades que ainda estão longe, não para as próximas.</p></details>
+      <details><summary>O que é furar a fila?</summary><p>A cidade que juntar 50 passageiros lota o ônibus e passa na frente na rota, ganhando o vídeo antes. A nova data sai com pelo menos 7 dias de antecedência, então as paradas dos próximos 7 dias nunca mudam. Vale para as cidades que ainda estão longe.</p></details>
       <details><summary>Contar uma história custa alguma coisa?</summary><p>Não, é grátis. A história pode entrar no roteiro do vídeo da cidade. <a href="#inicio" class="link-hist">Contar uma história</a>.</p></details>
       <details><summary>O que fica público?</summary><p>O nome, o @ (se você colocar), o boneco ou a foto aprovada e a poltrona. O valor não aparece para ninguém. Nome ofensivo ou de campanha política não entra. <button type="button" class="linkpriv" data-priv>Como cuidamos dos seus dados</button></p></details>
       <details><summary>Posso encomendar um vídeo?</summary><p>Pode. A Parada faz vídeos sob encomenda para empresa, cidade ou escola. <a href="#encomenda">Ver como funciona</a>.</p></details>
@@ -1954,15 +1981,26 @@ async function passageirosDe(c, fresco){
   return (DADOS.cache[c] = l || []);
 }
 function lotaDe(c){ const x = DADOS.cont[c], n = x ? x.passageiros : 0; return {n, falta: Math.max(0, LOTA - n)}; }
-// furar a fila só faz sentido para cidade que ainda está longe: a que lotar vira a 1ª parada da próxima semana livre,
+// furar a fila só faz sentido para cidade que ainda está longe: a que lotar vira a 1ª parada da primeira semana livre
+// que começa pelo menos DIAS_FURA dias depois (tempo de fazer o vídeo; as paradas dos próximos dias não mudam),
 // então a cidade que já passa até o fim dessa semana não ganha nada (ex.: Natal, que é a próxima)
+const DIAS_FURA = 7;
 const FURA_ATE = (() => {
   const hoje = new Date(new Date().toLocaleString("en-US", {timeZone:"America/Sao_Paulo"}));
-  const d = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() + (8 - (hoje.getDay() || 7)));
+  const d = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() + DIAS_FURA);   // os próximos 7 dias nunca mudam
+  d.setDate(d.getDate() + (8 - d.getDay()) % 7);                                         // e a cidade que lota entra numa segunda
   const f = x => `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`;
   const usadas = new Set(EXPRESSOS.map(e => e.semana)); while (usadas.has(f(d))) d.setDate(d.getDate() + 7);
   return new Date(f(d) + "T00:00:00-03:00").getTime() + 7 * 864e5;
 })();
+// "Confirmado": as paradas dos próximos DIAS_FURA dias não mudam mais, porque a cidade que lota só entra depois disso
+const FIXO_ATE = (() => {
+  const h = new Date(new Date().toLocaleString("en-US", {timeZone:"America/Sao_Paulo"}));
+  const d = new Date(h.getFullYear(), h.getMonth(), h.getDate() + DIAS_FURA);
+  return new Date(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}T00:00:00-03:00`).getTime();
+})();
+const fixo = p => !!p && !p.v && new Date(p.d).getTime() < FIXO_ATE;
+const diaFixo = () => new Date(FIXO_ATE - 1).toLocaleDateString("pt-BR", {weekday:"short", day:"2-digit", month:"2-digit", timeZone:"America/Sao_Paulo"}).replace(".", "");
 const podeFurar = c => { const L = LINHAN[c]; return !!L && !L.v && !L.fura && new Date(L.d).getTime() >= FURA_ATE; };
 function barraLota(c){
   const L = LINHAN[c]; if (!L || L.v) return "";
@@ -2531,9 +2569,15 @@ async function cartaoBilhete({cidade, nome, papel, visual, pol}){
   for (let k=Math.max(0,ip-2); k<Math.min(167,ip+6); k++) perto.add(k);
   let sua = "";
   function desenha(){
-    $("#horarios").innerHTML = LINHA.map((p,k)=>{ const st = p.v ? "passou" : (PROX&&p.n===PROX.n ? "prox" : "");
-      const q = p.v ? `<em>▶ vídeo</em>` : st==="prox" ? `<em>próxima</em>` : esc(quando167(p,true));
-      return `<li class="${st}${perto.has(k)?"":" longe"}${p.c===sua?" sua":""}"><button type="button" data-n="${esc(p.c)}"><span class="nn">${String(p.n).padStart(3,"0")}</span><span class="cc">${esc(p.c)}${p.fura?' <b class="furou-tag">furou a fila</b>':""}</span><span class="qq">${q}</span></button></li>`; }).join("");
+    const lg = $("#legFixo"), df = diaFixo();
+    if (lg) lg.innerHTML = `<span class="ok"><svg class="cad" viewBox="0 0 12 14" aria-hidden="true"><rect x="1" y="6" width="10" height="7.5" rx="1.6" fill="currentColor"/><path d="M3.4 6V4.3a2.6 2.6 0 0 1 5.2 0V6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span><b>Confirmado até ${esc(df)}.</b> Essas paradas não mudam mais.</span></span>`
+      + `<span class="pv"><svg class="rel" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2.2 1.6"/><path d="M7 4v3.3l2.2 1.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span><b>Depois disso, previsto.</b> Se uma cidade lotar o ônibus, ela passa na frente e as outras andam um horário.</span></span>`;
+    const ultFixo = LINHA.reduce((u, p, k) => fixo(p) ? k : u, -1), temPrev = LINHA.some(p => !p.v && !fixo(p));
+    $("#horarios").innerHTML = LINHA.map((p,k)=>{ const st = p.v ? "passou" : (PROX&&p.n===PROX.n ? "prox" : ""), fx = fixo(p);
+      const q = (p.v ? `<em>▶ vídeo</em>` : st==="prox" ? `<em>próxima</em>` : esc(quando167(p,true))) + (fx ? `<svg class="cad" viewBox="0 0 12 14" role="img" aria-label="confirmado"><rect x="1" y="6" width="10" height="7.5" rx="1.6" fill="currentColor"/><path d="M3.4 6V4.3a2.6 2.6 0 0 1 5.2 0V6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>` : p.v ? "" : `<span class="sr"> (previsto)</span>`);
+      const li = `<li class="${st}${fx||p.v?"":" prev"}${perto.has(k)?"":" longe"}${p.c===sua?" sua":""}"><button type="button" data-n="${esc(p.c)}"><span class="nn">${String(p.n).padStart(3,"0")}</span><span class="cc">${esc(p.c)}${p.fura?' <b class="furou-tag">furou a fila</b>':""}</span><span class="qq">${q}</span></button></li>`;
+      const corte = k === ultFixo && temPrev ? `<li class="corte${perto.has(k)?"":" longe"}" aria-hidden="true"><b>▲ Confirmado até ${esc(df)}</b><span><i>▼ Daqui pra frente é previsão.</i> Se uma cidade lotar o ônibus, ela passa na frente.</span></li>` : "";
+      return li + corte; }).join("");
   }
   desenha();
   $("#resp167").addEventListener("click", e => { const a=e.target.closest("[data-pass]"); if (a) escolhePass(a.dataset.pass);
@@ -2570,7 +2614,7 @@ function cartaoViagem(p, {busca=false, falta=null}={}){
   const pol = livres ? `<b>${livres}</b> poltrona${livres>1?"s":""} livre${livres>1?"s":""}` : `<b>Lotou!</b> ${ja} passageiros`;
   const fura = podeFurar(n) && livres ? ` · se lotar, fura a fila` : "";
   return `<div class="viagem"><div class="v-topo"><span class="v-emp"><i></i>Linha 167</span>${tipo}</div>
-    <div class="v-meio"><div class="v-h"><b>${horaDe(p)}</b><small>${esc(diaCurto(p))}</small></div>
+    <div class="v-meio"><div class="v-h"><b>${horaDe(p)}</b><small>${esc(diaCurto(p))}</small>${fixo(p) ? `<em class="v-st ok"><svg class="cad" viewBox="0 0 12 14" aria-hidden="true"><rect x="1" y="6" width="10" height="7.5" rx="1.6" fill="currentColor"/><path d="M3.4 6V4.3a2.6 2.6 0 0 1 5.2 0V6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>confirmado</em>` : `<em class="v-st pv"><svg class="rel" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2.2 1.6"/><path d="M7 4v3.3l2.2 1.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>previsto</em>`}</div>
       <div class="v-rota"><div class="v-lin">${n === "Natal" ? "Garagem" : "Natal"}<i></i><b>${c}</b></div><small>${sub}</small></div>
       <div class="v-preco"><small>a partir de</small><b>R$ 10</b></div></div>
     <div class="v-base"><div class="v-pol${livres?"":" lotou"}"><span class="bar"><i style="width:${pct}%"></i></span><span>${pol}${busca?fura:""}</span></div>
