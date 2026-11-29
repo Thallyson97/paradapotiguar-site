@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Lan3HeKEJgTll/PGBAnd8P7k5JGhrOFWWFJoo5L9VOM=' 'sha256-qHUAjErhUZ/T2ZYG5TYHeuAPjStFvojDHahxen8wM2Q='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; font-src 'self'; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Lan3HeKEJgTll/PGBAnd8P7k5JGhrOFWWFJoo5L9VOM=' 'sha256-8AMSkfJ/D1Ba4SFc0amc6/44qEwtVK5XKZhbTjb20XE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; font-src 'self'; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -1158,6 +1158,16 @@ a.ig{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;tex
 .zoom-dica.on{opacity:1}
 @media (pointer:coarse){.dica-mouse{display:none}}
 @media (pointer:fine){.dica-toque{display:none}}
+
+/* ===== link da cidade e botão de chamar o povo (29/11) ===== */
+.bt.zap{background:#1E8E4E;color:#fff;box-shadow:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;text-align:center}
+.bt.zap:hover{background:#187A42}
+.bt.zap .zap-i{width:20px;height:20px;flex:none}
+.v-chama{padding:0 16px 14px}
+.v-chama .bt{width:100%}
+.v-chama small{display:block;font:500 12.5px/1.35 Bric;color:#6A778C;margin-top:7px;text-align:center}
+.ok-sol .bt.zap{margin-top:8px}
+.acts2 .bt.zap{width:100%}
 </style>
 </head>
 <body>
@@ -1479,6 +1489,7 @@ a.ig{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;tex
               <div id="busOk"></div>
               <p id="okTxt"></p>
               <button type="button" class="bt cheio" id="cartaoPass">Pegar meu bilhete para o story</button>
+              <a class="bt cheio zap" id="chamaOk" data-chama="" data-comprei="1" href="https://wa.me/" target="_blank" rel="noopener"><svg class="zap-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.6 9.2c.2 2.6 3.4 5.8 6.2 6.2l1.3-1.6-1.9-1-1 .8a5 5 0 0 1-2.4-2.4l.8-1-1-1.9-1.6 1.3Z" fill="currentColor"/></svg><span>Chamar o povo da cidade no WhatsApp</span></a>
               <button type="button" class="bt tinta" id="outraSug" style="margin-top:8px">Embarcar outra pessoa</button>
             </div>
           </form>
@@ -1873,6 +1884,7 @@ document.querySelectorAll(".ledmini").forEach(c => led(c, [c.dataset.txt]));
 
 /* ---------- autocomplete das 167 cidades ---------- */
 const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const slugDe = n => norm(n).replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 function autocompleta(inp, ul, aoEscolher, rotulo){
   let ativo = -1;
   const fecha = () => { ul.classList.remove("on"); inp.setAttribute("aria-expanded","false"); };
@@ -2299,7 +2311,7 @@ function abreFolha(n, abreCorr){
   const l167 = L ? `<div class="l167">LINHA 167 · PARADA ${L.n} DE 167 · ${L.v?"JÁ PASSOU":esc(quando167(L,true)).toUpperCase()}</div>` : "";
   const bordo = L ? `<div id="fBus" style="margin-top:16px"><div class="busbox"><p class="bb-vazio">Abrindo o ônibus...</p></div></div><div id="fHist"></div>` : "";
   const acoes = L && L.v ? `<div class="acts2"><button type="button" class="bt tinta cheio" data-corr="${esc(n)}">Contar uma história de ${esc(n)}</button></div>`
-    : `<div class="acts2"><a class="bt cheio" href="#passagem" data-pass="${esc(n)}">Embarcar como passageiro</a><button type="button" class="bt tinta cheio" data-corr="${esc(n)}">Contar uma história de ${esc(n)} (grátis)</button></div>${L?lembrete(L):""}`;
+    : `<div class="acts2"><a class="bt cheio" href="#passagem" data-pass="${esc(n)}">Embarcar como passageiro</a><button type="button" class="bt tinta cheio" data-corr="${esc(n)}">Contar uma história de ${esc(n)} (grátis)</button>${L?`<a class="bt zap cheio" data-chama="${esc(n)}" href="https://wa.me/" target="_blank" rel="noopener"><svg class="zap-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.6 9.2c.2 2.6 3.4 5.8 6.2 6.2l1.3-1.6-1.9-1-1 .8a5 5 0 0 1-2.4-2.4l.8-1-1-1.9-1.6 1.3Z" fill="currentColor"/></svg>Chamar o povo de ${esc(n)}</a>`:""}</div>${L?lembrete(L):""}`;
   const vids = ROTA[n] ? `<h4>Vídeos de ${esc(n)}</h4><div class="vids">${ROTA[n].map(linhaVideo).join("")}</div>` : "";
   folha.innerHTML = X + `<span class="placa">${esc(n)}</span><div class="regiao">${reg}</div>` + l167 + barraLota(n) + acoes + bordo + vids;
   abre_();
@@ -2714,7 +2726,7 @@ async function cartaoBilhete({cidade, nome, papel, visual, pol}){
   document.addEventListener("click", e => { if (!e.target.closest(".link-hist")) return; e.preventDefault(); abreContar(sua || ""); });
   $("#horarios").addEventListener("click", e => { const b=e.target.closest("button[data-n]"); if (b) abreFolha(b.dataset.n); });
   $("#verLinha").addEventListener("click", e => { const h=$(".horarios"); const t=h.classList.toggle("todas"); e.currentTarget.textContent = t ? "Mostrar só as próximas" : "Ver as 167 paradas"; if (!t) h.scrollIntoView({block:"start"}); });
-  autocompleta($("#busca167"), $("#sugs167"), n => {
+  const escolhe167 = n => {
     $("#busca167").value = n; sua = n; const p = LINHAN[n], r = $("#resp167"); r.hidden = false;
     if (!p) { r.innerHTML = `<div class="v-msg">Não achei essa cidade na linha.</div>`; $("#gData").textContent = "automática"; return; }
     $("#gData").textContent = p.v ? "já passou" : diaCurto(p);
@@ -2722,7 +2734,13 @@ async function cartaoBilhete({cidade, nome, papel, visual, pol}){
     else { const falta = PROX ? p.n - PROX.n : 0;
       r.innerHTML = cartaoViagem(p, {busca:true, falta}) + lembrete(p); }
     perto.add(p.n-1); desenha();
-  }, n => LINHAN[n] ? `<small>parada ${LINHAN[n].n}</small>` : "");
+  };
+  autocompleta($("#busca167"), $("#sugs167"), escolhe167, n => LINHAN[n] ? `<small>parada ${LINHAN[n].n}</small>` : "");
+  // veio pelo link da cidade (paradapotiguar.com.br/caico/ manda para /?c=caico): já mostra a viagem dela
+  const cq = new URLSearchParams(location.search).get("c");
+  const cn = cq && NOMES.find(x => slugDe(x) === cq);
+  // espera o resto da página montar (o cartão da viagem usa funções definidas mais abaixo)
+  if (cn) setTimeout(() => { escolhe167(cn); setTimeout(() => { const r = $("#resp167"); if (r && !r.hidden) r.scrollIntoView({behavior: reduz ? "auto" : "smooth", block:"center"}); }, 300); }, 0);
 })();
 
 
@@ -2748,8 +2766,23 @@ function cartaoViagem(p, {busca=false, falta=null}={}){
       <div class="v-preco"><small>a partir de</small><b>R$ 10</b></div></div>
     <div class="v-base"><div class="v-pol${livres?"":" lotou"}"><span class="bar"><i style="width:${pct}%"></i></span><span>${pol}${busca?fura:""}</span></div>
       <div class="v-acts"><a class="bt" href="#passagem" data-pass="${c}">Comprar</a>${busca?`<button type="button" class="bt leve" data-folha="${c}" data-c="1">Contar uma história</button>`:""}</div></div>
+    ${busca ? `<div class="v-chama"><a class="bt zap" data-chama="${c}" href="https://wa.me/" target="_blank" rel="noopener"><svg class="zap-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.6 9.2c.2 2.6 3.4 5.8 6.2 6.2l1.3-1.6-1.9-1-1 .8a5 5 0 0 1-2.4-2.4l.8-1-1-1.9-1.6 1.3Z" fill="currentColor"/></svg>Chamar o povo de ${c} no WhatsApp</a><small>Quanto mais gente embarcar, mais rápido o ônibus lota${podeFurar(n) ? " e a cidade passa na frente" : ""}.</small></div>` : ""}
     <div class="v-prazo${pz.fechou?" fechou":""}">${pz.fechou ? `Lista deste vídeo fechada. Quem embarcar agora vai no próximo vídeo da Parada.` : `Embarque até <b>${pz.dia}</b> para sair no vídeo de ${c}.`}</div></div>`;
 }
+const SITE_LINK = "https://paradapotiguar.com.br/";
+function textoChamada(c, comprei){
+  const L = LINHAN[c], {n, falta} = lotaDe(c), fura = podeFurar(c), link = SITE_LINK + slugDe(c) + "/";
+  const ini = comprei ? `Acabei de embarcar na Linha 167 da Parada Potiguar por ${c}!` : `Bora colocar ${c} no ônibus da Linha 167 da Parada Potiguar?`;
+  const meio = !falta ? ` O ônibus de ${c} já lotou!`
+    : n ? ` Já tem ${n} de ${LOTA} passageiros. Faltam ${falta} para lotar${fura ? ` e ${c} passar na frente na rota` : ""}.`
+    : ` O ônibus de ${c} ainda está vazio. Faltam ${LOTA} para lotar${fura ? ` e ${c} passar na frente na rota` : ""}.`;
+  const quando = L && !L.v ? ` ${fixo(L) ? "Data confirmada" : "Previsão"}: ${quando167(L)}.` : "";
+  return `${ini}${meio}${quando} A passagem é simbólica, a partir de R$ 10, e o seu nome aparece no vídeo da cidade. Também dá para contar uma história de ${c} de graça: ${link}`;
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest("a[data-chama]"); if (!a || !a.dataset.chama || !LINHAN[a.dataset.chama]) return;
+  a.href = "https://wa.me/?text=" + encodeURIComponent(textoChamada(a.dataset.chama, !!a.dataset.comprei));
+});
 function desenhaPartidas(){
   const el = $("#pbLista"); if (!el) return;
   const prox = LINHA.filter(p => !p.v).slice(0, 6);
@@ -2969,6 +3002,7 @@ async function embarcou(pol){
   const eu = {nome:p.nome, visual:p.visual, poltrona:pass.pol};
   lista = lista.filter(x => !(x.nome === p.nome && x.poltrona === pass.pol));
   $("#busOk").innerHTML = busBox(p.cidade, lista, {voce: eu});
+  { const z = $("#chamaOk"); z.dataset.chama = p.cidade; z.querySelector("span").textContent = `Chamar o povo de ${p.cidade} no WhatsApp`; }
   $("#okTxt").textContent = `Valeu pelo apoio! ${p.nome} está na poltrona ${pp} do ônibus de ${p.cidade}. ` + (L && !L.v ? `Quando a Linha 167 chegar lá (${quando167(L)}), o seu nome aparece na lista de passageiros no fim do vídeo.` : "O seu nome aparece na lista de passageiros no fim do próximo vídeo da cidade.");
   carregaContagem().then(atualizaRanking).catch(()=>{}); if (PROX && PROX.c === p.cidade) desenhaNobus();
   canhoto.scrollIntoView({behavior:"smooth", block:"start"});
