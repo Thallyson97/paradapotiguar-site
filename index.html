@@ -9,10 +9,27 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<title>Parada Potiguar | Bora passar pelas 167 cidades</title>
-<meta name="description" content="O RN tem 167 cidades e a Parada Potiguar quer contar a história de todas. Acompanhe a Linha 167, embarque como passageiro ou mande fotos da sua cidade.">
-<meta property="og:title" content="Parada Potiguar | Bora passar pelas 167 cidades">
-<meta property="og:description" content="Acompanhe a Linha 167, embarque como passageiro ou mande fotos da sua cidade.">
+<title>Parada Potiguar | Histórias das 167 cidades do RN em vídeo</title>
+<meta name="description" content="Curiosidades e histórias das 167 cidades do Rio Grande do Norte em vídeo. Veja quando o ônibus da Linha 167 chega na sua cidade e embarque.">
+<link rel="canonical" href="https://paradapotiguar.com.br/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="preload" href="assets/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Parada Potiguar">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://paradapotiguar.com.br/">
+<meta property="og:title" content="Parada Potiguar | O RN tem 167 cidades. A gente quer contar todas.">
+<meta property="og:description" content="Um vídeo para cada cidade do Rio Grande do Norte. Veja quando o ônibus passa na sua e embarque na Linha 167.">
+<meta property="og:image" content="https://paradapotiguar.com.br/assets/compartilhar.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo da Parada Potiguar com capas dos vídeos e a frase: O RN tem 167 cidades. A gente quer contar todas.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Parada Potiguar | O RN tem 167 cidades. A gente quer contar todas.">
+<meta name="twitter:description" content="Um vídeo para cada cidade do Rio Grande do Norte. Veja quando o ônibus passa na sua e embarque na Linha 167.">
+<meta name="twitter:image" content="https://paradapotiguar.com.br/assets/compartilhar.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://paradapotiguar.com.br/#org","name":"Parada Potiguar","url":"https://paradapotiguar.com.br/","logo":"https://paradapotiguar.com.br/assets/icon-512.png","slogan":"Do litoral ao sertão","sameAs":["https://www.instagram.com/paradapotiguar/","https://www.tiktok.com/@paradapotiguar","https://www.youtube.com/@paradapotiguar"],"description":"Projeto que conta em vídeo a história das 167 cidades do Rio Grande do Norte."},{"@type":"WebSite","@id":"https://paradapotiguar.com.br/#site","name":"Parada Potiguar","url":"https://paradapotiguar.com.br/","inLanguage":"pt-BR","publisher":{"@id":"https://paradapotiguar.com.br/#org"}}]}</script>
 <meta name="theme-color" content="#13294B">
 <style>
 /* Parada Potiguar v6: base azul-marinho (como o mapa da v4), capas reais dos Reels, objetos de rodoviária.
@@ -1037,13 +1054,6 @@ a.ig{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;tex
       <g class="bus-anda"><g transform="translate(0 124) scale(.62)"><path d="M12 4h220a11 11 0 0 1 11 11v57a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V24Q2 4 12 4z" fill="#FFC21A" stroke="#13294B" stroke-width="3"/><rect x="28" y="8" width="124" height="15" fill="#111"/><text x="90" y="19.5" text-anchor="middle" font-family="Mono" font-weight="700" font-size="8.6" fill="#FFB020" letter-spacing=".6">PARADA POTIGUAR</text><path d="M5 26q1-16 13-16h6v34H5z" fill="#13294B"/><g fill="#13294B"><rect x="28" y="27" width="20" height="45"/><rect x="54" y="27" width="34" height="21"/><rect x="92" y="27" width="34" height="21"/><rect x="130" y="27" width="34" height="21"/><rect x="168" y="27" width="34" height="21"/><rect x="206" y="27" width="31" height="21"/></g><rect x="3" y="58" width="239" height="7" fill="#E0503A"/><g fill="#13294B"><circle cx="48" cy="76" r="11"/><circle cx="198" cy="76" r="11"/></g><g fill="#B8BEC6"><circle cx="48" cy="76" r="4.5"/><circle cx="198" cy="76" r="4.5"/></g></g></g>
     </svg>
   </div>
-  <div class="estante">
-    <div class="wrap">
-      <div class="cab"><h3>Todos os <b>vídeos</b></h3><p>Toque numa capa para assistir no Instagram, TikTok ou YouTube.</p></div>
-      <div class="capas" id="capas"></div>
-      <button type="button" class="bt vazio cheio vermais" id="verMais">Ver todos os vídeos</button>
-    </div>
-  </div>
 </section>
 
 <!-- ===== MAPA ===== -->
@@ -1347,6 +1357,15 @@ a.ig{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;tex
       </form>
     </div>
     </div></details>
+  </div>
+</section>
+
+<!-- ===== VÍDEOS ===== -->
+<section class="estante" id="videos" aria-label="Todos os vídeos">
+  <div class="wrap">
+    <div class="cab"><h3>Todos os <b>vídeos</b></h3><p>Toque numa capa para assistir no Instagram, TikTok ou YouTube.</p></div>
+    <div class="capas" id="capas"></div>
+    <button type="button" class="bt vazio cheio vermais" id="verMais">Ver todos os vídeos</button>
   </div>
 </section>
 
