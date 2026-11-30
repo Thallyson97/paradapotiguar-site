@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Lan3HeKEJgTll/PGBAnd8P7k5JGhrOFWWFJoo5L9VOM=' 'sha256-4/qr4r0NMPhz2MJDOU+Wteh/gJcKFIPXaihdXxqP5Cc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; font-src 'self'; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Lan3HeKEJgTll/PGBAnd8P7k5JGhrOFWWFJoo5L9VOM=' 'sha256-LVnjndd2WNRQTgNIm7TXkReAHWY9/1BR3UKdQjVv9lw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; font-src 'self'; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -543,6 +543,8 @@ p{margin:0}
 .confirma .ok-sol h3{font-size:30px}
 .pass-quando{margin-top:12px;font-size:15.5px;line-height:1.4;background:#FBF3E2;border-radius:12px;padding:10px 12px}
 .dica{display:block;font:500 12.5px Mono;color:#6b7891;margin-top:6px}
+.dica-linha{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.conta-nome{flex:none;font-variant-numeric:tabular-nums}.conta-nome.cheio{color:#C63F2B;font-weight:700}
 .lb.opc{display:block;font:700 15px Bric;margin:8px 0 10px}
 /* ===== solicite (seção clara) ===== */
 .sol-grid{display:grid;gap:30px;margin-top:28px}
@@ -1405,8 +1407,8 @@ a.ig{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;tex
           <h3><i>2</i>Como você vai aparecer no ônibus?</h3>
           <div class="campo">
             <label for="cNome">Seu nome na lista de passageiros</label>
-            <input id="cNome" maxlength="40" placeholder="Ex.: Maria de Caicó">
-            <small class="dica">Pode ser nome e sobrenome ou só o primeiro nome.</small>
+            <input id="cNome" maxlength="24" placeholder="Ex.: Maria de Caicó" aria-describedby="cNomeDica">
+            <div class="dica-linha"><small class="dica" id="cNomeDica">Até 24 letras, para caber no vídeo. Pode ser nome e sobrenome ou só o primeiro.</small><small class="dica conta-nome" id="cNomeConta" aria-hidden="true">0/24</small></div>
           </div>
           <div class="campo">
             <label for="cInsta">Seu @ do Instagram <em>(se quiser)</em></label>
@@ -1726,7 +1728,7 @@ a.ig{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;tex
    <section data-passo="nome" hidden>
     <h2 tabindex="-1">Como você quer <b>aparecer</b>?</h2>
     <p class="ct-sub">Se a sua história entrar no vídeo, o seu nome vai junto. Pode ser apelido ou o seu @ do Instagram.</p>
-    <div class="campo"><label for="ctNome">Seu nome <em id="ctNomeEm">(se quiser)</em></label><input id="ctNome" maxlength="80" autocomplete="nickname" enterkeyhint="send" placeholder="Ex.: Dona Socorro"></div>
+    <div class="campo"><label for="ctNome">Seu nome <em id="ctNomeEm">(se quiser)</em></label><input id="ctNome" maxlength="30" autocomplete="nickname" enterkeyhint="send" placeholder="Ex.: Dona Socorro"></div>
     <div class="ct-resumo" id="ctResumo"></div>
     <p class="ct-nota">Não precisa mandar telefone nem endereço. Só aparece no site o que a gente aprovar. <button type="button" class="linkpriv" data-priv>Como cuidamos dos seus dados</button></p>
     <input class="hp" type="text" id="ctSite" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -2986,13 +2988,16 @@ $("#copiar").addEventListener("click", async e => {
 const confirma = $("#confirma"), canhoto = $("#canhoto");
 let pagando = null, espera = 0;
 $("#tema").addEventListener("input", () => { const t=$("#tema").value.trim(); $("#bTema").textContent = t ? (t.length>70 ? t.slice(0,68)+"…" : t) : "-"; });
-$("#cNome").addEventListener("input", () => { $("#bNome").textContent = $("#cNome").value.trim() || "----"; });
+$("#cNome").addEventListener("input", () => { $("#bNome").textContent = $("#cNome").value.trim() || "----";
+  const n = [...$("#cNome").value].length, c = $("#cNomeConta"); c.textContent = `${n}/24`; c.classList.toggle("cheio", n >= 24); });
 const PROIBIDO = /(porra|caralho|buceta|puta|viado|corno|merda|\bcu\b|fdp|vtnc|pqp|bolsonaro|lula|prefeit|vereador|deputad|senador|governad|candidat|\bvote\b)/i;
 confirma.addEventListener("submit", async e => {
   e.preventDefault();
   const erro = $("#erroPass"), nome = $("#cNome").value.trim().replace(/\s+/g," ");
   const falta = !pass.cid ? ["Escolhe a cidade no passo 1.", $("#buscaPass")]
     : nome.length < 2 ? ["Escreve no passo 2 como o seu nome vai aparecer.", $("#cNome")]
+    : [...nome].length > 24 ? ["O nome pode ter até 24 letras, para caber no vídeo.", $("#cNome")]
+    : /(.)\1{3,}/i.test(nome) ? ["Confere o nome: tem letra repetida demais.", $("#cNome")]
     : PROIBIDO.test(nome) ? ["Esse nome não pode entrar no ônibus. Tenta outro.", $("#cNome")]
     : /@/.test(nome) ? ["O nome aparece para todo mundo no site, então o @ não vai aqui. Se quiser, coloque o seu @ no campo do Instagram, que fica só com a gente.", $("#cNome")]
     : ($("#cInsta").value.trim() && !instaOk(limpaInsta($("#cInsta").value))) ? ["Confere o seu @. Só pode ter letras, números, ponto e _ (sem espaço).", $("#cInsta")]
