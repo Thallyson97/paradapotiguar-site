@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gR3/+e8Dte1eLGhL9yJum7rX8TuW07D7CCDC/Uq4oJ4='; style-src 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://static.cloudflareinsights.com/beacon.min.js 'sha256-gR3/+e8Dte1eLGhL9yJum7rX8TuW07D7CCDC/Uq4oJ4='; connect-src https://cloudflareinsights.com; style-src 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
 <title>Parada não encontrada | Parada Potiguar</title>
@@ -217,4 +217,5 @@ inp.addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(
 ul.addEventListener("click", e => { const b = e.target.closest("button[data-i]"); if (b) vai(CID[+b.dataset.i]); });
 $("#surpresa").addEventListener("click", () => vai(CID[Math.floor(Math.random() * CID.length)]));
 })();</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "fdf6d1735fe84b1d8a27eb0d9757e654"}'></script>
 </body></html>

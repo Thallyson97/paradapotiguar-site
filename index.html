@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Lan3HeKEJgTll/PGBAnd8P7k5JGhrOFWWFJoo5L9VOM=' 'sha256-cPBv87EzcjhKihx08Yxz2oK+XeVcPpsKyBRbI8jajLA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; font-src 'self'; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js 'sha256-Lan3HeKEJgTll/PGBAnd8P7k5JGhrOFWWFJoo5L9VOM=' 'sha256-S90Bo88gHuZoFYwU7Vi3VISg6UZb4u/kCC7lnbr6xmY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; font-src 'self'; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co https://cloudflareinsights.com; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -2440,7 +2440,7 @@ function abrePrivacidade(){
   <h3>O que a gente não pede</h3>
   <p>CPF, telefone, e-mail, endereço ou dados do banco. O Pix é feito pelo Mercado Pago, que segue a política de privacidade dele. Como em qualquer Pix, o nome de quem pagou aparece no extrato da Parada Potiguar. Antes de enviar, o site diminui as fotos e apaga os dados escondidos de localização.</p>
   <h3>Onde fica e quem vê</h3>
-  <p>Num banco de dados protegido (Supabase, com servidores no Brasil) e no Mercado Pago. Só o dono da página entra no painel. Ninguém compra nem recebe esses dados. O site não usa cookies de propaganda nem rastreadores. O Desafio 167 (onde você já foi e de onde você é) fica guardado só no seu aparelho. As fotos que você põe no card também não saem dele: o card é montado no próprio celular.</p>
+  <p>Num banco de dados protegido (Supabase, com servidores no Brasil) e no Mercado Pago. Só o dono da página entra no painel. Ninguém compra nem recebe esses dados. O site não usa cookies nem rastreadores de propaganda. Para saber quantas pessoas visitam, ele conta as visitas de forma anônima pelo Cloudflare Web Analytics, que não usa cookies e não identifica ninguém. O Desafio 167 (onde você já foi e de onde você é) fica guardado só no seu aparelho. As fotos que você põe no card também não saem dele: o card é montado no próprio celular.</p>
   <h3>Por quanto tempo</h3>
   <p>Pix que não foi pago some em até 7 dias, junto com a foto, se tiver. Passagens e histórias ficam enquanto a série existir, ou até você pedir para apagar. Se pedir, o nome sai do site e da lista na hora, mas um vídeo que já foi publicado não tem como ser editado.</p>
   <h3>Seus direitos (LGPD)</h3>
@@ -3462,5 +3462,6 @@ document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 })();
 })();
 </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "fdf6d1735fe84b1d8a27eb0d9757e654"}'></script>
 </body>
 </html>
