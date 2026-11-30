@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0sbXbst2aNsBLrOfX814f/x2tnO6Z3Qn90SWg18nAds='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co wss://ikrfrftwfofmucrkbalu.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-1qtjNR5tKAsXENxVHMdWsFvuewoXxQA3T0lRPS2w3MY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co wss://ikrfrftwfofmucrkbalu.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -295,13 +295,17 @@ async function cadastraCodigo(){
   // apaga cadastros que ficaram pela metade (QR lido mas código nunca confirmado)
   const { data: fs } = await sb.auth.mfa.listFactors();
   for (const f of (fs?.all || []).filter(f => f.status !== "verified")) await sb.auth.mfa.unenroll({ factorId: f.id });
-  const { data, error } = await sb.auth.mfa.enroll({ factorType: "totp", friendlyName: "Celular do dono " + new Date().toISOString().slice(0, 16), issuer: "Parada Potiguar" });
+  const hora = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", timeZone: "America/Sao_Paulo" }).replace(":", "h");
+  const NOME_APP = "Parada Potiguar " + hora;
+  const { data, error } = await sb.auth.mfa.enroll({ factorType: "totp", friendlyName: "Celular do dono " + new Date().toISOString().slice(0, 16), issuer: NOME_APP });
+  try { localStorage.setItem("pp-mfa-novo", String(Date.now())); } catch {}
   if (error || !data) { EM_CODIGO = false; main.innerHTML = `<div class="caixa"><h2>Não deu para começar</h2><p>${esc(error ? error.message : "tente de novo")}</p><div class="linha"><button class="bt" data-recarrega>Tentar de novo</button><button class="bt vazio" data-sair>Sair</button></div></div>`; return; }
   main.innerHTML = `<div class="caixa seg2"><span class="passo">Só na primeira vez · 2 minutos</span><h2>Proteja o painel com o seu celular</h2>
     <p>Além do link no e-mail, o painel vai pedir um código de 6 números que aparece num aplicativo do seu celular. Assim, mesmo quem descobrir o seu e-mail não consegue entrar.</p>
     <ol><li>No celular, instale o <b>Google Authenticator</b> (ou o Microsoft Authenticator). É grátis, na Play Store ou na App Store.</li>
     <li>Abra o app, toque no <b>+</b> e em <b>Ler código QR</b>. Aponte a câmera para o quadrado abaixo.</li>
-    <li>Digite aqui o código de 6 números que apareceu no app.</li></ol>
+    <li>Digite aqui o código de 6 números da entrada <b>${esc(NOME_APP)}</b>. Se o app tiver outras "Parada Potiguar" de tentativas antigas, pode apagar: só esta vale.</li></ol>
+    <p class="passo-a">Não recarregue esta página nem abra o painel em outra aba ou aparelho antes de terminar: isso cria um QR novo e este para de valer.</p>
     <img class="qr" id="qr" alt="Código QR para ler com o aplicativo autenticador">
     <details><summary>Está usando o painel no próprio celular?</summary>
       <p>Toque em <a id="abreApp">abrir no aplicativo</a>. Se não abrir, copie a chave abaixo e cole no app, em "Inserir chave de configuração".</p>
@@ -332,8 +336,16 @@ function ligaCodigo(factorId, primeira){
     bt.disabled = true; bt.textContent = "Conferindo...";
     const { error } = await sb.auth.mfa.challengeAndVerify({ factorId, code: cod.value });
     if (error){
+      if (primeira){
+        const { data: fs2 } = await sb.auth.mfa.listFactors();
+        if (!(fs2?.all || []).some(f => f.id === factorId)){
+          erro.innerHTML = 'Este QR não vale mais: o painel foi aberto em outra aba ou aparelho e criou outro. <button type="button" class="bt mini" id="novoQR">Gerar um QR novo aqui</button>';
+          $("#novoQR").onclick = () => { EM_CODIGO = false; cadastraCodigo(); };
+          bt.disabled = false; bt.textContent = "Confirmar e entrar"; cod.value = ""; return;
+        }
+      }
       tentativas++; cod.value = ""; bt.textContent = "Confirmar e entrar";
-      erro.textContent = tentativas >= 3 ? "Código errado de novo. Confira se a hora do celular está no automático e espere o próximo código." : "Código errado ou vencido. Espere o próximo código e tente de novo.";
+      erro.textContent = tentativas >= 3 ? (primeira ? "Código errado de novo. Confira se está usando a entrada certa no app (o nome está no passo 3) e se a hora do celular está no automático." : "Código errado de novo. Confira se a hora do celular está no automático e espere o próximo código.") : "Código errado ou vencido. Espere o próximo código e tente de novo.";
       if (tentativas >= 5){ erro.textContent = "Muitas tentativas. Espere 1 minuto."; setTimeout(() => { bt.disabled = false; tentativas = 0; }, 60e3); } else bt.disabled = false;
       cod.focus(); return;
     }
@@ -588,6 +600,7 @@ async function resumo(){
   $("#sair").onclick = async () => { await sb.auth.signOut(); location.reload(); };
 }
 let INI = null; const iniciaUma = () => INI || (INI = inicia().finally(() => { INI = null; }));
+addEventListener("storage", e => { if (e.key === "pp-mfa-novo" && EM_CODIGO && $("#qr")) { const x = $("#erroCod"); if (x) x.textContent = "Outra aba criou um QR novo, então este parou de valer. Use a outra aba ou recarregue esta."; } });
 sb.auth.onAuthStateChange((ev) => { if (ev === "SIGNED_IN" && !EM_CODIGO && $("#abas").hidden) setTimeout(iniciaUma, 0); if (ev === "SIGNED_OUT" && !$("#abas").hidden) location.replace(location.pathname); });
 iniciaUma();
 </script>
