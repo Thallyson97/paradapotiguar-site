@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Lan3HeKEJgTll/PGBAnd8P7k5JGhrOFWWFJoo5L9VOM=' 'sha256-Z7A5Ki4sMG4TrG49uNAZf0gWGsuf+scyu9pnVaCRnNQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; font-src 'self'; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Lan3HeKEJgTll/PGBAnd8P7k5JGhrOFWWFJoo5L9VOM=' 'sha256-cPBv87EzcjhKihx08Yxz2oK+XeVcPpsKyBRbI8jajLA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; font-src 'self'; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -1232,7 +1232,7 @@ a.ig{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;tex
 
 <header class="top" id="topo">
   <div class="wrap">
-    <a href="#inicio" aria-label="Parada Potiguar, início"><img class="logo" src="assets/logo-escuro.svg" alt="Parada Potiguar, do litoral ao sertão"></a>
+    <a href="/" data-topo aria-label="Parada Potiguar, início"><img class="logo" src="assets/logo-escuro.svg" alt="Parada Potiguar, do litoral ao sertão"></a>
     <nav aria-label="Seções">
       <a href="#partidas">Passagens</a>
       <a href="#cidades">Cidades</a>
@@ -1252,7 +1252,7 @@ a.ig{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;tex
   <div class="mtopo"><img src="assets/logo-escuro.svg" alt="Parada Potiguar"><button class="btn-menu" id="fechaMenu" aria-label="Fechar menu"><svg viewBox="0 0 24 24" fill="none" stroke="#FFF1E8" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="k">Itinerário</div>
   <ol class="itin">
-    <li><a href="#inicio"><i></i><div><b>Início</b><span>do litoral ao sertão</span></div></a></li>
+    <li><a href="/" data-topo><i></i><div><b>Início</b><span>do litoral ao sertão</span></div></a></li>
     <li><a href="#partidas"><i></i><div><b>Próximas partidas</b><span>escolha a parada e compre a passagem</span></div></a></li>
     <li><a href="#linha167"><i></i><div><b>Linha 167</b><span>onde o ônibus está e a próxima parada</span></div></a></li>
     <li><a href="#desafio"><i></i><div><b>Desafio 167</b><span>quantas cidades do RN você já conhece?</span></div></a></li>
@@ -1972,6 +1972,12 @@ const menuOn = on => { menu.classList.toggle("on", on); abre.setAttribute("aria-
 abre.addEventListener("click", () => menuOn(true));
 $("#fechaMenu").addEventListener("click", () => menuOn(false));
 menu.addEventListener("click", e => { if (e.target.closest("a")) menuOn(false); });
+document.querySelectorAll("a[data-topo]").forEach(a => a.addEventListener("click", e => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;   // abrir em outra aba continua funcionando
+  e.preventDefault(); document.documentElement.style.scrollBehavior = "auto"; scrollTo(0, 0);
+  if (location.pathname === "/" && !location.search && !location.hash) { history.scrollRestoration = "manual"; location.reload(); } else location.assign("/");
+}));
+if (history.scrollRestoration === "manual") addEventListener("load", () => setTimeout(() => { history.scrollRestoration = "auto"; }, 0));
 addEventListener("keydown", e => { if (e.key==="Escape"){ menuOn(false); fechaFolha(); fechaModal(); } });
 
 /* ---------- mapa grande ---------- */
