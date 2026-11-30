@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Lan3HeKEJgTll/PGBAnd8P7k5JGhrOFWWFJoo5L9VOM=' 'sha256-CLIeJT62+GglE5ejdFt8yq/NYeZqpzjmHqEJzteL8c8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; font-src 'self'; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Lan3HeKEJgTll/PGBAnd8P7k5JGhrOFWWFJoo5L9VOM=' 'sha256-IRjxZNLddE/ET+7X6we+056bws0QbsRLd44LAIY3hRs='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; font-src 'self'; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -2468,12 +2468,20 @@ function cmTag(x, txt, X, Y, tam = 38, cor = CM_C.verm, ang = -.03){
   x.font = `700 ${tam}px Mono`; const w = x.measureText(txt).width + tam*1.2, h = tam*1.85;
   x.save(); x.translate(X, Y); x.rotate(ang); x.fillStyle = cor; x.fillRect(0, 0, w, h); x.fillStyle = "#fff"; x.fillText(txt, tam*.6, h*.68); x.restore(); return w;
 }
-function cmCasa(x, Y, tam = 30){
-  const t = "SOU DE " + CM.casa.toUpperCase(); x.font = `700 ${tam}px Mono`; const w = x.measureText(t).width + tam*2.6, h = tam*1.85, X = 540 - w/2;
-  x.strokeStyle = CM_C.creme; x.lineWidth = 3; cmRet(x, X, Y, w, h, h/2); x.stroke();
-  const cx = X + tam*1.05, cy = Y + h/2, a = tam*.42; x.fillStyle = CM_C.verm;
-  x.beginPath(); x.moveTo(cx - a, cy); x.lineTo(cx, cy - a); x.lineTo(cx + a, cy); x.lineTo(cx + a*.72, cy); x.lineTo(cx + a*.72, cy + a*.9); x.lineTo(cx - a*.72, cy + a*.9); x.lineTo(cx - a*.72, cy); x.closePath(); x.fill();
-  x.fillStyle = CM_C.creme; x.fillText(t, X + tam*1.85, Y + h*.68); return w;
+function cmCasa(x, Y, tam = 46){
+  // pílula vermelha (mesma cor da cidade no mapa) com casinha branca: "Sou de" fino + cidade em negrito
+  const a = "Sou de ", b = CM.casa; x.font = `300 ${tam}px Bric`; const wa = x.measureText(a).width;
+  x.font = `800 ${tam}px Bric`; let wb = x.measureText(b).width, zb = tam; const ic = tam*1.1, pad = tam*.62, h = tam*1.62;
+  let w = pad + ic + tam*.34 + wa + wb + pad; if (w > 1000) { zb = cmCabe(x, b, 800, tam, 24, 1000 - (w - wb)); wb = x.measureText(b).width; w = pad + ic + tam*.34 + wa + wb + pad; }
+  const X = 540 - w/2, cy = Y + h/2;
+  x.fillStyle = "rgba(5,12,25,.35)"; cmRet(x, X + 6, Y + 8, w, h, h/2); x.fill();
+  x.fillStyle = CM_C.verm; cmRet(x, X, Y, w, h, h/2); x.fill();
+  const cx = X + pad + ic/2, r = ic*.46; x.fillStyle = "#fff";
+  x.beginPath(); x.moveTo(cx - r, cy - r*.05); x.lineTo(cx, cy - r); x.lineTo(cx + r, cy - r*.05); x.lineTo(cx + r*.72, cy - r*.05); x.lineTo(cx + r*.72, cy + r*.85); x.lineTo(cx - r*.72, cy + r*.85); x.lineTo(cx - r*.72, cy - r*.05); x.closePath(); x.fill();
+  x.fillStyle = CM_C.verm; x.fillRect(cx - r*.2, cy + r*.3, r*.4, r*.55);
+  const tx = X + pad + ic + tam*.34, by = Y + h*.69; x.fillStyle = "#fff";
+  x.font = `300 ${tam}px Bric`; x.fillText(a, tx, by); x.font = `800 ${zb}px Bric`; x.fillText(b, tx + wa, by);
+  return w;
 }
 function cmSelo(x, cx, cy, r, ang){
   x.save(); x.translate(cx, cy); x.rotate(ang);
@@ -2513,7 +2521,7 @@ const temTodas = () => { const { k } = porRegiao(); return k.every(v => v > 0); 
 function cmModeloMapa(x){
   const k = meuValido().length;
   try { x.drawImage(imgLogo, 330, 150, 420, 140); } catch {}
-  if (CM.casa) cmCasa(x, 312, 28);
+  if (CM.casa) cmCasa(x, 304, 44);
   x.fillStyle = CM_C.creme; x.font = "300 88px Bric"; x.fillText("Eu já passei por", 90, 462);
   const n = String(k); x.font = "800 290px Bric"; const nw = x.measureText(n).width; x.fillStyle = CM_C.amar; x.fillText(n, 82, 735);
   x.fillStyle = CM_C.creme; x.font = "300 88px Bric"; x.fillText("das 167 cidades", 90, 842); x.fillText("do RN.", 90, 936);
@@ -2545,7 +2553,7 @@ function cmPolaroide(x, f, [cx, cy, pw, ph, ang], num){
 function cmModeloAlbum(x){
   const k = meuValido().length, fs = CM.fotos.length ? CM.fotos : [null];
   try { x.drawImage(imgLogo, 350, 150, 380, 127); } catch {}
-  if (CM.casa) cmCasa(x, 294, 26);
+  if (CM.casa) cmCasa(x, 288, 40);
   x.fillStyle = CM_C.creme; x.font = "300 84px Bric"; x.fillText("Por onde eu", 80, 428); x.fillText("já passei", 80, 521);
   const w1 = x.measureText("já passei ").width; x.font = "800 84px Bric"; const w2 = x.measureText("no RN").width;
   x.fillStyle = CM_C.amar; x.fillRect(80 + w1 - 8, 450, w2 + 26, 96); x.fillStyle = CM_C.n; x.fillText("no RN", 80 + w1 + 5, 521);
