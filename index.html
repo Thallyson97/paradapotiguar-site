@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Lan3HeKEJgTll/PGBAnd8P7k5JGhrOFWWFJoo5L9VOM=' 'sha256-NljTQ9/cMsakcX7k6xLFuGQ7HRmGni3JZJA1RDmAdiY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; font-src 'self'; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Lan3HeKEJgTll/PGBAnd8P7k5JGhrOFWWFJoo5L9VOM=' 'sha256-a2nx0lRaEuzPVLOCInVqVXAPoVQxH1WV80OhuezpwIM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; font-src 'self'; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -2469,20 +2469,36 @@ function cmTag(x, txt, X, Y, tam = 38, cor = CM_C.verm, ang = -.03){
   x.font = `700 ${tam}px Mono`; const w = x.measureText(txt).width + tam*1.2, h = tam*1.85;
   x.save(); x.translate(X, Y); x.rotate(ang); x.fillStyle = cor; x.fillRect(0, 0, w, h); x.fillStyle = "#fff"; x.fillText(txt, tam*.6, h*.68); x.restore(); return w;
 }
-function cmCasa(x, Y, tam = 46){
-  // pílula vermelha (mesma cor da cidade no mapa) com casinha branca: "Sou de" fino + cidade em negrito
+// pílula vermelha "Sou de X" (mesma cor da cidade no mapa) com casinha branca: "Sou de" fino + cidade em negrito.
+// cmCasaMede devolve a largura; cmCasa desenha com o canto esquerdo em X (ou centralizada se X for null).
+function cmCasaMede(x, tam, maxW){
   const a = "Sou de ", b = CM.casa; x.font = `300 ${tam}px Bric`; const wa = x.measureText(a).width;
-  x.font = `800 ${tam}px Bric`; let wb = x.measureText(b).width, zb = tam; const ic = tam*1.1, pad = tam*.62, h = tam*1.62;
-  let w = pad + ic + tam*.34 + wa + wb + pad; if (w > 1000) { zb = cmCabe(x, b, 800, tam, 24, 1000 - (w - wb)); wb = x.measureText(b).width; w = pad + ic + tam*.34 + wa + wb + pad; }
-  const X = 540 - w/2, cy = Y + h/2;
+  x.font = `800 ${tam}px Bric`; let wb = x.measureText(b).width, zb = tam; const ic = tam*1.1, pad = tam*.62, fixo = pad + ic + tam*.34 + wa + pad;
+  if (fixo + wb > maxW) { zb = cmCabe(x, b, 800, tam, 20, maxW - fixo); wb = x.measureText(b).width; }
+  return { w: fixo + wb, h: tam*1.62, wa, zb, ic, pad, cabe: fixo + wb <= maxW + 1 };
+}
+function cmCasa(x, Y, tam = 46, X = null, maxW = 1000){
+  const m = cmCasaMede(x, tam, maxW), { w, h, wa, zb, ic, pad } = m;
+  if (X === null) X = 540 - w/2; const cy = Y + h/2;
   x.fillStyle = "rgba(5,12,25,.35)"; cmRet(x, X + 6, Y + 8, w, h, h/2); x.fill();
   x.fillStyle = CM_C.verm; cmRet(x, X, Y, w, h, h/2); x.fill();
   const cx = X + pad + ic/2, r = ic*.46; x.fillStyle = "#fff";
   x.beginPath(); x.moveTo(cx - r, cy - r*.05); x.lineTo(cx, cy - r); x.lineTo(cx + r, cy - r*.05); x.lineTo(cx + r*.72, cy - r*.05); x.lineTo(cx + r*.72, cy + r*.85); x.lineTo(cx - r*.72, cy + r*.85); x.lineTo(cx - r*.72, cy - r*.05); x.closePath(); x.fill();
   x.fillStyle = CM_C.verm; x.fillRect(cx - r*.2, cy + r*.3, r*.4, r*.55);
   const tx = X + pad + ic + tam*.34, by = Y + h*.69; x.fillStyle = "#fff";
-  x.font = `300 ${tam}px Bric`; x.fillText(a, tx, by); x.font = `800 ${zb}px Bric`; x.fillText(b, tx + wa, by);
+  x.font = `300 ${tam}px Bric`; x.fillText("Sou de ", tx, by); x.font = `800 ${zb}px Bric`; x.fillText(CM.casa, tx + wa, by);
   return w;
+}
+// linha de cima: sem cidade, logo no meio; com cidade, logo à esquerda e "Sou de" à direita, na mesma altura.
+// Fica a partir de y≈165 porque o Instagram põe o nome de quem postou no canto de cima do story.
+function cmTopo(x, lw, lh, Y, tam){
+  if (!CM.casa) { try { x.drawImage(imgLogo, 540 - lw/2, Y, lw, lh); } catch {} return false; }
+  for (const k of [1, .82]) {
+    const w = lw*k, h = lh*k, X0 = 80, X1 = 1000, livre = X1 - (X0 + w + 34), m = cmCasaMede(x, tam, livre);
+    if (m.cabe && m.zb >= tam*.72) { try { x.drawImage(imgLogo, X0, Y + (lh - h)/2, w, h); } catch {} cmCasa(x, Y + lh/2 - m.h/2 + 4, tam, X1 - m.w, livre); return false; }
+  }
+  // nome muito comprido (ex.: São Miguel do Gostoso): logo menor no meio e a pílula logo embaixo
+  const w = lw*.75, h = lh*.75; try { x.drawImage(imgLogo, 540 - w/2, Y, w, h); } catch {} cmCasa(x, Y + h + 10, tam*.85); return true;
 }
 function cmSelo(x, cx, cy, r, ang){
   x.save(); x.translate(cx, cy); x.rotate(ang);
@@ -2521,8 +2537,7 @@ const temTodas = () => { const { k } = porRegiao(); return k.every(v => v > 0); 
 
 function cmModeloMapa(x){
   const k = meuValido().length;
-  try { x.drawImage(imgLogo, 330, 150, 420, 140); } catch {}
-  if (CM.casa) cmCasa(x, 304, 44);
+  cmTopo(x, 420, 140, 165, 42);
   x.fillStyle = CM_C.creme; x.font = "300 88px Bric"; x.fillText("Eu já passei por", 90, 462);
   const n = String(k); x.font = "800 290px Bric"; const nw = x.measureText(n).width; x.fillStyle = CM_C.amar; x.fillText(n, 82, 735);
   x.fillStyle = CM_C.creme; x.font = "300 88px Bric"; x.fillText("das 167 cidades", 90, 842); x.fillText("do RN.", 90, 936);
@@ -2558,8 +2573,7 @@ function cmPolaroide(x, f, [cx, cy, cw, ch, ang], num){
 }
 function cmModeloAlbum(x){
   const k = meuValido().length, fs = CM.fotos.length ? CM.fotos : [null];
-  try { x.drawImage(imgLogo, 350, 140, 380, 127); } catch {}
-  if (CM.casa) cmCasa(x, 280, 38);
+  const casaEmbaixo = cmTopo(x, 380, 127, 165, 40);
   // título numa linha só, para sobrar espaço para as fotos
   const a = "Por onde eu já passei ", b = "no RN"; let z = 70;
   for (; z > 50; z -= 2) { x.font = `300 ${z}px Bric`; const wa = x.measureText(a).width; x.font = `800 ${z}px Bric`; if (wa + x.measureText(b).width + 26 <= 930) break; }
@@ -2572,7 +2586,7 @@ function cmModeloAlbum(x){
   const n = String(k); x.font = "800 150px Bric"; const nw = x.measureText(n).width; x.fillStyle = CM_C.amar; x.fillText(n, 420, 1648);
   x.fillStyle = CM_C.creme; x.font = "300 44px Bric"; x.fillText("das 167 cidades", 440 + nw, 1598); x.fillText("do RN", 440 + nw, 1646);
   cmTag(x, rankDe(k).toUpperCase(), 424, 1668, 22);
-  if (temTodas()) cmSelo(x, 984, 290, 74, .18);
+  if (temTodas()) { if (CM.casa) cmSelo(x, 984, 1606, 62, .16); else cmSelo(x, 960, 236, 74, .18); }
   x.textAlign = "center"; x.font = "500 33px Mono"; const c1 = "Faz o seu em ", c2 = CONFIG.siteURL;
   const w1 = x.measureText(c1).width; x.font = "700 40px Mono"; const w2 = x.measureText(c2).width; const x0 = 540 - (w1 + w2)/2; x.textAlign = "left";
   x.font = "500 33px Mono"; x.fillStyle = CM_C.cinza; x.fillText(c1, x0, 1756); x.font = "700 40px Mono"; x.fillStyle = CM_C.amar; x.fillText(c2, x0 + w1, 1756);
