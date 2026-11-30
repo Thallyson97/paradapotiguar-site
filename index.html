@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Lan3HeKEJgTll/PGBAnd8P7k5JGhrOFWWFJoo5L9VOM=' 'sha256-D59epPzRwOfuwh18So/m+2PCKcoRYFu3lRFBh17DZxM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; font-src 'self'; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Lan3HeKEJgTll/PGBAnd8P7k5JGhrOFWWFJoo5L9VOM=' 'sha256-CLIeJT62+GglE5ejdFt8yq/NYeZqpzjmHqEJzteL8c8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; font-src 'self'; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -430,6 +430,30 @@ p{margin:0}
 .modal img{width:100%;max-height:58vh;object-fit:contain;border-radius:12px}
 .modal p{font:500 12px/1.4 Mono;color:var(--e3);text-align:center}
 .modal .linha2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.modal .montador{width:min(460px,100%);gap:12px;padding:16px;text-align:left}
+.montador h3{font:800 22px/1.15 Bric;color:var(--e);margin:2px 2px 0}
+.mt-modelos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mt-modelos button{min-height:64px;border-radius:16px;border:2px solid rgba(255,241,232,.28);background:transparent;color:var(--e);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:800 17px/1.1 Bric;cursor:pointer}
+.mt-modelos button small{font:500 12.5px/1.2 Mono;opacity:.85}
+.mt-modelos button[aria-checked=true]{background:var(--sol);border-color:var(--sol);color:var(--n)}
+.mt-fotos{display:grid;gap:8px}
+.mt-fotos[hidden]{display:none}
+.mt-lista{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.mt-lista li{display:grid;grid-template-columns:26px 52px 1fr 44px;align-items:center;gap:8px;background:rgba(255,241,232,.07);border-radius:14px;padding:6px}
+.mt-lista .num{width:26px;height:26px;border-radius:50%;background:var(--cam);color:#fff;font:800 14px/26px Bric;text-align:center}
+.mt-lista canvas{width:52px;height:52px;border-radius:9px}
+.mt-lista select,.mt-casa select{min-height:44px;width:100%;min-width:0;border-radius:12px;border:0;padding:0 10px;font:600 15px Bric;background:var(--e);color:var(--n)}
+.mt-lista button{width:44px;height:44px;border-radius:12px;border:0;background:rgba(255,241,232,.12);color:var(--e);font:700 24px/1 Bric;cursor:pointer}
+.mt-add{position:relative;overflow:hidden;cursor:pointer;justify-content:center}
+.mt-add[hidden]{display:none}
+.mt-add input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
+.mt-dica{font:500 12.5px/1.4 Mono!important;color:var(--e2)!important;text-align:left!important;margin:0}
+.mt-casa{display:grid;gap:6px;font:700 13px Mono;color:var(--e2)}
+.mt-prev img{display:block;background:var(--n2)}
+.mt-sai.off{opacity:.4;pointer-events:none}
+.mt-zap{justify-content:center}
+.mt-aviso b{color:var(--sol)}
+.desafio-faixa{margin-top:14px;padding:14px 16px;border-radius:16px;background:var(--sol);color:var(--n);font:600 15.5px/1.4 Bric}
 .modal .priv{background:#fff;color:var(--n);text-align:left;padding:20px 18px 16px;width:min(560px,100%)}
 .priv h2{font:300 26px/1.1 Bric;margin:0}.priv h2 b{font-weight:800}
 .priv h3{font:800 15.5px/1.3 Bric;margin:10px 0 0}
@@ -1350,7 +1374,7 @@ a.ig{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;tex
   <div class="wrap">
     <h2 class="reveal so-meu">Quantas cidades do RN <b>você já conhece?</b></h2>
     <p class="sub reveal so-rota">No mapa, a cor mostra o mês em que o ônibus chega. Toque na sua cidade.<span class="dica-toque"> Use dois dedos para aproximar e ver o nome das cidades.</span><span class="dica-mouse"> Use o + e o − do mapa (ou Ctrl + rolagem) para aproximar e ver o nome das cidades.</span></p>
-    <p class="sub reveal so-meu">Marque no mapa as cidades onde você já esteve (ou busque pelo nome) e gere um card com o seu mapa para postar no story.</p>
+    <p class="sub reveal so-meu">Marque no mapa as cidades onde você já esteve (ou busque pelo nome) e monte um card, com ou sem fotos, para postar no story. Marque o @paradapotiguar que a gente reposta.</p>
     <div class="abas reveal" role="tablist">
       <button role="tab" aria-selected="true" data-modo="rota">Linha 167</button>
       <button role="tab" aria-selected="false" data-modo="meu">Onde eu já fui</button>
@@ -1370,7 +1394,7 @@ a.ig{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;tex
       <input id="buscaMeu" autocomplete="off" placeholder="Marcar cidade pelo nome" aria-label="Marcar cidade pelo nome">
       <ul class="sugs" id="sugsMeu" role="listbox"></ul>
     </div>
-    <div class="acoes-meu so-meu"><button class="bt" id="gerarCard" type="button">Gerar o card do meu mapa</button><button class="bt vazio sem" id="limparMeu" type="button">Limpar</button></div>
+    <div class="acoes-meu so-meu"><button class="bt" id="gerarCard" type="button">Montar meu card para o story</button><button class="bt vazio sem" id="limparMeu" type="button">Limpar</button></div>
   </div>
 </section>
 
@@ -2123,7 +2147,7 @@ function alterna(n, forca){
   const tem = meu.has(n), quer = forca ?? !tem;
   if (quer) meu.add(n); else meu.delete(n);
   PATH[n].classList.toggle("meu", quer); salvaMeu();
-  toast(quer ? `${n} marcada · ${meu.size}/167` : `${n} desmarcada`);
+  toast(quer && typeof DESAFIO !== "undefined" && DESAFIO && meu.size === DESAFIO + 1 ? `Você passou seu amigo! Agora monte o seu card` : quer ? `${n} marcada · ${meu.size}/167` : `${n} desmarcada`);
 }
 
 /* ---------- banco de dados (Supabase) ---------- */
@@ -2393,7 +2417,7 @@ const modal = document.createElement("div"); modal.className = "modal"; modal.se
 function fechaModal(){ modal.classList.remove("on"); }
 /* ---------- privacidade (LGPD) ---------- */
 function abrePrivacidade(){
-  modal.innerHTML = `<div class="caixa priv" tabindex="-1" aria-label="Privacidade e seus dados"><small>ATUALIZADO EM 28/11/2026</small><h2>Privacidade e <b>seus dados</b></h2>
+  modal.innerHTML = `<div class="caixa priv" tabindex="-1" aria-label="Privacidade e seus dados"><small>ATUALIZADO EM 30/11/2026</small><h2>Privacidade e <b>seus dados</b></h2>
   <p>Este site é da Parada Potiguar (@paradapotiguar), de Natal/RN. A gente pede o mínimo e só usa para a série Linha 167.</p>
   <h3>O que fica guardado, e para quê</h3>
   <ul><li><b>Passagem:</b> o nome que você escolhe mostrar (pode ser apelido), a cidade, o boneco, a poltrona e o valor. Serve para pôr você no ônibus do site e na lista de passageiros no fim do vídeo da cidade. Nome, boneco e poltrona ficam públicos. O valor não aparece para ninguém.</li>
@@ -2403,7 +2427,7 @@ function abrePrivacidade(){
   <h3>O que a gente não pede</h3>
   <p>CPF, telefone, e-mail, endereço ou dados do banco. O Pix é feito pelo Mercado Pago, que segue a política de privacidade dele. Como em qualquer Pix, o nome de quem pagou aparece no extrato da Parada Potiguar. Antes de enviar, o site diminui as fotos e apaga os dados escondidos de localização.</p>
   <h3>Onde fica e quem vê</h3>
-  <p>Num banco de dados protegido (Supabase, com servidores no Brasil) e no Mercado Pago. Só o dono da página entra no painel. Ninguém compra nem recebe esses dados. O site não usa cookies de propaganda nem rastreadores. O desafio Meu RN fica guardado só no seu aparelho.</p>
+  <p>Num banco de dados protegido (Supabase, com servidores no Brasil) e no Mercado Pago. Só o dono da página entra no painel. Ninguém compra nem recebe esses dados. O site não usa cookies de propaganda nem rastreadores. O Desafio 167 (onde você já foi e de onde você é) fica guardado só no seu aparelho. As fotos que você põe no card também não saem dele: o card é montado no próprio celular.</p>
   <h3>Por quanto tempo</h3>
   <p>Pix que não foi pago some em até 7 dias, junto com a foto, se tiver. Passagens e histórias ficam enquanto a série existir, ou até você pedir para apagar. Se pedir, o nome sai do site e da lista na hora, mas um vídeo que já foi publicado não tem como ser editado.</p>
   <h3>Seus direitos (LGPD)</h3>
@@ -2414,27 +2438,224 @@ function abrePrivacidade(){
 document.addEventListener("click", e => { if (e.target.closest("[data-priv]")) { e.preventDefault(); abrePrivacidade(); } });
 modal.addEventListener("click", e => { if (e.target===modal || e.target.closest(".fecharModal")) fechaModal(); });
 const imgLogo = new Image(); imgLogo.src = "assets/logo-escuro.svg";
-$("#gerarCard").addEventListener("click", async () => {
-  try { await Promise.all(["300 100px Bric","800 100px Bric","700 40px Mono","500 30px Mono"].map(f=>document.fonts.load(f))); } catch {}
-  if (!imgLogo.complete) await new Promise(r=>{ imgLogo.onload=imgLogo.onerror=r; });
-  const c = document.createElement("canvas"); c.width=1080; c.height=1920; const x = c.getContext("2d");
-  x.fillStyle="#13294B"; x.fillRect(0,0,1080,1920);
-  try { const lw=520; x.drawImage(imgLogo, 280, 120, lw, lw*350/1050); } catch {}
-  x.textAlign="left"; x.fillStyle="#FFF1E8";
-  x.font="300 96px Bric"; x.fillText("Eu já passei por", 90, 470);
-  const n = String(meu.size); x.font="800 330px Bric"; const nw = x.measureText(n).width;
-  x.fillStyle="#FFC845"; x.fillText(n, 95, 760); x.fillStyle="#FFF1E8";
-  x.font="300 96px Bric"; x.fillText("das 167 cidades", 90, 880); x.fillText("do RN.", 90, 980);
-  const rk = rankDe(meu.size).toUpperCase(); x.font="700 40px Mono"; const w = x.measureText(rk).width + 48;
-  x.fillStyle="#E0503A"; x.save(); x.translate(90, 1040); x.rotate(-.03); x.fillRect(0,0,w,74); x.fillStyle="#fff"; x.fillText(rk, 24, 51); x.restore();
-  const s = 900/1020; x.save(); x.translate(90+10*s, 1180+10*s); x.scale(s,s); x.lineJoin="round";
-  GEO.mun.forEach(m => { const p = new Path2D(m.d); x.fillStyle = meu.has(m.n) ? "#2E8FD8" : "#1D3A63"; x.fill(p); x.strokeStyle="#0B1A31"; x.lineWidth=1.6; x.stroke(p); });
-  x.strokeStyle="rgba(255,241,232,.8)"; x.lineWidth=4; x.stroke(new Path2D(GEO.state)); x.restore();
-  x.fillStyle="#0B1A31"; x.fillRect(0,1740,1080,180);
-  x.fillStyle="#C9D3E3"; x.font="500 34px Mono"; x.textAlign="center"; x.fillText("E você? Faz o seu em", 540, 1810);
-  x.fillStyle="#FFC845"; x.font="700 46px Mono"; x.fillText(CONFIG.siteURL, 540, 1870);
-  mostraCard(c, "meu-rn-parada-potiguar.png", `Eu já passei por ${meu.size} das 167 cidades do RN. E você? ${CONFIG.siteURL}`);
-});
+/* ---------- Desafio 167: card do "Onde eu já fui" (30/11/2026) ----------
+   Dois modelos para o story (1080x1920): Mapa (sem fotos) e Álbum (até 4 fotos, cada uma com a cidade).
+   Tudo é montado no aparelho da pessoa: as fotos nunca são enviadas para lugar nenhum. */
+const CM = { mod: "mapa", fotos: [], casa: "", url: "", blob: null, arq: "", vez: 0 };
+try { CM.casa = localStorage.getItem("pp-casa-rn") || ""; } catch {}
+const CM_C = { amar:"#FFC845", n:"#13294B", n2:"#0B1A31", n3:"#1D3A63", creme:"#FFF1E8", verm:"#E0503A", papel:"#FFFBF2", cinza:"#C9D3E3" };
+const NOMES167 = GEO.mun.map(m => m.n).sort((a, b) => a.localeCompare(b, "pt"));
+const CENTRO_CM = Object.fromEntries(GEO.mun.map(m => [m.n, m.c]));
+const meuValido = () => [...meu].filter(n => PATH[n]);
+const porRegiao = () => { const t = [0,0,0,0], k = [0,0,0,0]; GEO.mun.forEach(m => { t[m.r]++; if (meu.has(m.n)) k[m.r]++; }); return { t, k }; };
+const cmRet = (x, X, Y, W, H, r) => { x.beginPath(); x.moveTo(X+r, Y); x.arcTo(X+W, Y, X+W, Y+H, r); x.arcTo(X+W, Y+H, X, Y+H, r); x.arcTo(X, Y+H, X, Y, r); x.arcTo(X, Y, X+W, Y, r); x.closePath(); };
+const cmCabe = (x, t, peso, max, min, larg, fam = "Bric") => { let z = max; for (; z > min; z -= 2) { x.font = `${peso} ${z}px ${fam}`; if (x.measureText(t).width <= larg) break; } x.font = `${peso} ${z}px ${fam}`; return z; };
+
+function cmMapa(x, X, Y, W, pins){
+  const s = W / 980; x.save(); x.translate(X - 10*s, Y - 9*s); x.scale(s, s); x.lineJoin = "round";
+  GEO.mun.forEach(m => { const p = new Path2D(m.d); x.fillStyle = m.n === CM.casa ? CM_C.verm : meu.has(m.n) ? CM_C.amar : CM_C.n3; x.fill(p); x.strokeStyle = CM_C.n2; x.lineWidth = 1.6; x.stroke(p); });
+  x.strokeStyle = "rgba(255,241,232,.85)"; x.lineWidth = 4; x.stroke(new Path2D(GEO.state)); x.restore();
+  const usados = {};
+  (pins || []).forEach((cid, i) => {
+    const c = CENTRO_CM[cid]; if (!c) return; const k = usados[cid] = (usados[cid] || 0) + 1;
+    const px = X + (c[0] - 10)*s + (k - 1)*30, py = Y + (c[1] - 9)*s - 26;
+    x.fillStyle = CM_C.n2; x.beginPath(); x.moveTo(px - 9, py + 14); x.lineTo(px + 9, py + 14); x.lineTo(px, py + 30); x.fill();
+    x.fillStyle = CM_C.verm; x.strokeStyle = "#fff"; x.lineWidth = 4; x.beginPath(); x.arc(px, py, 21, 0, 7); x.fill(); x.stroke();
+    x.fillStyle = "#fff"; x.font = "800 26px Bric"; x.textAlign = "center"; x.fillText(String(i + 1), px, py + 9); x.textAlign = "left";
+  });
+}
+function cmTag(x, txt, X, Y, tam = 38, cor = CM_C.verm, ang = -.03){
+  x.font = `700 ${tam}px Mono`; const w = x.measureText(txt).width + tam*1.2, h = tam*1.85;
+  x.save(); x.translate(X, Y); x.rotate(ang); x.fillStyle = cor; x.fillRect(0, 0, w, h); x.fillStyle = "#fff"; x.fillText(txt, tam*.6, h*.68); x.restore(); return w;
+}
+function cmCasa(x, Y, tam = 30){
+  const t = "SOU DE " + CM.casa.toUpperCase(); x.font = `700 ${tam}px Mono`; const w = x.measureText(t).width + tam*2.6, h = tam*1.85, X = 540 - w/2;
+  x.strokeStyle = CM_C.creme; x.lineWidth = 3; cmRet(x, X, Y, w, h, h/2); x.stroke();
+  const cx = X + tam*1.05, cy = Y + h/2, a = tam*.42; x.fillStyle = CM_C.verm;
+  x.beginPath(); x.moveTo(cx - a, cy); x.lineTo(cx, cy - a); x.lineTo(cx + a, cy); x.lineTo(cx + a*.72, cy); x.lineTo(cx + a*.72, cy + a*.9); x.lineTo(cx - a*.72, cy + a*.9); x.lineTo(cx - a*.72, cy); x.closePath(); x.fill();
+  x.fillStyle = CM_C.creme; x.fillText(t, X + tam*1.85, Y + h*.68); return w;
+}
+function cmSelo(x, cx, cy, r, ang){
+  x.save(); x.translate(cx, cy); x.rotate(ang);
+  x.fillStyle = CM_C.n; x.strokeStyle = CM_C.amar; x.lineWidth = 7; x.beginPath(); x.arc(0, 0, r, 0, 7); x.fill(); x.stroke();
+  x.lineWidth = 3; x.setLineDash([10, 8]); x.beginPath(); x.arc(0, 0, r - 15, 0, 7); x.stroke(); x.setLineDash([]);
+  x.fillStyle = CM_C.amar; x.textAlign = "center";
+  x.font = `700 ${r*.13}px Mono`; x.fillText("SELO", 0, -r*.42);
+  x.font = `800 ${r*.24}px Bric`; x.fillText("do litoral", 0, -r*.08); x.fillText("ao sertão", 0, r*.2);
+  x.font = `700 ${r*.12}px Mono`; x.fillText("4 DE 4 REGIÕES", 0, r*.5);
+  x.restore(); x.textAlign = "left";
+}
+function cmEstrada(x){
+  x.fillStyle = "#18191C"; x.fillRect(0, 1828, 1080, 92); x.fillStyle = CM_C.amar; for (let i = 0; i < 1080; i += 96) x.fillRect(i + 24, 1870, 52, 8);
+  // ônibus de lado, com a frente para a direita (sentido em que anda)
+  x.save(); x.translate(74, 1764); x.lineWidth = 5; x.strokeStyle = CM_C.n2;
+  x.fillStyle = CM_C.amar; cmRet(x, 0, 0, 210, 82, 14); x.fill(); x.stroke();
+  x.fillStyle = CM_C.n2; for (let i = 0; i < 4; i++) x.fillRect(14 + i*38, 14, 30, 26); x.fillRect(178, 14, 22, 40);
+  x.fillStyle = CM_C.creme; x.fillRect(201, 58, 7, 10);
+  [46, 162].forEach(c => { x.fillStyle = CM_C.n2; x.beginPath(); x.arc(c, 84, 19, 0, 7); x.fill(); x.fillStyle = CM_C.cinza; x.beginPath(); x.arc(c, 84, 7, 0, 7); x.fill(); });
+  x.restore();
+}
+function cmChamada(x, Y){
+  x.textAlign = "center"; x.fillStyle = CM_C.cinza; x.font = "500 34px Mono"; x.fillText("Quantas você conhece? Faz o seu em", 540, Y);
+  x.fillStyle = CM_C.amar; x.font = "700 48px Mono"; x.fillText(CONFIG.siteURL, 540, Y + 62); x.textAlign = "left";
+}
+function cmRegioes(x, X, Y, W){
+  const { t, k } = porRegiao();
+  REG.forEach((nome, i) => {
+    const y = Y + i*62; x.font = "700 27px Mono"; x.fillStyle = CM_C.creme; x.fillText(nome.toUpperCase(), X, y);
+    const q = `${k[i]}/${t[i]}`; x.fillStyle = k[i] === t[i] ? CM_C.amar : CM_C.cinza; x.textAlign = "right"; x.fillText(q, X + W, y); x.textAlign = "left";
+    x.fillStyle = "rgba(255,241,232,.16)"; cmRet(x, X, y + 12, W, 14, 7); x.fill();
+    if (k[i]) { x.fillStyle = CM_C.amar; cmRet(x, X, y + 12, Math.max(14, W*k[i]/t[i]), 14, 7); x.fill(); }
+  });
+}
+const temTodas = () => { const { k } = porRegiao(); return k.every(v => v > 0); };
+
+function cmModeloMapa(x){
+  const k = meuValido().length;
+  try { x.drawImage(imgLogo, 330, 150, 420, 140); } catch {}
+  if (CM.casa) cmCasa(x, 312, 28);
+  x.fillStyle = CM_C.creme; x.font = "300 88px Bric"; x.fillText("Eu já passei por", 90, 462);
+  const n = String(k); x.font = "800 290px Bric"; const nw = x.measureText(n).width; x.fillStyle = CM_C.amar; x.fillText(n, 82, 735);
+  x.fillStyle = CM_C.creme; x.font = "300 88px Bric"; x.fillText("das 167 cidades", 90, 842); x.fillText("do RN.", 90, 936);
+  const rx = Math.max(560, 90 + nw + 60); cmRegioes(x, rx, 540, 990 - rx);
+  cmTag(x, rankDe(k).toUpperCase(), 90, 976);
+  cmMapa(x, 90, 1088, 900);
+  if (temTodas()) cmSelo(x, 878, 868, 106, .16);
+  cmChamada(x, 1680); cmEstrada(x);
+}
+
+const LAYOUT = {
+  1: [[540, 955, 640, 540, -.025]],
+  2: [[290, 945, 410, 500, -.045], [790, 985, 410, 500, .04]],
+  3: [[296, 962, 470, 560, -.035], [792, 790, 380, 230, .045], [772, 1142, 380, 230, -.03]],
+  4: [[292, 790, 400, 230, -.04], [790, 800, 400, 230, .035], [298, 1150, 400, 230, .03], [784, 1140, 400, 230, -.035]]
+};
+function cmPolaroide(x, f, [cx, cy, pw, ph, ang], num){
+  const W = pw + 44, H = ph + 22 + 96;
+  x.save(); x.translate(cx, cy); x.rotate(ang); x.translate(-W/2, -H/2);
+  x.fillStyle = "rgba(5,12,25,.42)"; x.fillRect(14, 16, W, H);
+  x.fillStyle = CM_C.papel; x.fillRect(0, 0, W, H);
+  if (f && f.img) { const im = f.img, kk = Math.max(pw/im.width, ph/im.height), sw = pw/kk, sh = ph/kk; x.drawImage(im, (im.width - sw)/2, (im.height - sh)*.4, sw, sh, 22, 22, pw, ph); }
+  else { x.fillStyle = "#E4DCCB"; x.fillRect(22, 22, pw, ph); x.fillStyle = "#8d8366"; x.font = "700 30px Mono"; x.textAlign = "center"; x.fillText("SUA FOTO", 22 + pw/2, 22 + ph/2 + 10); x.textAlign = "left"; }
+  const cid = f ? f.cidade : "Sua cidade"; x.fillStyle = CM_C.n; cmCabe(x, cid, 800, 50, 26, pw - 10); x.fillText(cid, 22, H - 34);
+  x.fillStyle = CM_C.verm; x.strokeStyle = "#fff"; x.lineWidth = 5; x.beginPath(); x.arc(10, 10, 30, 0, 7); x.fill(); x.stroke();
+  x.fillStyle = "#fff"; x.font = "800 34px Bric"; x.textAlign = "center"; x.fillText(String(num), 10, 22); x.textAlign = "left";
+  x.restore();
+}
+function cmModeloAlbum(x){
+  const k = meuValido().length, fs = CM.fotos.length ? CM.fotos : [null];
+  try { x.drawImage(imgLogo, 350, 150, 380, 127); } catch {}
+  if (CM.casa) cmCasa(x, 294, 26);
+  x.fillStyle = CM_C.creme; x.font = "300 84px Bric"; x.fillText("Por onde eu", 80, 428); x.fillText("já passei", 80, 521);
+  const w1 = x.measureText("já passei ").width; x.font = "800 84px Bric"; const w2 = x.measureText("no RN").width;
+  x.fillStyle = CM_C.amar; x.fillRect(80 + w1 - 8, 450, w2 + 26, 96); x.fillStyle = CM_C.n; x.fillText("no RN", 80 + w1 + 5, 521);
+  const L = LAYOUT[fs.length]; fs.forEach((f, i) => cmPolaroide(x, f, L[i], i + 1));
+  cmMapa(x, 60, 1352, 560, CM.fotos.map(f => f.cidade));
+  x.fillStyle = CM_C.amar; x.font = "800 180px Bric"; x.fillText(String(k), 652, 1508);
+  x.fillStyle = CM_C.creme; x.font = "300 44px Bric"; x.fillText("das 167 cidades", 658, 1566); x.fillText("do RN", 658, 1616);
+  cmTag(x, rankDe(k).toUpperCase(), 658, 1640, 24);
+  if (temTodas()) cmSelo(x, 952, 640, 96, .18);
+  x.textAlign = "center"; x.font = "500 33px Mono"; const a = "Faz o seu em ", b = CONFIG.siteURL;
+  const wa = x.measureText(a).width; x.font = "700 40px Mono"; const wb = x.measureText(b).width; const x0 = 540 - (wa + wb)/2; x.textAlign = "left";
+  x.font = "500 33px Mono"; x.fillStyle = CM_C.cinza; x.fillText(a, x0, 1752); x.font = "700 40px Mono"; x.fillStyle = CM_C.amar; x.fillText(b, x0 + wa, 1752);
+  cmEstrada(x);
+}
+async function cmDesenha(){
+  try { await Promise.all(["300 100px Bric","800 100px Bric","700 40px Mono","500 30px Mono"].map(f => document.fonts.load(f))); } catch {}
+  if (!imgLogo.complete) await new Promise(r => { imgLogo.onload = imgLogo.onerror = r; });
+  const c = document.createElement("canvas"); c.width = 1080; c.height = 1920; const x = c.getContext("2d");
+  x.fillStyle = CM_C.n; x.fillRect(0, 0, 1080, 1920);
+  if (CM.mod === "album") cmModeloAlbum(x); else cmModeloMapa(x);
+  return c;
+}
+
+/* ----- montador (janela) ----- */
+const opcoesCid = (sel, vazio) => { const m = NOMES167.filter(n => meu.has(n)), o = NOMES167.filter(n => !meu.has(n)); const op = n => `<option${n === sel ? " selected" : ""}>${esc(n)}</option>`;
+  return (vazio ? `<option value="">${vazio}</option>` : "") + (m.length ? `<optgroup label="Onde você já foi">${m.map(op).join("")}</optgroup>` : "") + `<optgroup label="${m.length ? "Outras cidades" : "Cidades do RN"}">${o.map(op).join("")}</optgroup>`; };
+const copiaArroba = () => { try { navigator.clipboard.writeText("@paradapotiguar").then(() => toast("Copiamos o @paradapotiguar. No story, é só colar."), () => {}); } catch {} };
+function cmLista(){
+  const ul = $("#mtLista"); if (!ul) return;
+  ul.innerHTML = CM.fotos.map((f, i) => `<li><span class="num">${i + 1}</span><canvas width="104" height="104" data-i="${i}" aria-hidden="true"></canvas><select data-i="${i}" aria-label="Cidade da foto ${i + 1}">${opcoesCid(f.cidade)}</select><button type="button" data-tira="${i}" aria-label="Tirar a foto ${i + 1}">×</button></li>`).join("");
+  ul.querySelectorAll("canvas").forEach(cv => { const im = CM.fotos[cv.dataset.i].img, kk = Math.max(104/im.width, 104/im.height), sw = 104/kk, sh = 104/kk; cv.getContext("2d").drawImage(im, (im.width - sw)/2, (im.height - sh)*.4, sw, sh, 0, 0, 104, 104); });
+  const add = $("#mtAdd"); add.hidden = CM.fotos.length >= 4; add.querySelector("span").textContent = CM.fotos.length ? "+ Pôr mais fotos" : "+ Escolher fotos";
+  $("#mtDica").textContent = CM.fotos.length ? `Toque no nome para trocar a cidade de cada foto. Dá para pôr até 4 (${CM.fotos.length}/4).` : "Escolha até 4 fotos da sua galeria. Depois é só dizer de que cidade é cada uma.";
+}
+async function cmAtualiza(){
+  const vez = ++CM.vez; const c = await cmDesenha(); if (vez !== CM.vez) return;
+  const jpg = CM.mod === "album" && CM.fotos.length;
+  c.toBlob(blob => {
+    if (vez !== CM.vez || !blob) return;
+    if (CM.url) URL.revokeObjectURL(CM.url);
+    CM.blob = blob; CM.url = URL.createObjectURL(blob); CM.arq = `desafio167-${CM.mod === "album" ? "album" : "mapa"}.${jpg ? "jpg" : "png"}`;
+    const img = $("#mtImg"); if (img) img.src = CM.url;
+    const bx = $("#mtBaixar"); if (bx) { bx.href = CM.url; bx.download = CM.arq; }
+    const k = meuValido().length, z = $("#mtZap");
+    if (z) z.href = "https://wa.me/?text=" + encodeURIComponent(`Eu já passei por ${k} das 167 cidades do RN. E você, quantas conhece? Faz o teste: https://${CONFIG.siteURL}/?desafio=${k}`);
+    const falta = CM.mod === "album" && !CM.fotos.length;
+    document.querySelectorAll(".mt-sai").forEach(b => b.classList.toggle("off", falta));
+  }, jpg ? "image/jpeg" : "image/png", .9);
+}
+async function cmCarrega(file){
+  const url = URL.createObjectURL(file);
+  try { const im = new Image(); im.src = url; await im.decode(); const kk = Math.min(1, 1400/Math.max(im.naturalWidth, im.naturalHeight));
+    const c = document.createElement("canvas"); c.width = Math.round(im.naturalWidth*kk); c.height = Math.round(im.naturalHeight*kk); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); return c; }
+  finally { URL.revokeObjectURL(url); }
+}
+function abreMontador(){
+  if (!meuValido().length) { toast("Marque no mapa pelo menos uma cidade onde você já esteve"); return; }
+  const podeShare = !!(navigator.canShare && navigator.canShare({ files: [new File([new Blob(["x"], { type: "image/png" })], "t.png", { type: "image/png" })] }));
+  modal.innerHTML = `<div class="caixa montador" tabindex="-1" aria-label="Montar o seu card">
+  <h3>Monte o seu card</h3>
+  <div class="mt-modelos" role="radiogroup" aria-label="Modelo do card">
+    <button type="button" role="radio" data-mod="mapa" aria-checked="${CM.mod === "mapa"}"><b>Mapa</b><small>sem fotos</small></button>
+    <button type="button" role="radio" data-mod="album" aria-checked="${CM.mod === "album"}"><b>Álbum</b><small>com até 4 fotos</small></button>
+  </div>
+  <div class="mt-fotos" ${CM.mod === "album" ? "" : "hidden"}>
+    <ul class="mt-lista" id="mtLista"></ul>
+    <label class="bt vazio sem mt-add" id="mtAdd"><input type="file" id="mtArq" accept="image/*" multiple><span>+ Escolher fotos</span></label>
+    <p class="mt-dica" id="mtDica"></p>
+  </div>
+  <label class="mt-casa">De onde você é? (se quiser)<select id="mtCasa">${opcoesCid(CM.casa, "Não mostrar")}</select></label>
+  <div class="mt-prev"><img id="mtImg" alt="Prévia do seu card"></div>
+  <div class="linha2">${podeShare ? `<button type="button" class="bt sem mt-sai" id="mtShare">Compartilhar</button>` : ""}<a class="bt ${podeShare ? "papel" : ""} sem mt-sai" id="mtBaixar" ${podeShare ? "" : 'style="grid-column:1/-1"'}>Baixar imagem</a></div>
+  <a class="bt vazio sem mt-zap" id="mtZap" target="_blank" rel="noopener">Desafiar amigos no WhatsApp</a>
+  <p class="mt-aviso">Poste no story e marque o <b>@paradapotiguar</b> que a gente reposta. As fotos não saem do seu celular: o card é montado aqui mesmo.</p>
+  <button type="button" class="bt tinta sem fecharModal">Fechar</button></div>`;
+  modal.classList.add("on");
+  const cx = modal.querySelector(".montador"); cx.scrollTop = 0; cx.focus({ preventScroll: true });
+  cmLista(); cmAtualiza();
+  cx.addEventListener("click", e => {
+    const m = e.target.closest("[data-mod]");
+    if (m) { CM.mod = m.dataset.mod; cx.querySelectorAll("[data-mod]").forEach(b => b.setAttribute("aria-checked", b === m)); cx.querySelector(".mt-fotos").hidden = CM.mod !== "album"; cmAtualiza(); return; }
+    const t = e.target.closest("[data-tira]"); if (t) { CM.fotos.splice(+t.dataset.tira, 1); cmLista(); cmAtualiza(); return; }
+    if (e.target.closest("#mtShare")) { if (!CM.blob) return; copiaArroba(); navigator.share({ files: [new File([CM.blob], CM.arq, { type: CM.blob.type })] }).catch(() => {}); return; }
+    if (e.target.closest("#mtBaixar")) copiaArroba();
+  });
+  cx.addEventListener("change", async e => {
+    if (e.target.id === "mtCasa") { CM.casa = e.target.value; try { localStorage.setItem("pp-casa-rn", CM.casa); } catch {} if (CM.casa && !meu.has(CM.casa)) alterna(CM.casa, true); cmLista(); cmAtualiza(); return; }
+    if (e.target.id === "mtArq") {
+      const novos = [...e.target.files].slice(0, 4 - CM.fotos.length); if (e.target.files.length > novos.length) toast("Vão só 4 fotos no card");
+      const livres = meuValido().filter(n => !CM.fotos.some(f => f.cidade === n));
+      for (const f of novos) { try { CM.fotos.push({ img: await cmCarrega(f), cidade: livres.shift() || meuValido()[0] }); } catch { toast("Não deu para abrir uma das fotos"); } }
+      e.target.value = ""; cmLista(); cmAtualiza(); return;
+    }
+    if (e.target.matches("select[data-i]")) { const n = e.target.value; CM.fotos[+e.target.dataset.i].cidade = n; if (!meu.has(n)) alterna(n, true); cmLista(); cmAtualiza(); }
+  });
+}
+$("#gerarCard").addEventListener("click", abreMontador);
+
+/* ----- link de desafio: paradapotiguar.com.br/?desafio=37 ----- */
+const DESAFIO = (() => { const d = parseInt(new URLSearchParams(location.search).get("desafio"), 10); return d >= 1 && d <= 167 ? d : 0; })();
+if (DESAFIO) {
+  const ab = document.querySelector('.abas button[data-modo="meu"]'); if (ab) ab.click();
+  const f = document.createElement("div"); f.className = "desafio-faixa";
+  f.innerHTML = `<b>Te desafiaram!</b> Seu amigo já passou por <b>${DESAFIO}</b> das 167 cidades do RN. Toque no mapa nas cidades onde você já esteve e veja se ganha.`;
+  $(".mapacard").before(f);
+  let mexeu = false; ["wheel","touchstart","keydown"].forEach(ev => addEventListener(ev, () => { mexeu = true; }, { once: true, passive: true }));
+  const vai = () => { if (!mexeu) f.scrollIntoView({ behavior: reduz ? "auto" : "smooth", block: "start" }); };
+  setTimeout(vai, 500); setTimeout(vai, 2200);
+}
+
 function mostraCard(c, arq, texto){
   c.toBlob(blob => {
     const url = URL.createObjectURL(blob), file = new File([blob], arq, {type:"image/png"});
