@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Lan3HeKEJgTll/PGBAnd8P7k5JGhrOFWWFJoo5L9VOM=' 'sha256-IRjxZNLddE/ET+7X6we+056bws0QbsRLd44LAIY3hRs='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; font-src 'self'; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Lan3HeKEJgTll/PGBAnd8P7k5JGhrOFWWFJoo5L9VOM=' 'sha256-NljTQ9/cMsakcX7k6xLFuGQ7HRmGni3JZJA1RDmAdiY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; font-src 'self'; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -2458,10 +2458,10 @@ function cmMapa(x, X, Y, W, pins){
   const usados = {};
   (pins || []).forEach((cid, i) => {
     const c = CENTRO_CM[cid]; if (!c) return; const k = usados[cid] = (usados[cid] || 0) + 1;
-    const px = X + (c[0] - 10)*s + (k - 1)*30, py = Y + (c[1] - 9)*s - 26;
-    x.fillStyle = CM_C.n2; x.beginPath(); x.moveTo(px - 9, py + 14); x.lineTo(px + 9, py + 14); x.lineTo(px, py + 30); x.fill();
-    x.fillStyle = CM_C.verm; x.strokeStyle = "#fff"; x.lineWidth = 4; x.beginPath(); x.arc(px, py, 21, 0, 7); x.fill(); x.stroke();
-    x.fillStyle = "#fff"; x.font = "800 26px Bric"; x.textAlign = "center"; x.fillText(String(i + 1), px, py + 9); x.textAlign = "left";
+    const r = Math.max(13, Math.min(21, W/26)), px = X + (c[0] - 10)*s + (k - 1)*r*1.4, py = Y + (c[1] - 9)*s - r*1.25;
+    x.fillStyle = CM_C.n2; x.beginPath(); x.moveTo(px - r*.43, py + r*.66); x.lineTo(px + r*.43, py + r*.66); x.lineTo(px, py + r*1.42); x.fill();
+    x.fillStyle = CM_C.verm; x.strokeStyle = "#fff"; x.lineWidth = r*.19; x.beginPath(); x.arc(px, py, r, 0, 7); x.fill(); x.stroke();
+    x.fillStyle = "#fff"; x.font = `800 ${Math.round(r*1.24)}px Bric`; x.textAlign = "center"; x.fillText(String(i + 1), px, py + r*.43); x.textAlign = "left";
   });
 }
 function cmTag(x, txt, X, Y, tam = 38, cor = CM_C.verm, ang = -.03){
@@ -2496,7 +2496,7 @@ function cmSelo(x, cx, cy, r, ang){
 function cmEstrada(x){
   x.fillStyle = "#18191C"; x.fillRect(0, 1828, 1080, 92); x.fillStyle = CM_C.amar; for (let i = 0; i < 1080; i += 96) x.fillRect(i + 24, 1870, 52, 8);
   // ônibus de lado, com a frente para a direita (sentido em que anda)
-  x.save(); x.translate(74, 1764); x.lineWidth = 5; x.strokeStyle = CM_C.n2;
+  x.save(); x.translate(74, 1790); x.lineWidth = 5; x.strokeStyle = CM_C.n2;
   x.fillStyle = CM_C.amar; cmRet(x, 0, 0, 210, 82, 14); x.fill(); x.stroke();
   x.fillStyle = CM_C.n2; for (let i = 0; i < 4; i++) x.fillRect(14 + i*38, 14, 30, 26); x.fillRect(178, 14, 22, 40);
   x.fillStyle = CM_C.creme; x.fillRect(201, 58, 7, 10);
@@ -2532,40 +2532,49 @@ function cmModeloMapa(x){
   cmChamada(x, 1680); cmEstrada(x);
 }
 
+// Álbum (v2, 30/11): a polaroide tem o formato da própria foto (em pé ou deitada), nada é cortado.
+// Só foto mais comprida que 3:5 (print de tela) ou mais larga que 4:3 perde um pouco nas pontas.
+// Cada vaga é uma área [centro x, centro y, largura, altura, giro]; a polaroide cabe dentro dela.
 const LAYOUT = {
-  1: [[540, 955, 640, 540, -.025]],
-  2: [[290, 945, 410, 500, -.045], [790, 985, 410, 500, .04]],
-  3: [[296, 962, 470, 560, -.035], [792, 790, 380, 230, .045], [772, 1142, 380, 230, -.03]],
-  4: [[292, 790, 400, 230, -.04], [790, 800, 400, 230, .035], [298, 1150, 400, 230, .03], [784, 1140, 400, 230, -.035]]
+  1: [[540, 985, 760, 1030, -.02]],
+  2: [[290, 950, 490, 960, -.04], [790, 1010, 490, 960, .035]],
+  3: [[300, 985, 560, 1040, -.03], [800, 735, 440, 520, .045], [790, 1245, 440, 520, -.035]],
+  4: [[285, 728, 500, 530, -.035], [795, 740, 500, 530, .03], [290, 1250, 500, 530, .03], [790, 1240, 500, 530, -.03]]
 };
-function cmPolaroide(x, f, [cx, cy, pw, ph, ang], num){
-  const W = pw + 44, H = ph + 22 + 96;
+function cmPolaroide(x, f, [cx, cy, cw, ch, ang], num){
+  const im = f && f.img, a = im ? Math.min(4/3, Math.max(.6, im.width/im.height)) : .75;
+  const mw = cw - 44, mh = ch - 118; let pw = mw, ph = pw/a; if (ph > mh) { ph = mh; pw = ph*a; }
+  pw = Math.round(pw); ph = Math.round(ph); const W = pw + 44, H = ph + 22 + 96;
   x.save(); x.translate(cx, cy); x.rotate(ang); x.translate(-W/2, -H/2);
   x.fillStyle = "rgba(5,12,25,.42)"; x.fillRect(14, 16, W, H);
   x.fillStyle = CM_C.papel; x.fillRect(0, 0, W, H);
-  if (f && f.img) { const im = f.img, kk = Math.max(pw/im.width, ph/im.height), sw = pw/kk, sh = ph/kk; x.drawImage(im, (im.width - sw)/2, (im.height - sh)*.4, sw, sh, 22, 22, pw, ph); }
+  if (im) { const kk = Math.max(pw/im.width, ph/im.height), sw = pw/kk, sh = ph/kk; x.drawImage(im, (im.width - sw)/2, (im.height - sh)*.4, sw, sh, 22, 22, pw, ph); }
   else { x.fillStyle = "#E4DCCB"; x.fillRect(22, 22, pw, ph); x.fillStyle = "#8d8366"; x.font = "700 30px Mono"; x.textAlign = "center"; x.fillText("SUA FOTO", 22 + pw/2, 22 + ph/2 + 10); x.textAlign = "left"; }
-  const cid = f ? f.cidade : "Sua cidade"; x.fillStyle = CM_C.n; cmCabe(x, cid, 800, 50, 26, pw - 10); x.fillText(cid, 22, H - 34);
+  const cid = f ? f.cidade : "Sua cidade"; x.fillStyle = CM_C.n; cmCabe(x, cid, 800, 50, 24, pw - 4); x.fillText(cid, 22, H - 34);
   x.fillStyle = CM_C.verm; x.strokeStyle = "#fff"; x.lineWidth = 5; x.beginPath(); x.arc(10, 10, 30, 0, 7); x.fill(); x.stroke();
   x.fillStyle = "#fff"; x.font = "800 34px Bric"; x.textAlign = "center"; x.fillText(String(num), 10, 22); x.textAlign = "left";
   x.restore();
 }
 function cmModeloAlbum(x){
   const k = meuValido().length, fs = CM.fotos.length ? CM.fotos : [null];
-  try { x.drawImage(imgLogo, 350, 150, 380, 127); } catch {}
-  if (CM.casa) cmCasa(x, 288, 40);
-  x.fillStyle = CM_C.creme; x.font = "300 84px Bric"; x.fillText("Por onde eu", 80, 428); x.fillText("já passei", 80, 521);
-  const w1 = x.measureText("já passei ").width; x.font = "800 84px Bric"; const w2 = x.measureText("no RN").width;
-  x.fillStyle = CM_C.amar; x.fillRect(80 + w1 - 8, 450, w2 + 26, 96); x.fillStyle = CM_C.n; x.fillText("no RN", 80 + w1 + 5, 521);
+  try { x.drawImage(imgLogo, 350, 140, 380, 127); } catch {}
+  if (CM.casa) cmCasa(x, 280, 38);
+  // título numa linha só, para sobrar espaço para as fotos
+  const a = "Por onde eu já passei ", b = "no RN"; let z = 70;
+  for (; z > 50; z -= 2) { x.font = `300 ${z}px Bric`; const wa = x.measureText(a).width; x.font = `800 ${z}px Bric`; if (wa + x.measureText(b).width + 26 <= 930) break; }
+  x.font = `300 ${z}px Bric`; const wa = x.measureText(a).width; x.font = `800 ${z}px Bric`; const wb = x.measureText(b).width; const tx = 540 - (wa + wb + 18)/2;
+  x.fillStyle = CM_C.creme; x.font = `300 ${z}px Bric`; x.fillText(a, tx, 420);
+  x.fillStyle = CM_C.amar; x.fillRect(tx + wa - 8, 420 - z*.86, wb + 26, z*1.14); x.fillStyle = CM_C.n; x.font = `800 ${z}px Bric`; x.fillText(b, tx + wa + 5, 420);
   const L = LAYOUT[fs.length]; fs.forEach((f, i) => cmPolaroide(x, f, L[i], i + 1));
-  cmMapa(x, 60, 1352, 560, CM.fotos.map(f => f.cidade));
-  x.fillStyle = CM_C.amar; x.font = "800 180px Bric"; x.fillText(String(k), 652, 1508);
-  x.fillStyle = CM_C.creme; x.font = "300 44px Bric"; x.fillText("das 167 cidades", 658, 1566); x.fillText("do RN", 658, 1616);
-  cmTag(x, rankDe(k).toUpperCase(), 658, 1640, 24);
-  if (temTodas()) cmSelo(x, 952, 640, 96, .18);
-  x.textAlign = "center"; x.font = "500 33px Mono"; const a = "Faz o seu em ", b = CONFIG.siteURL;
-  const wa = x.measureText(a).width; x.font = "700 40px Mono"; const wb = x.measureText(b).width; const x0 = 540 - (wa + wb)/2; x.textAlign = "left";
-  x.font = "500 33px Mono"; x.fillStyle = CM_C.cinza; x.fillText(a, x0, 1752); x.font = "700 40px Mono"; x.fillStyle = CM_C.amar; x.fillText(b, x0 + wa, 1752);
+  // faixa de baixo: mapinha com os números das fotos + quantas cidades
+  cmMapa(x, 60, 1522, 320, CM.fotos.map(f => f.cidade));
+  const n = String(k); x.font = "800 150px Bric"; const nw = x.measureText(n).width; x.fillStyle = CM_C.amar; x.fillText(n, 420, 1648);
+  x.fillStyle = CM_C.creme; x.font = "300 44px Bric"; x.fillText("das 167 cidades", 440 + nw, 1598); x.fillText("do RN", 440 + nw, 1646);
+  cmTag(x, rankDe(k).toUpperCase(), 424, 1668, 22);
+  if (temTodas()) cmSelo(x, 984, 290, 74, .18);
+  x.textAlign = "center"; x.font = "500 33px Mono"; const c1 = "Faz o seu em ", c2 = CONFIG.siteURL;
+  const w1 = x.measureText(c1).width; x.font = "700 40px Mono"; const w2 = x.measureText(c2).width; const x0 = 540 - (w1 + w2)/2; x.textAlign = "left";
+  x.font = "500 33px Mono"; x.fillStyle = CM_C.cinza; x.fillText(c1, x0, 1756); x.font = "700 40px Mono"; x.fillStyle = CM_C.amar; x.fillText(c2, x0 + w1, 1756);
   cmEstrada(x);
 }
 async function cmDesenha(){
