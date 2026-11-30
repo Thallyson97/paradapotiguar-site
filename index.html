@@ -301,8 +301,8 @@ p{margin:0}
 .bordo .fotos figcaption{font:500 10.5px Mono;color:#7A869A;margin-top:3px}
 .bordo .vazio{font-size:14.5px;color:#4a5872}
 /* ===== seções ===== */
-.sec{padding:68px 0 76px}
-@media(min-width:900px){.sec{padding:104px 0}}
+.sec{padding:52px 0 56px}
+@media(min-width:900px){.sec{padding:80px 0}}
 .fundo2{background:var(--n2)}
 
 /* ===== mapa ===== */
@@ -350,9 +350,10 @@ p{margin:0}
 .odo{display:flex;gap:3px;align-items:flex-end}
 .odo span{width:36px;height:50px;background:#000;color:var(--sol);border-radius:6px;display:grid;place-items:center;font:700 31px/1 Mono;position:relative;box-shadow:inset 0 0 0 1.5px #2b2b2b}
 .odo span:after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(255,255,255,.08)}
-.rank{display:inline-block;align-self:flex-start;margin-top:4px;font:700 11.5px Mono;background:var(--mar);color:#fff;padding:4px 9px;border-radius:999px}
+.rank{display:inline-block;align-self:flex-start;margin-top:6px;font:700 12.5px Mono;background:var(--sol);color:var(--n)!important;padding:5px 11px;border-radius:999px}
 .so-meu,.mapasec[data-modo=meu] .so-rota{display:none!important}
 .mapasec[data-modo=meu] .so-meu{display:block!important}
+.mapasec h2.so-rota,.mapasec h2.so-meu{margin-top:0}
 .mapasec[data-modo=meu] .legenda.so-meu{display:flex!important}
 .mapasec[data-modo=meu] .acoes-meu.so-meu{display:grid!important}
 .mapasec[data-modo=meu] .rank.so-meu{display:inline-block!important}
@@ -857,6 +858,8 @@ form.orc .q{margin:8px 0 22px;color:#3c4d66;font-size:16px}
 .encomenda .dobra>.dentro{padding:18px 14px 6px}
 .partidas.enxuta{padding:8px 0 56px}
 .mapasec.enxuta{padding-top:8px}
+#linha167{padding-bottom:28px}
+@media(min-width:900px){#linha167{padding-bottom:40px}}
 .mapasec.enxuta .mapacard{margin-top:14px}
 @media (max-width:359px){.dois{grid-template-columns:1fr}}
 .hero .leque .balao{background:#C63F2B}
@@ -1375,6 +1378,7 @@ a.ig{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;tex
 
 <section class="sec mapasec linha167 enxuta" id="mapa" data-modo="rota">
   <div class="wrap">
+    <h2 class="reveal so-rota">Quando o ônibus passa <b>na sua cidade?</b></h2>
     <h2 class="reveal so-meu">Quantas cidades do RN <b>você já conhece?</b></h2>
     <p class="sub reveal so-rota">No mapa, a cor mostra o mês em que o ônibus chega. Toque na sua cidade.<span class="dica-toque"> Use dois dedos para aproximar e ver o nome das cidades.</span><span class="dica-mouse"> Use o + e o − do mapa (ou Ctrl + rolagem) para aproximar e ver o nome das cidades.</span></p>
     <p class="sub reveal so-meu">Marque no mapa as cidades onde você já esteve (ou busque pelo nome) e monte um card, com ou sem fotos, para postar no story. Marque o @paradapotiguar que a gente reposta.</p>
