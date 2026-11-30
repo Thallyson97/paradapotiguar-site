@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Lan3HeKEJgTll/PGBAnd8P7k5JGhrOFWWFJoo5L9VOM=' 'sha256-U/y2KkO2RXRDfWaDaSamhW3hj8mk2apbGlSZkOshpZU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; font-src 'self'; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Lan3HeKEJgTll/PGBAnd8P7k5JGhrOFWWFJoo5L9VOM=' 'sha256-4/qr4r0NMPhz2MJDOU+Wteh/gJcKFIPXaihdXxqP5Cc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; font-src 'self'; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -87,7 +87,7 @@ p{margin:0}
 .top nav a{font:600 15px Bric;text-decoration:none;color:var(--e2)}
 .top nav a:hover{color:var(--e)}
 .top .acoes{display:flex;gap:8px;align-items:center}
-.top .apoiar{min-height:42px;padding:0 18px;font-size:15px}
+.top .apoiar{min-height:42px;padding:0 18px;font-size:15px;gap:.28em;justify-content:center}
 .top .apoiar:after{content:none}
 .btn-menu{width:42px;height:42px;border:0;border-radius:50%;background:rgba(255,241,232,.1);cursor:pointer;display:grid;place-items:center;padding:0}
 .btn-menu svg{width:20px;height:20px}
@@ -877,6 +877,9 @@ form.orc .q{margin:8px 0 22px;color:#3c4d66;font-size:16px}
 .ct-temas i svg{width:25px;height:25px}
 .ct-temas b{font:800 18px/1.1 Bric;letter-spacing:-.01em}
 .ct-temas small{font:500 14.5px/1.3 Bric;color:#4a5872}
+.ct-temas .ct-outro{grid-column:1/-1;flex-direction:row;align-items:center;gap:14px;min-height:0;padding:12px 14px}
+.ct-temas .ct-outro i{margin:0}
+.ct-temas .ct-outro span{display:flex;flex-direction:column;gap:3px}
 .ct-so-foto{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border:0;border-radius:16px;background:transparent;color:var(--n);font:700 16.5px Bric;box-shadow:inset 0 0 0 2px rgba(19,41,75,.22);cursor:pointer}
 .ct-so-foto svg{width:22px;height:22px;flex:none}
 .contar .campo{margin-bottom:16px}
@@ -1170,6 +1173,27 @@ a.ig{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;tex
 .v-chama small{display:block;font:500 12.5px/1.35 Bric;color:#6A778C;margin-top:7px;text-align:center}
 .ok-sol .bt.zap{margin-top:8px}
 .acts2 .bt.zap{width:100%}
+
+/* ===== ajustes do lançamento (30/11) ===== */
+#linha167 .painel167 .led,#linha167 .rastreio{display:none}
+#linha167 .painel167{padding:16px}
+#cidades{margin-top:16px;box-shadow:inset 0 0 0 2px var(--sol)}
+#cidades>summary{font-size:17.5px}
+.cid-filtro{margin:4px 0 12px}
+.cid-filtro input{min-height:52px}
+.cid-nada{font:600 15px/1.4 Bric;color:var(--e);margin:8px 2px}
+.horarios.filtrando li{display:none}
+.horarios.filtrando li.acha{display:block}
+.horarios.filtrando .sep,.horarios.filtrando li.corte,.horarios.filtrando .leg-fixo{display:none}
+.horarios.filtrando~#verLinha{display:none}
+@media(min-width:900px){
+  #linha167 .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px;align-items:start}
+  #linha167 .wrap>*{grid-column:1/-1}
+  #linha167 .wrap>.painel167{grid-column:1}
+  #linha167 .wrap>.nobus{grid-column:2;margin-top:26px}
+  #linha167 .wrap>.plat{justify-self:start}
+  #linha167 .prox{grid-template-columns:1fr;align-items:start}
+}
 </style>
 </head>
 <body>
@@ -1179,7 +1203,7 @@ a.ig{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;tex
     <a href="#inicio" aria-label="Parada Potiguar, início"><img class="logo" src="assets/logo-escuro.svg" alt="Parada Potiguar, do litoral ao sertão"></a>
     <nav aria-label="Seções">
       <a href="#partidas">Passagens</a>
-      <a href="#linha167">Horários</a>
+      <a href="#cidades">Cidades</a>
       <a href="#videos">Vídeos</a>
       <a href="#encomenda">Encomendar vídeo</a>
     </nav>
@@ -1197,7 +1221,8 @@ a.ig{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;tex
   <ol class="itin">
     <li><a href="#inicio"><i></i><div><b>Início</b><span>do litoral ao sertão</span></div></a></li>
     <li><a href="#partidas"><i></i><div><b>Próximas partidas</b><span>escolha a parada e compre a passagem</span></div></a></li>
-    <li><a href="#linha167"><i></i><div><b>Linha 167</b><span>onde o ônibus está, mapa e horários</span></div></a></li>
+    <li><a href="#linha167"><i></i><div><b>Linha 167</b><span>onde o ônibus está e a próxima parada</span></div></a></li>
+    <li><a href="#cidades"><i></i><div><b>Cidades</b><span>a página de cada uma das 167, com a data do ônibus</span></div></a></li>
     <li><a href="#passagem"><i></i><div><b>Embarque</b><span>seja passageiro: seu nome no vídeo da sua cidade</span></div></a></li>
     <li><a href="#encomenda"><i></i><div><b>Encomendar vídeo</b><span>para empresa, cidade ou escola</span></div></a></li>
     <li><a href="#duvidas"><i></i><div><b>Dúvidas frequentes</b><span>como funciona a passagem</span></div></a></li>
@@ -1292,7 +1317,7 @@ a.ig{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;tex
   <div class="wrap">
     <div class="plat reveal"><i></i><span>linha 167</span></div>
     <h2 class="reveal">Um ônibus, <b>167 paradas.</b></h2>
-    <p class="sub reveal">Onde o ônibus está, qual é a próxima parada e quem já embarcou nela.</p>
+    <p class="sub reveal">Cada parada vira um vídeo da cidade. Veja quando o ônibus chega na sua.</p>
     <div class="painel167 reveal">
       <div class="led"><canvas id="ledProx" width="640" height="56"></canvas></div>
       <div class="prox">
@@ -1303,14 +1328,16 @@ a.ig{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;tex
       <div class="trilho"><div class="trilho-b"><i id="trilhoFill"></i><span id="trilhoBus"><svg viewBox="0 0 34 22"><rect x="1" y="1" width="32" height="16" rx="3" fill="#FFC21A" stroke="#0B1A31" stroke-width="2"/><rect x="5" y="4" width="7" height="6" fill="#0B1A31"/><rect x="14" y="4" width="7" height="6" fill="#0B1A31"/><path d="M23 4h6a3 3 0 0 1 3 3v4h-9z" fill="#0B1A31"/><rect x="29.4" y="12.6" width="2.6" height="2.2" rx=".6" fill="#FFF1E8"/><circle cx="9" cy="18" r="3" fill="#0B1A31"/><circle cx="25" cy="18" r="3" fill="#0B1A31"/></svg></span></div><p id="trilhoTxt"></p></div>
     </div>
     <div class="nobus reveal" id="nobus"></div>
-    <details class="dobra"><summary><span>Quadro de horários<small>as próximas paradas e as 167 da linha</small></span></summary><div class="dentro">
+    <details class="dobra" id="cidades"><summary><span>Ver a página da sua cidade<small>as 167 cidades e quando o ônibus passa em cada uma</small></span></summary><div class="dentro">
+    <div class="busca cid-filtro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.5-4.5"/></svg><input id="filtroCid" autocomplete="off" placeholder="Digite a sua cidade" aria-label="Procurar cidade na lista"></div>
+    <p class="cid-nada" id="cidNada" hidden>Nenhuma cidade com esse nome. Confira se escreveu certinho.</p>
     <div class="horarios">
       <div class="leg-fixo" id="legFixo"></div>
       <div class="hd"><span>Nº</span><span>Parada</span><span>Quando</span></div>
       <ol id="horarios"></ol>
     </div>
     <button type="button" class="bt vazio cheio" id="verLinha">Ver as 167 paradas</button>
-    <p class="nota167">As paradas dos próximos 7 dias estão confirmadas e não mudam mais. As outras são previsão: a cidade que lotar o ônibus passa na frente, sempre com pelo menos 7 dias de antecedência, e as de depois andam um horário. Se algo mudar, aparece aqui.</p>
+    <p class="nota167">Os próximos 7 dias estão confirmados. O resto é previsão e só muda se uma cidade lotar o ônibus.</p>
     </div></details>
   </div>
 </section>
@@ -1671,6 +1698,7 @@ a.ig{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;tex
      <button type="button" data-tema="comida" aria-pressed="false"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5c6.5 2.6 13.5 2.6 20 0"/><path d="M4.5 6.1 8.5 6.9 6.3 12.5zM10 7.3h4l-2 6zM15.5 6.9l4-.8-1.8 5.6z"/><path d="M5 18.5c1.5-1.6 3.5-1.6 5 0s3.5 1.6 5 0 3.5-1.6 5 0"/></svg></i><b>Comida ou festa</b><small>ou uma tradição de lá</small></button>
      <button type="button" data-tema="causo" aria-pressed="false"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9h8M8 12.5h5"/></svg></i><b>Um causo</b><small>história, lenda ou lembrança</small></button>
      <button type="button" data-tema="apelido" aria-pressed="false"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12.5V4h8.5L21 13.5 12.5 22z"/><circle cx="7.5" cy="8.5" r="1.6"/></svg></i><b>O apelido</b><small>como o povo chama a cidade</small></button>
+     <button type="button" class="ct-outro" data-tema="outro" aria-pressed="false"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.1 6.4 6.4 2.1-6.4 2.1L12 20.5l-2.1-6.4L3.5 12l6.4-2.1z"/></svg></i><span><b>Outra coisa</b><small>uma pessoa, um time, um costume, o que quiser</small></span></button>
     </div>
     <button type="button" class="ct-so-foto" data-tema="foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>Só quero mandar uma foto</button>
    </section>
@@ -2178,7 +2206,7 @@ async function historiasDe(c){
   return l.map(h=>{ const ok = (h.fotos||[]).map((f,i)=>[f,(h.creditos||[])[i]||""]).filter(([f])=>/^[a-z0-9-]+\/[a-z0-9-]+\.jpg$/.test(f));
     return {...h, fotos: ok.map(([f])=>`${DB}/storage/v1/object/public/aprovadas/${f}`), creditos: ok.map(([,c])=>c)}; });
 }
-const ha = iso => { const m = Math.max(0, Math.round((Date.now()-new Date(iso))/60000)); return m<1?"agora mesmo":m<60?`há ${m} min`:m<1440?`há ${Math.round(m/60)} h`:`há ${Math.round(m/1440)} dia${m>=2880?"s":""}`; };
+const ha = iso => { const m = Math.max(0, Math.round((Date.now()-new Date(iso))/60000)); return m<1?"agora mesmo":m<60?`há ${m} min`:m<1440?`há ${Math.round(m/60)} h`:`há ${Math.round(m/1440)} dia${Math.round(m/1440)>1?"s":""}`; };
 
 /* ---------- bonecos dos passageiros ---------- */
 const CHAPEUS = [["cabelo","Cabelo"],["couro","Chapéu de couro"],["palha","Chapéu de palha"],["bone","Boné"],["cacheado","Cacheado"],["coque","Coque"],["lenco","Lenço"]];
@@ -2430,6 +2458,8 @@ const TEMAS = {
            longo:"Conte um pouco sobre ela <em>(se quiser)</em>", lph:"Quando acontece, como é feita, por que é especial...", campo:"comida", vazio:"Escreva o nome da comida, festa ou tradição."},
   apelido:{nome:"Apelido", tit:c=>`Como o povo chama <b>${c}</b>?`, curto:"O apelido da cidade", ph:"Ex.: Terra do...", max:120,
            longo:"Sabe de onde veio esse apelido? <em>(se quiser)</em>", lph:"Se souber, conte aqui.", campo:"apelido", vazio:"Escreva o apelido."},
+  outro:  {nome:"Outra coisa", tit:c=>`O que você quer contar sobre <b>${c}</b>?`, curto:"", longo:"Conte do seu jeito",
+           lph:"Pode ser uma pessoa conhecida de lá, um time, um costume, uma curiosidade... Não precisa escrever bonito.", campo:"historia", vazio:"Escreva o que você quer contar. Pode ser curtinho."},
   causo:  {nome:"Causo", tit:c=>`Qual história o povo de <b>${c}</b> conta?`, curto:"", longo:"Conte do seu jeito",
            lph:"Pode ser um causo, uma lenda ou uma lembrança de antigamente. Não precisa escrever bonito.", campo:"historia", vazio:"Escreva a sua história. Pode ser curtinha."},
 };
@@ -2692,7 +2722,7 @@ async function cartaoBilhete({cidade, nome, papel, visual, pol}){
   const feitas = LINHA.filter(p=>p.v).length;
   const pct = feitas/167*100;
   $("#trilhoFill").style.width = pct+"%"; $("#trilhoBus").style.left = `clamp(17px, ${pct}%, calc(100% - 17px))`;
-  $("#trilhoTxt").innerHTML = feitas ? `<b>${feitas} de 167</b> paradas feitas` : `<b>0 de 167</b> paradas · a linha sai de Natal em ${esc(quando167(LINHA[0]))}`;
+  $("#trilhoTxt").innerHTML = feitas ? `<b>${feitas} de 167</b> paradas feitas` : `<b>0 de 167</b> paradas feitas`;
   if (PROX){
     $("#proxCid").textContent = PROX.c;
     $("#proxQuando").textContent = `parada ${PROX.n} de 167 · ${quando167(PROX)}`;
@@ -2750,7 +2780,11 @@ async function cartaoBilhete({cidade, nome, papel, visual, pol}){
   const cq = new URLSearchParams(location.search).get("c");
   const cn = cq && NOMES.find(x => slugDe(x) === cq);
   // espera o resto da página montar (o cartão da viagem usa funções definidas mais abaixo)
-  if (cn) setTimeout(() => { escolhe167(cn); setTimeout(() => { const r = $("#resp167"); if (r && !r.hidden) r.scrollIntoView({behavior: reduz ? "auto" : "smooth", block:"center"}); }, 300); }, 0);
+  // a ficha da cidade abre quando a contagem do ônibus chega do banco (ou em 2,5 s, se o banco demorar)
+  let fichaLink = cn || "";
+  const abreLink = () => { if (!fichaLink) return; const c = fichaLink; fichaLink = ""; abreFolha(c); };
+  if (cn) setTimeout(() => { escolhe167(cn); setTimeout(abreLink, 2500); }, 0);
+  window.re167 = () => { const r = $("#resp167"); if (sua && r && !r.hidden) escolhe167(sua); abreLink(); };
 })();
 
 
@@ -2816,8 +2850,8 @@ function etapas(){
   try { pass; } catch { return; }
   const est = $("#canhoto").dataset.est, feito = {
     cid: !!pass.cid, nome: !!$("#cNome").value.trim(), pol: !!pass.cid, val: pass.v >= 10, pix: est === "ok" };
-  let achou = false;
-  document.querySelectorAll("#etapas li").forEach(li => { const ok = feito[li.dataset.e]; li.classList.toggle("ok", ok);
+  let achou = false, antes = true;
+  document.querySelectorAll("#etapas li").forEach(li => { const ok = antes = antes && feito[li.dataset.e]; li.classList.toggle("ok", ok);
     const agora = !ok && !achou; if (agora) achou = true; li.classList.toggle("agora", agora); li.toggleAttribute("aria-current", agora); });
 }
 let etapaT = 0; const etapaJa = () => { cancelAnimationFrame(etapaT); etapaT = requestAnimationFrame(etapas); };
@@ -3048,7 +3082,7 @@ function desenhaRanking(){
 }
 $("#atalhos").addEventListener("click", e => { const b=e.target.closest("button"); if (b) escolhePass(b.dataset.n); });
 function atualizaRanking(){ if (!DB) return; RANK = Object.values(DADOS.cont).filter(x=>x.no_mes>0).map(x=>[x.cidade, x.no_mes]); const t=$("#exemploTag"); if (t) t.remove(); desenhaRanking(); }
-carregaContagem().then(atualizaRanking).then(desenhaFura).then(desenhaPartidas).catch(()=>{});
+carregaContagem().then(atualizaRanking).then(desenhaFura).then(desenhaPartidas).then(() => window.re167 && window.re167()).catch(()=>{});
 
 /* ---------- ônibus da próxima parada, ao vivo ---------- */
 async function desenhaNobus(){
@@ -3122,6 +3156,22 @@ $("#compartilhar").addEventListener("click", async () => {
 });
 const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting){ en.target.classList.add("vis"); io.unobserve(en.target); } }), {threshold:.08});
 document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+/* ---------- cidades: lista com busca e link de cada uma (30/11) ---------- */
+(() => {
+  const d = $("#cidades"), f = $("#filtroCid"), h = d && d.querySelector(".horarios"); if (!d || !f || !h) return;
+  const abre = foca => { d.open = true; if (foca) setTimeout(() => f.focus({preventScroll:true}), 350); };
+  document.addEventListener("click", e => { const a = e.target.closest('a[href="#cidades"]'); if (!a) return;
+    e.preventDefault(); abre(true); d.scrollIntoView({behavior: reduz ? "auto" : "smooth", block:"start"}); });
+  d.addEventListener("toggle", () => { if (d.open && matchMedia("(pointer:fine)").matches) f.focus({preventScroll:true}); });
+  if (location.hash === "#cidades") setTimeout(() => { abre(false); d.scrollIntoView({block:"start"}); }, 400);
+  f.addEventListener("input", () => {
+    const q = norm(f.value.trim()); h.classList.toggle("filtrando", !!q); let n = 0;
+    h.querySelectorAll("li").forEach(li => { const b = li.querySelector("button[data-n]"); const ok = !!q && !!b && norm(b.dataset.n).includes(q); li.classList.toggle("acha", ok); if (ok) n++; });
+    $("#cidNada").hidden = !q || n > 0;
+  });
+  f.addEventListener("keydown", e => { if (e.key !== "Enter") return; e.preventDefault(); const b = h.querySelector("li.acha button[data-n]"); if (b) b.click(); });
+})();
 })();
 </script>
 </body>

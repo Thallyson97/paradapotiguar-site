@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gR3/+e8Dte1eLGhL9yJum7rX8TuW07D7CCDC/Uq4oJ4='; style-src 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<title>Parada não encontrada | Parada Potiguar</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Bric;src:url(/assets/BricolageGrotesque-Variable.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Mono;src:url(/assets/PlexMono-700.woff2) format("woff2");font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:#13294B;color:#FFF1E8;font:500 17px/1.45 Bric,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+.top{height:62px;display:flex;align-items:center}
+.top img{height:38px;width:auto;display:block}
+.ledbox{margin-top:14px;background:#0a0a0a;border-radius:14px;padding:8px;box-shadow:0 0 0 3px #FFC21A,0 10px 30px rgba(0,0,0,.35)}
+#led{display:block;width:100%;height:auto;border-radius:8px}
+h1{font:300 clamp(40px,9vw,76px)/.98 Bric;letter-spacing:-.035em;margin:26px 0 10px}
+h1 b{font-weight:800;background:#FFC21A;color:#13294B;padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.sub{max-width:560px;margin:0;color:#D9E2F0;font-size:18px}
+.cena{position:relative;height:210px;margin:22px -20px 0;overflow:hidden}
+.ceu i{position:absolute;width:3px;height:3px;border-radius:50%;background:#FFF1E8;opacity:.5}
+.placa{position:absolute;left:58%;bottom:46px;width:96px;text-align:center}
+.placa .p{background:#1F5FAD;border:3px solid #FFF1E8;border-radius:10px;padding:6px 4px;font:800 13px/1.05 Bric;letter-spacing:.02em;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.placa .p b{display:block;font:700 26px/1 Mono;color:#FFC21A;margin-top:2px}
+.placa .poste{width:6px;height:78px;margin:0 auto;background:#C9D3E0;border-radius:0 0 3px 3px}
+.chao{position:absolute;left:0;right:0;bottom:0;height:48px;background:#0B1A31}
+.chao:before{content:"";position:absolute;left:0;right:0;top:21px;height:5px;background:repeating-linear-gradient(90deg,#FFC21A 0 34px,transparent 34px 64px)}
+.calc{position:absolute;left:0;right:0;bottom:48px;height:8px;background:#C9B48C}
+#bus{position:absolute;left:0;bottom:22px;width:210px;cursor:pointer;border:0;padding:0;background:none;will-change:transform;-webkit-tap-highlight-color:transparent}
+#bus svg{display:block;width:100%;height:auto}
+#bus:focus-visible{outline:3px solid #FFC21A;outline-offset:4px;border-radius:12px}
+.roda{transform-box:view-box}
+#balao{position:absolute;left:70%;top:-36px;background:#C63F2B;color:#fff;font:800 15px Bric;padding:6px 11px;border-radius:12px;white-space:nowrap;opacity:0;transform:translateY(8px) scale(.8);pointer-events:none}
+#balao:after{content:"";position:absolute;left:14px;bottom:-7px;border:7px solid transparent;border-top-color:#C63F2B;border-bottom:0}
+#balao.on{animation:bal 1.1s ease-out}
+@keyframes bal{15%{opacity:1;transform:none}75%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-6px)}}
+.dica{font:700 12px Mono,monospace;letter-spacing:.1em;text-transform:uppercase;color:#FFC21A;margin:10px 0 0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.dica span:last-child{color:#9FB0C9}
+.caixa{margin:22px 0 0;background:#FFF1E8;color:#13294B;border-radius:22px;padding:20px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.caixa h2{font:800 22px/1.15 Bric;margin:0 0 4px;letter-spacing:-.01em}
+.caixa p{margin:0 0 12px;color:#4a5872;font-size:16px}
+.quis{background:#FFC21A;border-radius:16px;padding:14px 16px;margin-bottom:16px;color:#13294B}
+.quis p{margin:0 0 10px;color:#13294B;font-weight:600}
+.busca{position:relative}
+.busca input{width:100%;min-height:58px;border:0;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 2px rgba(19,41,75,.25);padding:0 16px 0 48px;font:600 18px Bric;color:#13294B;outline:0}
+.busca input:focus{box-shadow:inset 0 0 0 2.5px #13294B}
+.busca svg{position:absolute;left:16px;top:18px;width:22px;height:22px;color:#13294B}
+#sugs{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+#sugs button{width:100%;text-align:left;min-height:50px;border:0;border-radius:14px;background:#13294B;color:#FFF1E8;font:700 17px Bric;padding:0 16px;cursor:pointer}
+#sugs button:after{content:"  →";color:#FFC21A}
+#sugs .nada{font-weight:600;color:#C63F2B;padding:6px 4px}
+.bts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.bt{display:flex;align-items:center;justify-content:center;text-align:center;min-height:56px;border:0;border-radius:999px;padding:8px 16px;font:800 16.5px/1.15 Bric;text-decoration:none;cursor:pointer}
+.bt.am{background:#FFC21A;color:#13294B}
+.bt.az{background:#13294B;color:#FFF1E8}
+.bt.cl{background:transparent;color:#13294B;box-shadow:inset 0 0 0 2px rgba(19,41,75,.35)}
+.bt.cheio{grid-column:1/-1}
+#saindo{font:800 18px Bric;color:#2E8F5B;margin:12px 0 0}
+.rodape{margin:26px 0 40px;font-size:14px;color:#9FB0C9;text-align:center}
+@media(max-width:380px){.bts{grid-template-columns:1fr}#bus{width:180px}.placa{left:52%}}
+@media(min-width:760px){.cena{height:250px;margin:26px 0 0;border-radius:22px}#bus{width:260px}.placa{left:62%}}
+@media(prefers-reduced-motion:reduce){#balao.on{animation:none;opacity:1;transform:none}}
+</style>
+</head><body>
+<header class="wrap top"><a href="/" aria-label="Parada Potiguar, início"><img src="/assets/logo-escuro.svg" alt="Parada Potiguar"></a></header>
+<main class="wrap">
+ <div class="ledbox"><canvas id="led" width="904" height="80" role="img" aria-label="Letreiro: parada não encontrada"></canvas></div>
+ <h1>Essa parada <b>não existe.</b></h1>
+ <p class="sub">O motorista rodou o RN inteiro e não achou esse endereço. Mas o ônibus da Linha 167 passa nas 167 cidades. Bora achar a sua?</p>
+ <div class="cena" id="cena">
+  <div class="ceu"><i style="left:8%;top:22px"></i><i style="left:23%;top:58px"></i><i style="left:41%;top:16px"></i><i style="left:66%;top:40px"></i><i style="left:83%;top:20px"></i><i style="left:93%;top:70px"></i></div>
+  <div class="placa" aria-hidden="true"><div class="p">PARADA<b>404</b></div><div class="poste"></div></div>
+  <div class="calc"></div><div class="chao"></div>
+  <button type="button" id="bus" aria-label="Ônibus da Linha 167. Toque para buzinar"><svg viewBox="0 0 250 112" aria-hidden="true">
+ <ellipse cx="125" cy="106" rx="112" ry="5" fill="rgba(0,0,0,.28)"/>
+ <path d="M10 18a12 12 0 0 1 12-12h196c10 0 17 5 21 14l6 16c2 5 3 10 3 15v34a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8z" fill="#FFF1E8" stroke="#0B1A31" stroke-width="4"/>
+ <rect x="20" y="12" width="150" height="16" rx="3" fill="#0B1A31"/>
+ <text id="letr" x="95" y="24.5" text-anchor="middle" font-family="Mono,monospace" font-weight="700" font-size="10" fill="#FFB020" letter-spacing=".8">LINHA 167 · ???</text>
+ <g fill="#BFE0F5" stroke="#0B1A31" stroke-width="3">
+  <rect x="20" y="34" width="27" height="26" rx="3"/><rect x="53" y="34" width="27" height="26" rx="3"/><rect x="86" y="34" width="27" height="26" rx="3"/><rect x="119" y="34" width="27" height="26" rx="3"/>
+  <rect x="160" y="34" width="22" height="52" rx="3"/>
+  <path d="M190 34h28c6 0 10 3 12 8l5 14v4h-45z"/>
+ </g>
+ <line x1="171" y1="36" x2="171" y2="84" stroke="#0B1A31" stroke-width="2.5"/>
+ <g class="gente"><circle cx="33.5" cy="44" r="5" fill="#A0673F"/><path d="M26 60c0-6 3.5-9 7.5-9s7.5 3 7.5 9z" fill="#2E8FD8"/>
+  <circle cx="99.5" cy="44" r="5" fill="#E2B48A"/><path d="M92 60c0-6 3.5-9 7.5-9s7.5 3 7.5 9z" fill="#E4572E"/>
+  <circle cx="132.5" cy="44" r="5" fill="#6B4226"/><path d="M125 60c0-6 3.5-9 7.5-9s7.5 3 7.5 9z" fill="#2E8F5B"/>
+  <circle cx="206" cy="45" r="5.5" fill="#C98B5E"/><path d="M200.5 41a5.5 5.5 0 0 1 11 0z" fill="#FFC21A"/><path d="M198 60c0-6 3.5-9 8-9s8 3 8 9z" fill="#13294B"/></g>
+ <rect x="10" y="66" width="240" height="7" fill="#1F5FAD"/><rect x="10" y="73" width="240" height="4" fill="#FFC21A"/>
+ <rect x="236" y="70" width="10" height="7" rx="2" fill="#FFE27A" stroke="#0B1A31" stroke-width="2"/>
+ <g class="roda" style="transform-origin:58px 92px"><circle cx="58" cy="92" r="14" fill="#0B1A31"/><circle cx="58" cy="92" r="6" fill="#C9D3E0"/><path d="M58 80v6M58 98v6M46 92h6M64 92h6" stroke="#0B1A31" stroke-width="2.5"/></g>
+ <g class="roda" style="transform-origin:200px 92px"><circle cx="200" cy="92" r="14" fill="#0B1A31"/><circle cx="200" cy="92" r="6" fill="#C9D3E0"/><path d="M200 80v6M200 98v6M188 92h6M206 92h6" stroke="#0B1A31" stroke-width="2.5"/></g>
+</svg><span id="balao" aria-hidden="true">BI-BI!</span></button>
+ </div>
+ <p class="dica"><span>Toque no ônibus para buzinar</span><span id="contaBuz" aria-live="polite"></span></p>
+
+ <section class="caixa">
+  <div class="quis" id="quis" hidden><p>Você quis dizer <b id="quisNome"></b>?</p><a class="bt az" id="quisBt" href="/">Ir para a cidade</a></div>
+  <h2>Pra qual cidade você vai?</h2>
+  <p>Digite o nome e o ônibus te leva para a página dela.</p>
+  <div class="busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.5-4.5"/></svg>
+   <input id="q" autocomplete="off" placeholder="Digite a sua cidade" aria-label="Nome da cidade"></div>
+  <ul id="sugs" hidden></ul>
+  <p id="saindo" aria-live="polite" hidden></p>
+  <div class="bts">
+   <button type="button" class="bt am cheio" id="surpresa">Me leva pra uma cidade surpresa</button>
+   <a class="bt az" href="/">Voltar ao início</a>
+   <a class="bt cl" href="/#passagem">Comprar passagem</a>
+  </div>
+ </section>
+ <p class="rodape">Parada Potiguar · do litoral ao sertão</p>
+</main>
+<script>(() => {
+const CID = [["Acari", "acari"], ["Afonso Bezerra", "afonso-bezerra"], ["Água Nova", "agua-nova"], ["Alexandria", "alexandria"], ["Almino Afonso", "almino-afonso"], ["Alto do Rodrigues", "alto-do-rodrigues"], ["Angicos", "angicos"], ["Antônio Martins", "antonio-martins"], ["Apodi", "apodi"], ["Areia Branca", "areia-branca"], ["Arez", "arez"], ["Assú", "assu"], ["Baía Formosa", "baia-formosa"], ["Baraúna", "barauna"], ["Barcelona", "barcelona"], ["Bento Fernandes", "bento-fernandes"], ["Bodó", "bodo"], ["Bom Jesus", "bom-jesus"], ["Brejinho", "brejinho"], ["Caiçara do Norte", "caicara-do-norte"], ["Caiçara do Rio do Vento", "caicara-do-rio-do-vento"], ["Caicó", "caico"], ["Campo Grande", "campo-grande"], ["Campo Redondo", "campo-redondo"], ["Canguaretama", "canguaretama"], ["Caraúbas", "caraubas"], ["Carnaúba dos Dantas", "carnauba-dos-dantas"], ["Carnaubais", "carnaubais"], ["Ceará-Mirim", "ceara-mirim"], ["Cerro Corá", "cerro-cora"], ["Coronel Ezequiel", "coronel-ezequiel"], ["Coronel João Pessoa", "coronel-joao-pessoa"], ["Cruzeta", "cruzeta"], ["Currais Novos", "currais-novos"], ["Doutor Severiano", "doutor-severiano"], ["Encanto", "encanto"], ["Equador", "equador"], ["Espírito Santo", "espirito-santo"], ["Extremoz", "extremoz"], ["Felipe Guerra", "felipe-guerra"], ["Fernando Pedroza", "fernando-pedroza"], ["Florânia", "florania"], ["Francisco Dantas", "francisco-dantas"], ["Frutuoso Gomes", "frutuoso-gomes"], ["Galinhos", "galinhos"], ["Goianinha", "goianinha"], ["Governador Dix-Sept Rosado", "governador-dix-sept-rosado"], ["Grossos", "grossos"], ["Guamaré", "guamare"], ["Ielmo Marinho", "ielmo-marinho"], ["Ipanguaçu", "ipanguacu"], ["Ipueira", "ipueira"], ["Itajá", "itaja"], ["Itaú", "itau"], ["Jaçanã", "jacana"], ["Jandaíra", "jandaira"], ["Janduís", "janduis"], ["Januário Cicco", "januario-cicco"], ["Japi", "japi"], ["Jardim de Angicos", "jardim-de-angicos"], ["Jardim de Piranhas", "jardim-de-piranhas"], ["Jardim do Seridó", "jardim-do-serido"], ["João Câmara", "joao-camara"], ["João Dias", "joao-dias"], ["José da Penha", "jose-da-penha"], ["Jucurutu", "jucurutu"], ["Jundiá", "jundia"], ["Lagoa d'Anta", "lagoa-danta"], ["Lagoa de Pedras", "lagoa-de-pedras"], ["Lagoa de Velhos", "lagoa-de-velhos"], ["Lagoa Nova", "lagoa-nova"], ["Lagoa Salgada", "lagoa-salgada"], ["Lajes", "lajes"], ["Lajes Pintadas", "lajes-pintadas"], ["Lucrécia", "lucrecia"], ["Luís Gomes", "luis-gomes"], ["Macaíba", "macaiba"], ["Macau", "macau"], ["Major Sales", "major-sales"], ["Marcelino Vieira", "marcelino-vieira"], ["Martins", "martins"], ["Maxaranguape", "maxaranguape"], ["Messias Targino", "messias-targino"], ["Montanhas", "montanhas"], ["Monte Alegre", "monte-alegre"], ["Monte das Gameleiras", "monte-das-gameleiras"], ["Mossoró", "mossoro"], ["Natal", "natal"], ["Nísia Floresta", "nisia-floresta"], ["Nova Cruz", "nova-cruz"], ["Olho d'Água do Borges", "olho-dagua-do-borges"], ["Ouro Branco", "ouro-branco"], ["Paraná", "parana"], ["Paraú", "parau"], ["Parazinho", "parazinho"], ["Parelhas", "parelhas"], ["Parnamirim", "parnamirim"], ["Passa e Fica", "passa-e-fica"], ["Passagem", "passagem"], ["Patu", "patu"], ["Pau dos Ferros", "pau-dos-ferros"], ["Pedra Grande", "pedra-grande"], ["Pedra Preta", "pedra-preta"], ["Pedro Avelino", "pedro-avelino"], ["Pedro Velho", "pedro-velho"], ["Pendências", "pendencias"], ["Pilões", "piloes"], ["Poço Branco", "poco-branco"], ["Portalegre", "portalegre"], ["Porto do Mangue", "porto-do-mangue"], ["Pureza", "pureza"], ["Rafael Fernandes", "rafael-fernandes"], ["Rafael Godeiro", "rafael-godeiro"], ["Riacho da Cruz", "riacho-da-cruz"], ["Riacho de Santana", "riacho-de-santana"], ["Riachuelo", "riachuelo"], ["Rio do Fogo", "rio-do-fogo"], ["Rodolfo Fernandes", "rodolfo-fernandes"], ["Ruy Barbosa", "ruy-barbosa"], ["Santa Cruz", "santa-cruz"], ["Santa Maria", "santa-maria"], ["Santana do Matos", "santana-do-matos"], ["Santana do Seridó", "santana-do-serido"], ["Santo Antônio", "santo-antonio"], ["São Bento do Norte", "sao-bento-do-norte"], ["São Bento do Trairí", "sao-bento-do-trairi"], ["São Fernando", "sao-fernando"], ["São Francisco do Oeste", "sao-francisco-do-oeste"], ["São Gonçalo do Amarante", "sao-goncalo-do-amarante"], ["São João do Sabugi", "sao-joao-do-sabugi"], ["São José de Mipibu", "sao-jose-de-mipibu"], ["São José do Campestre", "sao-jose-do-campestre"], ["São José do Seridó", "sao-jose-do-serido"], ["São Miguel", "sao-miguel"], ["São Miguel do Gostoso", "sao-miguel-do-gostoso"], ["São Paulo do Potengi", "sao-paulo-do-potengi"], ["São Pedro", "sao-pedro"], ["São Rafael", "sao-rafael"], ["São Tomé", "sao-tome"], ["São Vicente", "sao-vicente"], ["Senador Elói de Souza", "senador-eloi-de-souza"], ["Senador Georgino Avelino", "senador-georgino-avelino"], ["Serra Caiada", "serra-caiada"], ["Serra de São Bento", "serra-de-sao-bento"], ["Serra do Mel", "serra-do-mel"], ["Serra Negra do Norte", "serra-negra-do-norte"], ["Serrinha", "serrinha"], ["Serrinha dos Pintos", "serrinha-dos-pintos"], ["Severiano Melo", "severiano-melo"], ["Sítio Novo", "sitio-novo"], ["Taboleiro Grande", "taboleiro-grande"], ["Taipu", "taipu"], ["Tangará", "tangara"], ["Tenente Ananias", "tenente-ananias"], ["Tenente Laurentino Cruz", "tenente-laurentino-cruz"], ["Tibau", "tibau"], ["Tibau do Sul", "tibau-do-sul"], ["Timbaúba dos Batistas", "timbauba-dos-batistas"], ["Touros", "touros"], ["Triunfo Potiguar", "triunfo-potiguar"], ["Umarizal", "umarizal"], ["Upanema", "upanema"], ["Várzea", "varzea"], ["Venha-Ver", "venha-ver"], ["Vera Cruz", "vera-cruz"], ["Viçosa", "vicosa"], ["Vila Flor", "vila-flor"]];
+const $ = s => document.querySelector(s);
+const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* letreiro de LED */
+const led = $("#led"), ctx = led.getContext("2d"), W = led.width, H = led.height, PX = 8, LIN = 8;
+// fonte de pontos 5x7 (linha 0 fica para o til do Ã)
+const F = {A:"01110100011000111111100011000110001",P:"11110100011000111110100001000010000",R:"11110100011000111110101001001010001",
+  D:"11100100101000110001100011001011100",N:"10001110011010110011100011000110001",O:"01110100011000110001100011000101110",
+  E:"11111100001000011110100001000011111",C:"01110100011000010000100001000101110",T:"11111001000010000100001000010000100",
+  L:"10000100001000010000100001000011111",I:"01110001000010000100001000010001110",H:"10001100011000111111100011000110001",
+  "1":"00100011000010000100001000010001110","6":"00110010001000011110100011000101110","7":"11111000010001000100010000100001000",
+  "·":"00000000000000000100000000000000000"," ":"00000000000000000000000000000000000"};
+let col = [], xLed = 0;
+function monta(txt){
+  col = [];
+  for (const ch of txt){
+    const k = ch === "Ã" ? "A" : ch, g = F[k] || F[" "];
+    for (let x = 0; x < 5; x++){ const c = [ch === "Ã" && x > 0 && x < 4]; for (let y = 0; y < 7; y++) c.push(g[y*5 + x] === "1"); col.push(c); }
+    col.push(Array(LIN).fill(false));
+  }
+  for (let i = 0; i < 10; i++) col.push(Array(LIN).fill(false));
+}
+function pinta(){
+  ctx.fillStyle = "#0a0a0a"; ctx.fillRect(0, 0, W, H);
+  const cols = Math.floor(W / PX), ox = (W - cols*PX) / 2, oy = (H - LIN*PX) / 2;
+  for (let x = 0; x < cols; x++){ const c = col[(x + xLed) % col.length];
+    for (let y = 0; y < LIN; y++){ const on = c && c[y];
+      ctx.fillStyle = on ? "#FFB020" : "#2a2112"; ctx.beginPath(); ctx.arc(ox + x*PX + PX/2, oy + y*PX + PX/2, on ? 2.9 : 2.1, 0, 7); ctx.fill(); } }
+}
+monta("PARADA NÃO ENCONTRADA · LINHA 167 · "); pinta();
+if (!reduz) setInterval(() => { xLed = (xLed + 1) % col.length; pinta(); }, 70);
+
+/* o ônibus: sempre andando para a direita, de frente; ao sair da tela, volta pela esquerda */
+const bus = $("#bus"), cena = $("#cena"), letr = $("#letr"), bal = $("#balao");
+let x = 0.12, vel = 0.0011, alvo = 0.0011, indo = "", t0 = performance.now();
+function anda(t){
+  const dt = Math.min(48, t - t0); t0 = t; vel += (alvo - vel) * 0.05; x += vel * dt / 16;
+  if (x > 1.01){ if (indo) { location.href = "/" + indo + "/"; return; } x = -0.01; }
+  const largura = cena.clientWidth, bw = bus.clientWidth;
+  bus.style.transform = `translateX(${x * (largura + bw) - bw}px)`;
+  bus.querySelectorAll(".roda").forEach(r => r.style.transform = `rotate(${x * 2400}deg)`);
+  requestAnimationFrame(anda);
+}
+if (reduz) bus.style.transform = "translateX(20px)"; else requestAnimationFrame(anda);
+
+/* buzina */
+let ac = null, buzinas = 0;
+function bibi(){
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    [0, 0.22].forEach(d => { const o = ac.createOscillator(), g = ac.createGain(), o2 = ac.createOscillator();
+      o.type = "square"; o2.type = "square"; o.frequency.value = 392; o2.frequency.value = 494;
+      g.gain.setValueAtTime(0, ac.currentTime + d); g.gain.linearRampToValueAtTime(0.06, ac.currentTime + d + 0.02);
+      g.gain.setValueAtTime(0.06, ac.currentTime + d + 0.15); g.gain.linearRampToValueAtTime(0, ac.currentTime + d + 0.19);
+      o.connect(g); o2.connect(g); g.connect(ac.destination); o.start(ac.currentTime + d); o2.start(ac.currentTime + d); o.stop(ac.currentTime + d + 0.2); o2.stop(ac.currentTime + d + 0.2); });
+  } catch {}
+  buzinas++; bal.textContent = ["BI-BI!", "BI-BIII!", "Ô MOTORISTA!", "TÁ PERDIDO?", "BI-BI!"][buzinas % 5];
+  bal.classList.remove("on"); void bal.offsetWidth; bal.classList.add("on");
+  if (!indo){ alvo = 0.006; setTimeout(() => { if (!indo) alvo = 0.0011; }, 900); }
+  $("#contaBuz").textContent = buzinas === 1 ? "1 buzinada" : `${buzinas} buzinadas`;
+}
+bus.addEventListener("click", bibi);
+bus.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); bibi(); } });
+
+/* leva o ônibus para a cidade: letreiro troca, ele acelera e a página da cidade abre */
+function vai(c){
+  indo = c[1]; letr.textContent = ("LINHA 167 · " + c[0]).toUpperCase(); alvo = 0.012;
+  $("#saindo").textContent = `Partiu ${c[0]}! Segura aí...`; $("#saindo").hidden = false;
+  if (reduz) location.href = "/" + c[1] + "/";
+  else setTimeout(() => { location.href = "/" + c[1] + "/"; }, 2600);
+}
+
+/* "você quis dizer..." a partir do endereço digitado */
+function dist(a, b){ const m = a.length, n = b.length, d = Array.from({length: m+1}, (_, i) => [i]);
+  for (let j = 1; j <= n; j++) d[0][j] = j;
+  for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+  return d[m][n]; }
+const pedaco = norm(decodeURIComponent(location.pathname.split("/").filter(Boolean)[0] || "")).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+if (pedaco.length >= 3){
+  let melhor = null, md = 99;
+  for (const c of CID){ const d = c[1].startsWith(pedaco) ? 0.5 : dist(pedaco, c[1]); if (d < md){ md = d; melhor = c; } }
+  if (melhor && md <= Math.max(2, Math.round(melhor[1].length * 0.3))){
+    $("#quis").hidden = false; const a = $("#quisBt"); a.textContent = `Ir para ${melhor[0]}`; a.href = "/" + melhor[1] + "/";
+    $("#quisNome").textContent = melhor[0];
+  }
+}
+
+/* busca das cidades */
+const inp = $("#q"), ul = $("#sugs");
+function lista(){
+  const q = norm(inp.value.trim()); if (!q){ ul.innerHTML = ""; ul.hidden = true; return; }
+  const r = CID.filter(c => norm(c[0]).includes(q)).sort((a, b) => norm(a[0]).indexOf(q) - norm(b[0]).indexOf(q) || a[0].length - b[0].length).slice(0, 6);
+  ul.innerHTML = r.length ? r.map((c, i) => `<li><button type="button" data-i="${CID.indexOf(c)}">${c[0].replace(/[&<>"]/g, "")}</button></li>`).join("") : `<li class="nada">Essa cidade não está no RN. Confere o nome?</li>`;
+  ul.hidden = false;
+}
+inp.addEventListener("input", lista);
+inp.addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); const b = ul.querySelector("button"); if (b) b.click(); } });
+ul.addEventListener("click", e => { const b = e.target.closest("button[data-i]"); if (b) vai(CID[+b.dataset.i]); });
+$("#surpresa").addEventListener("click", () => vai(CID[Math.floor(Math.random() * CID.length)]));
+})();</script>
+</body></html>
