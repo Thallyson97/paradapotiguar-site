@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Lan3HeKEJgTll/PGBAnd8P7k5JGhrOFWWFJoo5L9VOM=' 'sha256-FXNzX77uxr4u6WWSUZnBoBtFANyN3lR7DVOOM9z5Ym4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; font-src 'self'; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Lan3HeKEJgTll/PGBAnd8P7k5JGhrOFWWFJoo5L9VOM=' 'sha256-ath7pvIitDwbHqYUMMH7Q/iAYAG5ZVJokFm2iKmCYRA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; font-src 'self'; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -543,6 +543,8 @@ p{margin:0}
 .confirma .ok-sol h3{font-size:30px}
 .pass-quando{margin-top:12px;font-size:15.5px;line-height:1.4;background:#FBF3E2;border-radius:12px;padding:10px 12px}
 .dica{display:block;font:500 12.5px Mono;color:#6b7891;margin-top:6px}
+.ok-sol .ir-direct{margin:14px 0 10px}
+.orc-txt{width:100%;margin:0 0 10px;border-radius:12px;padding:10px;font:500 14px/1.4 Bric}
 .dica-linha{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .conta-nome{flex:none;font-variant-numeric:tabular-nums}.conta-nome.cheio{color:#C63F2B;font-weight:700}
 .lb.opc{display:block;font:700 15px Bric;margin:8px 0 10px}
@@ -1369,15 +1371,6 @@ a.ig{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;tex
       <ul class="sugs" id="sugsMeu" role="listbox"></ul>
     </div>
     <div class="acoes-meu so-meu"><button class="bt" id="gerarCard" type="button">Gerar o card do meu mapa</button><button class="bt vazio sem" id="limparMeu" type="button">Limpar</button></div>
-  </div>
-</section>
-
-<!-- ===== NA LINHA ===== -->
-<section class="sec partidas linha167 enxuta" id="linha">
-  <div class="wrap">
-    <details class="dobra"><summary><span>Pedidos de seguidores<small>o que foi pedido nos comentários e em que pé está</small></span></summary><div class="dentro">
-    <div class="quadro" id="quadro"><div class="hd"><span>DESTINO</span><span>SITUAÇÃO</span></div></div>
-    </div></details>
   </div>
 </section>
 
@@ -3124,7 +3117,7 @@ function campainha(){
 }
 
 /* ---------- painel ---------- */
-$("#quadro").insertAdjacentHTML("beforeend", PARTIDAS.map(([d,c,s],k)=>`<div class="row"><div class="flap" style="animation-delay:${k*.06}s"><div class="ledtxt">${esc(d)}</div><div class="cid">${esc(c)}</div></div><span class="st ${ST[s][1]}">${ST[s][0]}</span></div>`).join(""));
+$("#quadro") && $("#quadro").insertAdjacentHTML("beforeend", PARTIDAS.map(([d,c,s],k)=>`<div class="row"><div class="flap" style="animation-delay:${k*.06}s"><div class="ledtxt">${esc(d)}</div><div class="cid">${esc(c)}</div></div><span class="st ${ST[s][1]}">${ST[s][0]}</span></div>`).join(""));
 
 /* ---------- vídeo sob encomenda ---------- */
 const orc = $("#orc");
@@ -3135,8 +3128,18 @@ orc.addEventListener("submit", async e => {
   $("#erroOrc").style.display="none";
   const dados={categoria:"orcamento", nome:g("nome"), org:g("org"), contato:g("contato"), uso:g("uso"), ideia:g("ideia"), prazo:g("prazo"), quando:new Date().toISOString()};
   const b=orc.querySelector(".enviar"); b.disabled=true; b.querySelector("span").textContent="Enviando...";
-  try{ if (CONFIG.pedidosURL) await fetch(CONFIG.pedidosURL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(dados)}); else await new Promise(r=>setTimeout(r,500));
-    orc.classList.add("enviado"); }catch{ toast("Não deu para enviar. Tenta de novo."); }
+  try{ if (CONFIG.pedidosURL){ await fetch(CONFIG.pedidosURL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(dados)}); orc.classList.add("enviado"); }
+    else {
+      const txt = ["Oi! Vim pelo site e quero um orçamento de vídeo.", dados.nome && `Nome: ${dados.nome}`, dados.org && `Empresa ou instituição: ${dados.org}`,
+        `Contato: ${dados.contato}`, `Para quê: ${dados.uso}`, `Ideia: ${dados.ideia}`, dados.prazo && `Para quando: ${dados.prazo}`].filter(Boolean).join("\n");
+      let copiou = false; try { await navigator.clipboard.writeText(txt); copiou = true; } catch {}
+      const ok = orc.querySelector(".ok-sol");
+      ok.querySelector("h3").innerHTML = "<b>Falta um passo.</b>";
+      ok.querySelector("p").innerHTML = (copiou ? "Copiamos o seu pedido. " : "") + "Agora mande no Direct do Instagram da Parada Potiguar" + (copiou ? ": é só abrir e colar." : ".");
+      if (!ok.querySelector(".ir-direct")) ok.querySelector("p").insertAdjacentHTML("afterend", '<a class="bt cheio ir-direct" href="https://ig.me/m/paradapotiguar" target="_blank" rel="noopener">Abrir o Direct do @paradapotiguar</a>' + (copiou ? "" : '<textarea class="orc-txt" readonly rows="6"></textarea>'));
+      const ta = ok.querySelector(".orc-txt"); if (ta) ta.value = txt;
+      orc.classList.add("enviado");
+    } }catch{ toast("Não deu para enviar. Tenta de novo."); }
   b.disabled=false; b.querySelector("span").textContent="Pedir orçamento";
 });
 $("#outroOrc").addEventListener("click", () => { orc.reset(); orc.classList.remove("enviado"); });
