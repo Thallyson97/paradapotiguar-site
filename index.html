@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js 'sha256-Lan3HeKEJgTll/PGBAnd8P7k5JGhrOFWWFJoo5L9VOM=' 'sha256-uO+fyXyEOzbOqQ1NkqUDyvs3SyNItECpfujwFYcxOzE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; font-src 'self'; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co https://cloudflareinsights.com; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js 'sha256-Lan3HeKEJgTll/PGBAnd8P7k5JGhrOFWWFJoo5L9VOM=' 'sha256-0cxhSxQL2Z92NBoDCQMYvpoUHxAEDZcFd0FLNsUhYL4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; font-src 'self'; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co https://cloudflareinsights.com; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -519,6 +519,10 @@ p{margin:0}
 .qr svg{width:100%;height:auto}
 .canhoto p{font:500 13px/1.45 Mono;color:#444}
 .copia{margin-top:12px}
+.pixcc-t{margin:14px 0 6px;font:600 14px/1.35 Bric;color:var(--n)}
+.pixcc{padding:9px 11px;border:1.5px dashed #CFC6B3;border-radius:10px;background:#FBF8F1;cursor:copy}
+.pixcc code{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;font:500 12.5px/1.5 Mono,ui-monospace,monospace;color:#2b2b2b;word-break:break-all;overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
+.pixcc:focus-visible{outline:2px solid var(--placa);outline-offset:2px}
 .copia.ok{background:#2A9D78;color:#fff}
 .carimbo{position:absolute;right:16px;top:92px;z-index:2;transform:rotate(-14deg) scale(1.25);opacity:0;font:700 16px/1 Mono;letter-spacing:.08em;color:var(--cam);border:3px double var(--cam);border-radius:4px;padding:7px 10px;pointer-events:none;transition:all .3s cubic-bezier(.3,1.6,.5,1);background:rgba(255,255,255,.7)}
 .carimbo.on{opacity:.95;transform:rotate(-14deg) scale(1)}
@@ -1579,8 +1583,10 @@ a.ig{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;tex
             <div class="pagar" id="pagar">
               <div class="qrl">
                 <div class="qr" id="qr" role="img" aria-label="QR code do Pix"></div>
-                <p>Abra o app do banco e aponte a câmera. Ou copie o código:</p>
+                <p>Abra o app do banco e aponte a câmera para o QR.</p>
               </div>
+              <div class="pixcc-t" id="pixCcT">Pagando por este celular? Use o <b>Pix copia e cola</b>:</div>
+              <div class="pixcc" id="pixBox" tabindex="0" aria-labelledby="pixCcT" title="Toque para copiar"><code id="pixCod"></code></div>
               <button type="button" class="bt cheio copia" id="copiar"><span>Copiar código Pix</span></button>
               <div class="esperando"><i></i><span id="espTxt">Esperando o Pix cair...</span></div>
               <button type="button" class="link-volta" id="voltarPix">Mudar nome, poltrona ou valor</button>
@@ -3301,13 +3307,17 @@ function desenhaQR(txt){
   for (let r=0;r<n;r++) for (let c=0;c<n;c++) if (q.isDark(r,c)) d+=`M${c} ${r}h1v1h-1z`;
   $("#qr").innerHTML = `<svg viewBox="-1 -1 ${n+2} ${n+2}" shape-rendering="crispEdges"><path d="${d}" fill="#111"/></svg>`;
 }
-$("#copiar").addEventListener("click", async e => {
+async function copiaPix(){
   if (!codigo) return;
-  const b = e.currentTarget;
-  try { await navigator.clipboard.writeText(codigo); } catch { const t=document.createElement("textarea"); t.value=codigo; document.body.append(t); t.select(); document.execCommand("copy"); t.remove(); }
+  const b = $("#copiar");
+  try { await navigator.clipboard.writeText(codigo); } catch { const t=document.createElement("textarea"); t.value=codigo; t.readOnly=true; t.style.cssText="position:fixed;top:0;left:0;opacity:0;font-size:16px"; document.body.append(t); t.select(); document.execCommand("copy"); t.remove(); }
   b.classList.add("ok"); b.querySelector("span").textContent = "Copiado! Cole no app do banco"; $("#carimbo").classList.add("on");
   setTimeout(()=>{ b.classList.remove("ok"); b.querySelector("span").textContent = "Copiar código Pix"; }, 3200);
-});
+}
+$("#copiar").addEventListener("click", copiaPix);
+{ const cx = $("#pixBox"), marca = () => { try { getSelection().selectAllChildren($("#pixCod")); } catch {} };
+  cx.addEventListener("click", () => copiaPix().then(marca));
+  cx.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); copiaPix().then(marca); } }); }
 const confirma = $("#confirma"), canhoto = $("#canhoto");
 let pagando = null, espera = 0;
 $("#tema").addEventListener("input", () => { const t=$("#tema").value.trim(); $("#bTema").textContent = t ? (t.length>70 ? t.slice(0,68)+"…" : t) : "-"; });
@@ -3342,7 +3352,7 @@ confirma.addEventListener("submit", async e => {
     if (DB && $("#pUsaFoto").checked && fotoPassageiro && instaOk(limpaInsta($("#cInsta").value)))
       rostoJPEG(fotoPassageiro.file).then(b64 => api(`/functions/v1/cria-pix?foto=${enc(r.id)}`, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({foto:b64, autoriza:true})}))
         .catch(() => toast("A foto não foi enviada agora. No ônibus vai o seu boneco."));
-    codigo = r.qr; desenhaQR(codigo);
+    codigo = r.qr; desenhaQR(codigo); $("#pixCod").textContent = codigo;
     canhoto.dataset.est = "pagando";
     $("#espTxt").textContent = DB ? "Esperando o Pix cair. Pode deixar esta página aberta: quando cair, você aparece no ônibus." : "PRÉVIA: aqui o Pix é de mentira e cai sozinho em alguns segundos.";
     canhoto.scrollIntoView({behavior:"smooth", block:"start"});
@@ -3380,8 +3390,8 @@ async function embarcou(pol){
   carregaContagem().then(atualizaRanking).catch(()=>{}); if (PROX && PROX.c === p.cidade) desenhaNobus();
   canhoto.scrollIntoView({behavior:"smooth", block:"start"});
 }
-$("#voltarPix").addEventListener("click", () => { clearInterval(espera); canhoto.dataset.est = "inicio"; codigo = ""; $("#cNome").focus(); });
-$("#outraSug").addEventListener("click", () => { confirma.classList.remove("enviado"); canhoto.dataset.est = "inicio"; codigo = ""; $("#aceito").checked=false; $("#cNome").value=""; $("#cNome").dispatchEvent(new Event("input")); pass.pol = 0; carregaPol(); $("#cNome").focus(); });
+$("#voltarPix").addEventListener("click", () => { clearInterval(espera); canhoto.dataset.est = "inicio"; codigo = ""; $("#pixCod").textContent = ""; $("#cNome").focus(); });
+$("#outraSug").addEventListener("click", () => { confirma.classList.remove("enviado"); canhoto.dataset.est = "inicio"; codigo = ""; $("#pixCod").textContent = ""; $("#aceito").checked=false; $("#cNome").value=""; $("#cNome").dispatchEvent(new Event("input")); pass.pol = 0; carregaPol(); $("#cNome").focus(); });
 $("#cartaoPass").addEventListener("click", () => cartaoBilhete({cidade:pagando.cidade, nome:pagando.nome, papel:"passageiro", visual:pagando.visual, pol:pass.pol}));
 $("#nomeTxt").textContent = CONFIG.pixNome;
 if (CONFIG.cnpj) $("#cnpjTxt").textContent = "CNPJ " + CONFIG.cnpj;
