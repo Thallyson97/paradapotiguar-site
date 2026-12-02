@@ -1201,6 +1201,20 @@ a.ig{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;tex
 .horarios li.corte span i{font-style:normal;color:#FFB020;font-weight:700}
 .horarios li.corte.longe{display:none}
 .horarios.todas li.corte.longe{display:block}
+.horarios li button{position:relative;width:calc(100% + 24px);margin:0 -12px;padding:11px 12px;border-radius:6px;transition:background-color .15s}
+.horarios li.prox{padding:0}
+.horarios li button .cc{padding-bottom:4px;margin-bottom:-4px}
+.horarios li.prox button{width:100%;margin:0}
+.horarios li button .cc::after{content:"›";display:inline-block;margin-left:9px;font:700 18px/1 Bric;color:#FFC845;opacity:0;transform:translateX(-5px);transition:opacity .15s,transform .15s}
+@media (hover:hover){
+  .horarios li button:hover{background:rgba(255,200,69,.09)}
+  .horarios li.prox button:hover{background:rgba(255,200,69,.08)}
+  .horarios li button:hover .cc{color:#FFD36A;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+  .horarios li.passou button:hover .cc{color:#8ff0bd}
+  .horarios li button:hover .cc::after{opacity:1;transform:none}
+}
+.horarios li button:focus-visible{outline:2px solid #FFC845;outline-offset:-2px;background:rgba(255,200,69,.09)}
+.horarios li button:focus-visible .cc::after{opacity:1;transform:none}
 .v-st{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font:700 10px Mono;letter-spacing:.06em;text-transform:uppercase;font-style:normal;padding:3px 6px;border-radius:5px;white-space:nowrap}
 .v-st.ok{background:#E3F4EA;color:#1F7A4B}
 .v-st.pv{background:#FFF4DA;color:#8A5A00}
