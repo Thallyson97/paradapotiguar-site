@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js 'sha256-Lan3HeKEJgTll/PGBAnd8P7k5JGhrOFWWFJoo5L9VOM=' 'sha256-0cxhSxQL2Z92NBoDCQMYvpoUHxAEDZcFd0FLNsUhYL4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; font-src 'self'; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co https://cloudflareinsights.com; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js 'sha256-Lan3HeKEJgTll/PGBAnd8P7k5JGhrOFWWFJoo5L9VOM=' 'sha256-5fqbPpRpF4zklSOdTiBiTJp/8JoIRSCQG+7qQGoMba0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; font-src 'self'; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co https://cloudflareinsights.com; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -161,8 +161,9 @@ p{margin:0}
 .estante{padding:40px 0 48px;background:var(--asf)}
 .estante .cab h3{font:300 30px/1 Bric;letter-spacing:-.03em}
 .estante .cab p{font-size:15.5px;color:var(--e2);margin-top:8px}
-.capas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px;margin-top:20px}
-@media(min-width:700px){.capas{grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 16px}}
+.capas{--col:3;--gx:10px;display:flex;flex-wrap:wrap;justify-content:center;gap:16px var(--gx);margin-top:20px}
+.capas>.capa{flex:0 0 calc((100% - (var(--col) - 1) * var(--gx)) / var(--col));min-width:0}
+@media(min-width:700px){.capas{--col:5;--gx:16px;row-gap:22px}.capas>.capa.extra:nth-child(-n+10){display:flex}}
 .capa{border:0;padding:0;background:none;cursor:pointer;text-align:left;color:inherit;display:flex;flex-direction:column}
 .capa img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
 .capa:hover img{transform:translateY(-3px)}
@@ -1948,7 +1949,7 @@ $("#leque").insertAdjacentHTML("afterbegin", ["lampiao","sal","natal","santa","c
 setTimeout(()=>$("#leque").classList.add("abre"), 600);
 $("#leque").addEventListener("click", e => { const b=e.target.closest("button[data-v]"); if (b) abreVideo(b.dataset.v); });
 $("#capas").innerHTML = VIDEOS.map((v,k)=>`<button class="capa${k>=6?" extra":""}" type="button" data-v="${v.id}"><img src="assets/capas/${v.id}.jpg" alt="" loading="lazy" width="146" height="260"><b>${esc(v.t)}</b><span>${esc(v.cid[0])}${v.cid.length>1?` +${v.cid.length-1}`:""}</span></button>`).join("");
-if (VIDEOS.length<=6) $("#verMais").remove(); else { $("#verMais").textContent = `Ver os outros ${VIDEOS.length-6} vídeos`; $("#verMais").addEventListener("click", () => $(".estante").classList.add("todas")); }
+if (VIDEOS.length<=6) $("#verMais").remove(); else { $("#verMais").textContent = `Ver todos os ${VIDEOS.length} vídeos`; $("#verMais").addEventListener("click", () => $(".estante").classList.add("todas")); }
 
 /* ---------- letreiro de LED (fonte de pontos 5x7, como nos ônibus) ---------- */
 const F57 = {A:"01110100011000111111100011000110001",B:"11110100011000111110100011000111110",C:"01110100011000010000100001000101110",D:"11110100011000110001100011000111110",E:"11111100001000011110100001000011111",F:"11111100001000011110100001000010000",G:"01110100011000010111100011000101111",H:"10001100011000111111100011000110001",I:"01110001000010000100001000010001110",J:"00111000100001000010000101001001100",K:"10001100101010011000101001001010001",L:"10000100001000010000100001000011111",M:"10001110111010110101100011000110001",N:"10001100011100110101100111000110001",O:"01110100011000110001100011000101110",P:"11110100011000111110100001000010000",Q:"01110100011000110001101011001001101",R:"11110100011000111110101001001010001",S:"01111100001000001110000010000111110",T:"11111001000010000100001000010000100",U:"10001100011000110001100011000101110",V:"10001100011000110001100010101000100",W:"10001100011000110101101011010101010",X:"10001100010101000100010101000110001",Y:"10001100010101000100001000010000100",Z:"11111000010001000100010001000011111",
