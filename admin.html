@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-1qtjNR5tKAsXENxVHMdWsFvuewoXxQA3T0lRPS2w3MY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co wss://ikrfrftwfofmucrkbalu.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-mZFd1F/R6U31GetEiuvp11F4jFaP8xIWiSKkle86D7Q='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co wss://ikrfrftwfofmucrkbalu.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -42,7 +42,9 @@ textarea{min-height:84px;resize:vertical}
 .fotos a{display:block}.fotos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#dde5ef}
 .aviso{font:600 13px/1.4 Mono;background:#FFE7A3;color:var(--n);border-radius:10px;padding:8px 10px;margin:8px 0}
 .pax .acoes{display:flex;flex-direction:column;gap:6px}.pax{display:grid;grid-template-columns:34px 44px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #E6ECF4}
-.pax svg{width:44px;height:44px;border-radius:10px;background:#BFE0F7}
+.pax svg,.pax img.rf{width:44px;height:44px;border-radius:10px;background:#BFE0F7}
+.ult img.rf{width:40px;height:40px;border-radius:10px;background:#BFE0F7}
+.pax img.rf,.ult img.rf{object-fit:cover;display:block}
 .pax .pt{font:700 14px Mono;color:var(--placa)}.pax .nm{font:700 16px Bric;overflow-wrap:anywhere}.pax .nm small{display:block;font:500 12px Mono;color:#6b7890}
 .pax.oculto .nm{text-decoration:line-through;opacity:.5}
 .mini{min-height:36px;padding:0 12px;font-size:13.5px}
@@ -175,6 +177,9 @@ function boneco(v, nome="", x=0, y=0, s=1){
   return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M4.5 36Q5 25.4 18 25.4T31.5 36Z" fill="${cam}"/>${gola}${decote}${longo}<rect x="15.6" y="19.5" width="4.8" height="6.4" rx="1.5" fill="${pele}"/><circle cx="18" cy="15.4" r="7.2" fill="${pele}"/><g fill="#fff"><ellipse cx="15.3" cy="15.6" rx="1.55" ry="1.75"/><ellipse cx="20.7" cy="15.6" rx="1.55" ry="1.75"/></g><g fill="#1d1d1d"><circle cx="15.5" cy="15.9" r=".95"/><circle cx="20.5" cy="15.9" r=".95"/></g>${boca}${traco}${T[c]||cabelo}</g>`;
 }
 const bonecoSVG = (v, nome="", cls="") => `<svg class="${cls}" viewBox="0 0 36 36" aria-hidden="true">${boneco(v,nome)}</svg>`;
+const FOTO_OK = /^https:\/\/[a-z0-9]+\.supabase\.co\/storage\/v1\/object\/public\/aprovadas\/[a-z0-9\/_-]+\.jpg$/i;
+const rostoPax = x => (x.foto_situacao === "aprovada" && FOTO_OK.test(x.foto_publica || "")) ? `<img class="rf" src="${esc(x.foto_publica)}" alt="" loading="lazy">` : bonecoSVG(x.visual, x.nome);
+const fotoTxt = x => x.foto_situacao === "aprovada" ? " · vai com a FOTO" : x.foto_situacao === "nova" ? " · mandou foto: confira na aba Fotos (até lá vai o boneco)" : x.foto_situacao === "recusada" ? " · foto recusada: vai com o boneco" : " · vai com o boneco";
 
 const main = $("#main");
 if (!URL_ || !KEY) { main.innerHTML = `<div class="caixa"><h2>Falta ligar o banco</h2><p>Coloque a URL e a chave pública do Supabase no config.json e rode o build.py.</p></div>`; throw new Error("sem config"); }
@@ -416,7 +421,7 @@ async function decideHistoria(id, acao, destaque){
 }
 /* ---------- passageiros ---------- */
 async function passageiros(recarrega = true){
-  const { data, error } = (recarrega || !PAXC) ? await sb.from("passagens").select("id,criado_em,conferido_em,cidade,nome,valor,visual,poltrona,situacao,instagram,foto,foto_situacao").in("situacao",["confirmado","oculto"]).order("conferido_em",{ascending:true}).limit(5000) : { data: PAXC, error: null };
+  const { data, error } = (recarrega || !PAXC) ? await sb.from("passagens").select("id,criado_em,conferido_em,cidade,nome,valor,visual,poltrona,situacao,instagram,foto,foto_situacao,foto_publica").in("situacao",["confirmado","oculto"]).order("conferido_em",{ascending:true}).limit(5000) : { data: PAXC, error: null };
   if (!error) PAXC = data;
   if (error) { main.innerHTML = `<div class="caixa">${esc(error.message)}</div>`; return; }
   const cidades = [...new Set(data.map(x=>x.cidade))].sort((a,b)=>a.localeCompare(b,"pt"));
@@ -431,7 +436,7 @@ async function passageiros(recarrega = true){
     <div class="linha"><button class="bt" id="copiaLista">Copiar lista pro fim do vídeo</button><button class="bt vazio" id="baixaLista">Baixar planilha</button></div>
     <input type="search" class="busca" id="busca" placeholder="Procurar nome ou @ em todas as cidades" value="${esc(BUSCA)}" aria-label="Procurar passageiro"></div>
     ${termo ? `<p class="atual" style="text-align:left;margin:0 0 8px">${lista.length ? `${lista.length} encontrado${lista.length>1?"s":""} para "${esc(BUSCA.trim())}"` : `Ninguém com "${esc(BUSCA.trim())}"`}</p>` : ""}
-    <div class="caixa">${lista.map(x=>`<div class="pax${x.situacao==="oculto"?" oculto":""}" data-id="${x.id}"><span class="pt">${x.poltrona?String(x.poltrona).padStart(2,"0"):"--"}</span>${bonecoSVG(x.visual,x.nome)}<span class="nm">${esc(x.nome)}${instaOk(x.instagram)?` <a class="ig2" href="https://www.instagram.com/${x.instagram}/" target="_blank" rel="noopener">@${esc(x.instagram)}</a>`:""}<small>${termo?esc(x.cidade)+" · ":""}${brl(x.valor)} · ${dt(x.conferido_em||x.criado_em)}${x.foto_situacao?` · foto ${x.foto_situacao}`:""}</small></span><span class="acoes">${x.situacao==="oculto"?`<button class="bt vazio mini" data-acao="confirmado">Mostrar</button>`:`<button class="bt vazio mini" data-acao="oculto">Esconder</button>`}<button class="bt perigo mini" data-acao="apagar">Apagar</button></span></div>`).join("")}</div>`;
+    <div class="caixa">${lista.map(x=>`<div class="pax${x.situacao==="oculto"?" oculto":""}" data-id="${x.id}"><span class="pt">${x.poltrona?String(x.poltrona).padStart(2,"0"):"--"}</span>${rostoPax(x)}<span class="nm">${esc(x.nome)}${instaOk(x.instagram)?` <a class="ig2" href="https://www.instagram.com/${x.instagram}/" target="_blank" rel="noopener">@${esc(x.instagram)}</a>`:""}<small>${termo?esc(x.cidade)+" · ":""}${brl(x.valor)} · ${dt(x.conferido_em||x.criado_em)}${fotoTxt(x)}</small></span><span class="acoes">${x.situacao==="oculto"?`<button class="bt vazio mini" data-acao="confirmado">Mostrar</button>`:`<button class="bt vazio mini" data-acao="oculto">Esconder</button>`}<button class="bt perigo mini" data-acao="apagar">Apagar</button></span></div>`).join("")}</div>`;
   $("#selCid")?.addEventListener("change", e => { CIDADE = e.target.value; BUSCA = ""; passageiros(false); });
   const bu = $("#busca"); if (bu){ if (BUSCA) { bu.focus(); bu.setSelectionRange(bu.value.length, bu.value.length); }
     bu.addEventListener("input", () => { clearTimeout(bu._t); bu._t = setTimeout(() => { BUSCA = bu.value; passageiros(false); }, 250); }); }
@@ -545,7 +550,7 @@ async function inicio(){
   const hora = new Date(new Date().toLocaleString("en-US", {timeZone:"America/Sao_Paulo"})).getHours();
   const oi = hora < 5 ? "Boa noite" : hora < 12 ? "Bom dia" : hora < 18 ? "Boa tarde" : "Boa noite";
   const [pg, ag, ct] = await Promise.all([
-    sb.from("passagens").select("cidade,valor,nome,visual,instagram,conferido_em").eq("situacao","confirmado").order("conferido_em",{ascending:false}).limit(10000),
+    sb.from("passagens").select("cidade,valor,nome,visual,instagram,conferido_em,foto_situacao,foto_publica").eq("situacao","confirmado").order("conferido_em",{ascending:false}).limit(10000),
     sb.from("passagens").select("id",{count:"exact",head:true}).eq("situacao","aguardando"),
     contaTudo()]);
   if (pg.error){ main.innerHTML = `<div class="caixa"><h2>Não deu para carregar</h2><p>${esc(pg.error.message)}</p></div>`; return; }
@@ -567,7 +572,7 @@ async function inicio(){
    <div class="caixa"><span class="lb">Próxima parada</span>${prox ? `<h2 class="prox">${esc(prox.c)}${prox.fura ? ` <em>furou a fila</em>` : ""}</h2><p>${esc(quando(prox.d))}<br>Parada ${LINHAN[prox.c].n} de 167 · ${por[prox.c] || 0} passageiro${s(por[prox.c] || 0)} no ônibus</p>` : `<p>A linha já passou por todas as cidades.</p>`}</div>
    <div class="caixa"><h2>Mais perto de lotar</h2><p class="vazio">${LOTA} passageiros lotam o ônibus.</p>${perto.length ? `<div class="metros">${perto.map(([c,n]) => `<div class="metro" title="${esc(c)}: ${n} de ${LOTA} passageiros"><span class="c">${esc(c)}</span><span class="tr"><i style="width:${Math.min(100, Math.round(n / LOTA * 100))}%"></i></span><span class="v">${n} de ${LOTA}${n >= LOTA ? "<em>lotou</em>" : ""}</span></div>`).join("")}</div>` : `<p>Ainda sem passageiros.</p>`}</div>
    </div>
-   <div class="caixa" style="margin-top:14px"><h2>Últimos que embarcaram</h2>${l.length ? l.slice(0, 6).map(x => `<div class="ult">${bonecoSVG(x.visual, x.nome)}<span><b>${esc(x.nome)}</b><small>${esc(x.cidade)}${instaOk(x.instagram) ? " · @" + esc(x.instagram) : ""}</small></span><span class="r">${brl(x.valor)}<br><small>${dt(x.conferido_em)}</small></span></div>`).join("") : `<p class="vazio">Quando um Pix cair, o passageiro aparece aqui sozinho.</p>`}</div>
+   <div class="caixa" style="margin-top:14px"><h2>Últimos que embarcaram</h2>${l.length ? l.slice(0, 6).map(x => `<div class="ult">${rostoPax(x)}<span><b>${esc(x.nome)}</b><small>${esc(x.cidade)}${instaOk(x.instagram) ? " · @" + esc(x.instagram) : ""}</small></span><span class="r">${brl(x.valor)}<br><small>${dt(x.conferido_em)}</small></span></div>`).join("") : `<p class="vazio">Quando um Pix cair, o passageiro aparece aqui sozinho.</p>`}</div>
    <p class="atual">Atualizado às ${new Date().toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"})} · <button type="button" data-ir="inicio">Atualizar</button> · <a href="./" target="_blank" rel="noopener">Ver o site</a></p>`;
 }
 /* ---------- segurança ---------- */
