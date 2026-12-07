@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js 'sha256-Lan3HeKEJgTll/PGBAnd8P7k5JGhrOFWWFJoo5L9VOM=' 'sha256-7DqE009UqUXDodZ6qScG2kTv7YOVA2dwAyy2+ScDi6Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; font-src 'self'; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co https://cloudflareinsights.com; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js 'sha256-Lan3HeKEJgTll/PGBAnd8P7k5JGhrOFWWFJoo5L9VOM=' 'sha256-3QnHFivV9aHrnI8GInC8w2YLFL+s4HnOpjHS8RrNfPA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; font-src 'self'; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co https://cloudflareinsights.com; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -1866,13 +1866,23 @@ const CONFIG = {
 // Vídeos publicados, do mais novo para o mais antigo.
 // capa = arquivo em assets/capas/; ig/tt/yt = código do post (deixe "" se ainda não saiu naquela rede)
 const VIDEOS = [
-  {"id": "zonanorte", "t": "Se a Zona Norte fosse cidade, seria a 2ª maior do RN", "cid": ["Natal"], "yt": "", "tt": "", "ig": "DgXyUP1hNos"},
-  {"id": "newton", "t": "Por que a Newton Navarro é tão alta?", "cid": ["Natal"], "yt": "", "tt": "", "ig": "DgV7zRgB43x"},
-  {"id": "marco", "t": "Fizeram chá do marco mais antigo do Brasil", "cid": ["Pedra Grande"], "yt": "", "tt": "", "ig": "DgVAp1zhKiV"},
-  {"id": "fortemar", "t": "Como fizeram um forte dentro do mar?", "cid": ["Natal"], "yt": "", "tt": "", "ig": "DgTgqNPhTmA"},
-  {"id": "ponte", "t": "A ponte que veio da Inglaterra", "cid": ["Natal"], "yt": "", "tt": "", "ig": "DgSXiwuBaL-"},
-  {"id": "alecrim", "t": "Por que o Alecrim tem avenida com número?", "cid": ["Natal"], "yt": "", "tt": "", "ig": "DgQ0jZPBrfj"},
-  {"id": "guamare", "t": "Por que Guamaré é a cidade do petróleo?", "cid": ["Guamaré"], "yt": "", "tt": "", "ig": "DgQCYA9hKBJ"},
+  {"id": "cajueiro", "t": "O que quase ninguém conta do maior cajueiro do mundo", "cid": ["Parnamirim"], "yt": "LRw86Pg0rq0", "tt": "", "ig": "DgnhPAUsMiX"},
+  {"id": "pontatubarao", "t": "A reserva do RN que disse não a um hotel de luxo", "cid": ["Macau", "Guamaré"], "yt": "UimPat9IWGc", "tt": "", "ig": "Dgi57jEM_zG"},
+  {"id": "noronha", "t": "Noronha fica pertinho do RN, mas é de Pernambuco", "cid": ["Natal"], "yt": "ERmkhtRc7bo", "tt": "", "ig": "Dgh671zM7Eq"},
+  {"id": "riachuelo", "t": "Um santo de 17 metros no alto de uma serra do RN", "cid": ["Riachuelo"], "yt": "RrfVHqMWt8U", "tt": "", "ig": "DggGdt4MwAl"},
+  {"id": "mesabar", "t": "Na mesa do bar: ABC, América e Alecrim", "cid": ["Natal"], "yt": "I86sZW1NzFM", "tt": "", "ig": "DgfSlI-MOcL"},
+  {"id": "potiguar", "t": "De onde veio o nome potiguar?", "cid": ["Natal"], "yt": "RBZNHzFg4EY", "tt": "", "ig": "DgdrNtcsbjH"},
+  {"id": "saorafael", "t": "A torre que saía da água", "cid": ["São Rafael"], "yt": "34w2WBgEnIc", "tt": "", "ig": "DgctuFIBGS0"},
+  {"id": "linha167", "t": "A sua cidade do RN vai ganhar um vídeo", "cid": ["Natal"], "yt": "zTrTEDRzAs0", "tt": "", "ig": "Dga9FNTs5dc"},
+  {"id": "flamengo", "t": "Tem uma ilha no RN chamada Flamengo", "cid": ["Arez"], "yt": "V1uMWcCyG0o", "tt": "", "ig": "DgaaTiZhUea"},
+  {"id": "augusto", "t": "O potiguar que sonhou em dirigir o céu", "cid": ["Macaíba"], "yt": "YZov3ACogQU", "tt": "", "ig": "DgYhGhRhkRH"},
+  {"id": "zonanorte", "t": "Se a Zona Norte fosse cidade, seria a 2ª maior do RN", "cid": ["Natal"], "yt": "f7Ue4b3Y8hw", "tt": "", "ig": "DgXyUP1hNos"},
+  {"id": "newton", "t": "Por que a Newton Navarro é tão alta?", "cid": ["Natal"], "yt": "g78e_kwXQSU", "tt": "", "ig": "DgV7zRgB43x"},
+  {"id": "marco", "t": "Fizeram chá do marco mais antigo do Brasil", "cid": ["Pedra Grande"], "yt": "Hog8pwXNHnA", "tt": "", "ig": "DgVAp1zhKiV"},
+  {"id": "fortemar", "t": "Como fizeram um forte dentro do mar?", "cid": ["Natal"], "yt": "Ej5W4ITvC6Q", "tt": "", "ig": "DgTgqNPhTmA"},
+  {"id": "ponte", "t": "A ponte que veio da Inglaterra", "cid": ["Natal"], "yt": "RdLPCIdZ2hA", "tt": "", "ig": "DgSXiwuBaL-"},
+  {"id": "alecrim", "t": "Por que o Alecrim tem avenida com número?", "cid": ["Natal"], "yt": "0R2gGNew8rA", "tt": "", "ig": "DgQ0jZPBrfj"},
+  {"id": "guamare", "t": "Por que Guamaré é a cidade do petróleo?", "cid": ["Guamaré"], "yt": "WqeBM82F78Y", "tt": "", "ig": "DgQCYA9hKBJ"},
   {"id": "salamandra", "t": "Essa cidade do RN se chamava Salamandra", "cid": ["São Francisco do Oeste"], "yt": "", "tt": "", "ig": "DgOUCF3B3HF"},
   {"id": "forte", "t": "Por que os Reis Magos chegaram antes do Natal", "cid": ["Natal"], "yt": "", "tt": "", "ig": "DgOALe4SKS_"},
   {"id": "mariaboa", "t": "Maria Boa: o nome mais conhecido de Natal", "cid": ["Natal"], "yt": "", "tt": "", "ig": "DgNJYJAhZLc"},
