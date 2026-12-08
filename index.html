@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js 'sha256-Lan3HeKEJgTll/PGBAnd8P7k5JGhrOFWWFJoo5L9VOM=' 'sha256-4h07u5nyRnox2iBH0ZyJf7dpBzGpvdIez1hl9y9qvos='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; font-src 'self'; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co https://cloudflareinsights.com; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js 'sha256-Lan3HeKEJgTll/PGBAnd8P7k5JGhrOFWWFJoo5L9VOM=' 'sha256-ivQsEp0vpvqG7TCjcaqMVMX//OaQlR6sb5BMyJE7VgA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; font-src 'self'; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co https://cloudflareinsights.com; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -2259,6 +2259,22 @@ const DEMO_F = new Set(["Maria de Caicó","Lu Potiguar","Tia Neném","Dona Socor
 const instaOk = v => /^[a-z0-9._]{1,30}$/.test(v || "");
 // nome do passageiro: só o nome. O @ do Instagram não aparece no site (fica só com o dono, no painel)
 const nomeLink = p => esc(p.nome);
+// já a bordo no vídeo da cidade (sem horário de compra: não entram em "Últimas passagens")
+const A_BORDO = {"Natal": [
+  {nome:"Joabe B.", visual:"cabelo.1.1", poltrona:3, foto:"assets/a-bordo/joabe-b.jpg"},
+  {nome:"Helena B.", visual:"fcabelo.1.0", poltrona:4, foto:"assets/a-bordo/helena-b.jpg"},
+  {nome:"Geyza M.", visual:"fcacheado.2.2", poltrona:1, foto:"assets/a-bordo/geyza-m.jpg"},
+  {nome:"Aderaldo M.", visual:"cabelo.1.0", poltrona:2, foto:"assets/a-bordo/aderaldo-m.jpg"},
+  {nome:"Thaysa", visual:"fcabelo.2.4", poltrona:7, foto:"assets/a-bordo/thaysa.jpg"},
+  {nome:"Thallyson B.", visual:"cabelo.1.5", poltrona:8, foto:"assets/a-bordo/thallyson-b.jpg"}
+]};
+// junta com quem comprou: quem pagou fica com a poltrona; se bater, o do vídeo vai para outra livre
+function comBordo(c, l){
+  const a = A_BORDO[c]; if (!a) return l;
+  const fixos = a.map(p => ({...p}));
+  for (const q of fixos) if (l.some(x => x.poltrona === q.poltrona)) q.poltrona = livreDe([...l, ...fixos]);
+  return [...fixos, ...l];
+}
 function demoPassageiros(c){
   const h = hashTxt(c), n = 3 + h % 12, livres = Array.from({length:LOTA},(_,i)=>i+1), out = [];
   for (let i=0;i<n;i++){ const hh = hashTxt(c+i); const pol = livres.splice(hh % livres.length, 1)[0];
@@ -2269,7 +2285,7 @@ function demoPassageiros(c){
 async function passageirosDe(c, fresco){
   if (!fresco && DADOS.cache[c]) return DADOS.cache[c];
   const l = DB ? await api(`/rest/v1/publico_passageiros?select=nome,visual,poltrona,conferido_em,foto&cidade=eq.${enc(c)}&order=conferido_em.asc`) : demoPassageiros(c);
-  return (DADOS.cache[c] = l || []);
+  return (DADOS.cache[c] = comBordo(c, l || []));
 }
 function lotaDe(c){ const x = DADOS.cont[c], n = x ? x.passageiros : 0; return {n, falta: Math.max(0, LOTA - n)}; }
 // furar a fila só faz sentido para cidade que ainda está longe: a que lotar vira a 1ª parada da primeira semana livre
@@ -2309,6 +2325,8 @@ function desenhaFura(){
 async function carregaContagem(){
   if (!DB) { RANKING_EXEMPLO.forEach(([c,n])=>DADOS.cont[c]={passageiros:n, no_mes:n}); return; }
   const l = await api("/rest/v1/publico_contagem?select=*"); DADOS.cont = Object.fromEntries((l||[]).map(x=>[x.cidade,x]));
+  for (const [c, a] of Object.entries(A_BORDO)){ const x = DADOS.cont[c] || {cidade:c, passageiros:0, no_mes:0};
+    DADOS.cont[c] = {...x, passageiros: (x.passageiros||0) + a.length}; }
 }
 async function carregaUltimos(){
   if (!DB) { DADOS.ultimos = [["Maria de Caicó","Caicó",2,"couro.2.0"],["Lu Potiguar","Mossoró",11,"cacheado.4.4"],["Seu Didi","Natal",26,"palha.1.2"],["Família Medeiros","Currais Novos",58,"bone.0.1"]].map(([nome,cidade,m,visual])=>({nome,cidade,visual,conferido_em:new Date(Date.now()-m*60000).toISOString()})); return; }
@@ -2334,7 +2352,7 @@ function parseVis(v, nome=""){
 }
 // boneco numa caixa 36x36 (ombros, rosto e o que vai na cabeça)
 // foto aprovada no painel (só endereço do nosso Storage público, nada de link de fora)
-const fotoOk = u => typeof u === "string" && !!DB_ && u.startsWith(DB_ + "/storage/v1/object/public/aprovadas/rostos/") && /^[A-Za-z0-9:/._-]+$/.test(u);
+const fotoOk = u => typeof u === "string" && (/^assets\/a-bordo\/[a-z-]+\.jpg$/.test(u) || (!!DB_ && u.startsWith(DB_ + "/storage/v1/object/public/aprovadas/rostos/") && /^[A-Za-z0-9:/._-]+$/.test(u)));
 function boneco(v, nome="", x=0, y=0, s=1, foto=""){
   if (fotoOk(foto)) return `<g transform="translate(${x} ${y}) scale(${s})"><image href="${esc(foto)}" width="36" height="36" preserveAspectRatio="xMidYMid slice"/></g>`;
   const {c,p,k,g} = parseVis(v,nome), f = g==="f", pele=PELES[p], cab=CABELOS[p], cam=CAMISAS[k], cam2=CAMISAS[(k+2)%6];
