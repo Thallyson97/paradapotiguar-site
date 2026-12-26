@@ -3,29 +3,40 @@ name: Aviso de venda
 # De tempos em tempos olha a lista pública de passagens confirmadas (a mesma que o site mostra).
 # Só quando há compra nova, comenta no PR de avisos, e o Claude conta ao Thallyson no projeto.
 # Não usa chave secreta e não publica o nome de quem comprou.
+#
+# O agendamento do GitHub (schedule) falha muito, então cada rodada chama a próxima:
+# o job "proxima" espera o tempo do ambiente "aviso-de-venda" (Settings > Environments > Wait timer),
+# sem ocupar máquina, e dispara o robô de novo. O schedule e o push só religam a corrente se ela parar.
 
 on:
-  schedule:
-    - cron: "*/5 * * * *"   # o GitHub costuma atrasar alguns minutos
   workflow_dispatch:
     inputs:
       desde:
         description: "Só para teste: avisar as compras a partir desta data (ex.: 2026-12-26T00:00:00Z)"
         required: false
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  push:
+    branches: [main]
 
-permissions:
-  contents: read
-  pull-requests: write
+permissions: {}
 
 concurrency:
-  group: aviso-de-venda
+  group: aviso-de-venda   # uma corrente só: rodada repetida fica na fila ou é descartada
   cancel-in-progress: false
 
 jobs:
   avisa:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+    outputs:
+      hora: ${{ steps.hora.outputs.hora }}
     steps:
+      - id: hora
+        run: echo "hora=$(date +%s)" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
         with:
           sparse-checkout: .github
@@ -34,3 +45,27 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           DESDE: ${{ inputs.desde }}
+
+  proxima:
+    needs: avisa
+    if: ${{ !cancelled() && needs.avisa.outputs.hora }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    environment:
+      name: aviso-de-venda
+      deployment: false
+    steps:
+      - name: Chama a próxima rodada
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HORA: ${{ needs.avisa.outputs.hora }}
+        run: |
+          passou=$(( $(date +%s) - HORA ))
+          # sem o tempo de espera ligado, a corrente rodaria sem parar
+          if [ "$passou" -lt 240 ]; then
+            echo "::warning::Passaram só ${passou}s. Ligue o Wait timer de 5 minutos no ambiente aviso-de-venda."
+            exit 0
+          fi
+          gh workflow run aviso-de-venda.yml --repo "$GITHUB_REPOSITORY" --ref main
