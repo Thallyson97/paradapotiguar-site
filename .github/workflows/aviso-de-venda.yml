@@ -1,0 +1,38 @@
+name: Aviso de venda
+
+# De tempos em tempos olha a lista pública de passagens confirmadas (a mesma que o site mostra).
+# Só quando há compra nova, comenta no PR de avisos, e o Claude conta ao Thallyson no projeto.
+# Não usa chave secreta e não publica o nome de quem comprou.
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"   # o GitHub costuma atrasar alguns minutos
+  workflow_dispatch:
+    inputs:
+      desde:
+        description: "Só para teste: avisar as compras a partir desta data (ex.: 2026-12-26T00:00:00Z)"
+        required: false
+  pull_request:
+    paths: [".github/**"]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: aviso-de-venda
+  cancel-in-progress: false
+
+jobs:
+  avisa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github
+          persist-credentials: false
+      - run: python3 .github/scripts/aviso_de_venda.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DESDE: ${{ inputs.desde || (github.event_name == 'pull_request' && '2026-12-26T00:00:00Z') || '' }}
