@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js 'sha256-Lan3HeKEJgTll/PGBAnd8P7k5JGhrOFWWFJoo5L9VOM=' 'sha256-4MhKaP8q6lAznIF2j+dhK+SAsg512azzPzHbYfkX92U='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; font-src 'self'; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co https://cloudflareinsights.com; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js 'sha256-Lan3HeKEJgTll/PGBAnd8P7k5JGhrOFWWFJoo5L9VOM=' 'sha256-79wu5sPnqpoQHt19iBFgPAVsCy2oqF8gOub/aBbVVPI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ikrfrftwfofmucrkbalu.supabase.co; font-src 'self'; connect-src 'self' https://ikrfrftwfofmucrkbalu.supabase.co https://cloudflareinsights.com; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -1009,6 +1009,84 @@ form.orc .q{margin:8px 0 22px;color:#3c4d66;font-size:16px}
 .contar .busca input:focus{box-shadow:inset 0 0 0 3px var(--mar)}
 .contar .busca>svg{color:var(--n)}
 .contar .hp{position:absolute;left:-9999px}
+/* ===== janela da compra (26/12) ===== */
+.compra .bt{justify-content:center;text-align:center}
+.compra .bt:after{content:none}
+.compra .dobra{margin:0 0 12px;background:#fff;box-shadow:inset 0 0 0 2px rgba(19,41,75,.14)}
+.compra .dobra>summary{font-size:16.5px}
+.compra .poltronas{padding:0}
+.compra .foto-pass{padding:0;box-shadow:none;margin:0}
+.compra .foto-pass .check{margin-top:12px}
+.compra .campo .arroba input{padding-left:36px}
+.compra [data-cp=ok] h2{margin-top:18px}
+.compra [data-cp=ok] .busbox{margin-bottom:16px;box-shadow:inset 0 0 0 2px rgba(19,41,75,.1)}
+.cp-aviso{background:#FDE8E5;color:#7d1a12;border-radius:12px;padding:11px 14px;margin:0 0 14px;font:600 15.5px/1.4 Bric}
+.cp-aviso[hidden]{display:none}
+.cp-quando{font:500 16px/1.4 Bric;color:#3c4d66;margin:0 0 16px}
+.cp-prox{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 18px}
+.cp-prox:empty{display:none}
+.cp-prox span{grid-column:1/-1;font:700 15px Bric;color:#4a5872}
+.cp-prox button{min-height:64px;padding:10px 14px;border:0;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 2px rgba(19,41,75,.16);color:var(--n);text-align:left;cursor:pointer}
+.cp-prox button:hover{box-shadow:inset 0 0 0 2.5px var(--n)}
+.cp-prox b{display:block;font:800 17px/1.15 Bric}
+.cp-prox small{display:block;font:500 14px/1.3 Bric;color:#4a5872;margin-top:3px}
+.cp-segue{position:sticky;bottom:0;box-shadow:0 0 0 10px var(--e),0 40px 0 10px var(--e);z-index:2}
+.cp-vals{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px}
+.cp-vals button{min-height:78px;padding:10px 14px;border:0;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 2px rgba(19,41,75,.16);color:var(--n);text-align:left;cursor:pointer}
+.cp-vals button b{display:block;font:800 24px/1.1 Bric;letter-spacing:-.02em}
+.cp-vals button small{display:block;font:500 14px/1.25 Bric;color:#4a5872;margin-top:3px}
+.cp-vals button[aria-pressed=true]{background:#FFF3CC;box-shadow:inset 0 0 0 3px var(--n)}
+.cp-outro{display:flex;align-items:center;gap:8px;min-height:58px;padding:0 16px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 2px rgba(19,41,75,.16);font:700 17px Bric;margin:0 0 16px;cursor:text}
+.cp-outro .rs{margin-left:auto}
+.cp-outro input{width:92px;min-height:44px;border:0;border-bottom:2px solid var(--n);background:transparent;font:800 20px Bric;color:var(--n);text-align:right;outline:0;padding:0}
+.cp-outro input::placeholder{color:#7A869A;font-weight:500}
+.cp-outro:focus-within{box-shadow:inset 0 0 0 3px var(--mar)}
+.cp-bil{display:grid;grid-template-columns:1fr auto 1.3fr;gap:12px 14px;position:relative;background:#fff;border-radius:16px;padding:14px 16px;margin:0 0 16px;box-shadow:inset 0 0 0 2px rgba(19,41,75,.1)}
+.cp-bil .bav{width:48px;height:48px;border-radius:12px;background:#BFE0F7;overflow:hidden;display:block;position:absolute;left:16px;top:14px}
+.cp-bil .bav svg,.cp-bil .bav img{width:100%;height:100%;object-fit:cover;display:block}
+.cp-bil .cp-bn{grid-column:1/-1;padding:4px 0 12px 62px;min-height:44px;border-bottom:2px dashed #E2D6C3;box-sizing:content-box}
+.cp-bil small{display:block;font:600 13px/1.2 Bric;color:#4a5872;margin-bottom:2px}
+.cp-bil b{font:800 16.5px/1.2 Bric;overflow-wrap:anywhere}
+.compra .ct-nota.cp-termo{margin:14px 0 0;font-size:14px}
+.compra .ct-nota .linkpriv{padding:4px 0}
+#pare.gerando{opacity:.6}
+.cp-total{font:500 17px/1.4 Bric;color:#3c4d66;margin:0 0 14px}
+.cp-total b{font-weight:800;color:var(--n)}
+.cp-como{list-style:none;counter-reset:cc;margin:0 0 16px;padding:0;display:grid;gap:9px}
+.cp-como li{counter-increment:cc;display:block;position:relative;padding:3px 0 3px 40px;min-height:30px;font:500 17px/1.4 Bric;color:#2b3c57}
+.cp-como li:before{content:counter(cc);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--n);color:var(--amar);display:grid;place-items:center;font:800 15px Bric}
+.compra .copia{margin:0}
+.compra .copia.ok{background:#1E8E4E;color:#fff}
+.compra .pixcc{margin:10px 0 18px;background:#fff}
+.compra .pixcc code{-webkit-line-clamp:2;line-clamp:2}
+.cp-qr{display:grid;grid-template-columns:128px 1fr;gap:16px;align-items:center;padding:16px 0;border-top:2px dashed #E2D6C3}
+.cp-qr .qr{background:#fff;border-radius:12px;padding:6px}
+.cp-qr p{margin:0;font:500 15.5px/1.4 Bric;color:#3c4d66}
+.cp-qr .so-pc{display:none}
+.compra .esperando{margin:4px 0 14px}
+@media(min-width:900px) and (pointer:fine){.compra [data-cp=pix]{display:grid}.compra [data-cp=pix][hidden]{display:none}.cp-qr{order:-1;border-top:0;padding-top:0;grid-template-columns:190px 1fr}.cp-qr .so-pc{display:block}.cp-qr .so-cel{display:none}[data-cp=pix]>h2{order:-3}[data-cp=pix]>.cp-total{order:-2}}
+@media(max-width:600px){.contar.compra{padding:0;align-items:stretch}.compra .ct-caixa{width:100%;max-height:none;height:100%;border-radius:0}}
+/* seção da página: só o convite */
+.passa-conv .cf-abre{margin:4px 0 22px;max-width:420px}
+/* guichê no celular: só o que a pessoa precisa preencher */
+@media(max-width:899px){.guiche .g-orig,.guiche .g-data{display:none}}
+/* quem comprou, em destaque */
+.apoia .ap-lista{list-style:none;margin:26px 0 0;padding:4px 2px 14px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(158px,44%);gap:12px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.ap-lista li{scroll-snap-align:start;display:flex;flex-direction:column;align-items:flex-start;gap:8px;background:#fff;border-radius:20px;padding:10px 10px 14px;box-shadow:inset 0 0 0 2px rgba(19,41,75,.1)}
+.ap-foto{width:100%;aspect-ratio:1;border-radius:14px;background:#BFE0F7;overflow:hidden}
+.ap-foto svg{width:100%;height:100%;display:block}
+.ap-lista b{font:800 17px/1.2 Bric;color:var(--n);padding:2px 4px 0;overflow-wrap:anywhere}
+.ap-lista .placa{font-size:13px;margin:auto 4px 0}
+.ap-st{font:500 14px/1.3 Bric;color:#4a5872;padding:0 4px}
+.ap-ver{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 2px;font:700 14.5px Bric;white-space:nowrap;color:var(--placa);text-decoration:underline;text-underline-offset:3px}
+.ap-ver svg{width:16px;height:16px;flex:none}
+.ap-ver small{font:500 13px Bric;color:#4a5872}
+.ap-lista.todos{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}
+.ap-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.ap-acts .ap-mais[hidden]{display:none}
+.ap-acts .ap-mais{background:transparent;box-shadow:inset 0 0 0 2px rgba(19,41,75,.35)}
+@media(max-width:600px){.ap-acts .bt{width:100%}}
+@media(min-width:900px){.apoia .ap-lista,.ap-lista.todos{grid-auto-flow:row;grid-template-columns:repeat(6,minmax(0,1fr));overflow:visible}}
 @media(max-width:359px){.contar h2{font-size:26px}.ct-corpo{padding-left:16px;padding-right:16px}.ct-temas button{min-height:124px;padding:12px}.ct-temas b{font-size:16.5px}.ct-temas small{font-size:13.5px}.ct-foto{grid-template-columns:64px 1fr}.ct-foto img{width:64px;height:64px}.ct-pills span{font-size:15px;padding:0 6px}.ct-pills input:checked+span:before{content:none}.ct-volta{padding:0 12px 0 8px}}
 @media(prefers-reduced-motion:reduce){.contar,.ct-caixa,.contar section,.ct-trilho i{transition:none;animation:none}}
 
@@ -1296,7 +1374,7 @@ a.ig{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;tex
   <div class="wrap">
     <a href="/" data-topo aria-label="Parada Potiguar, início"><img class="logo" src="assets/logo-escuro.svg" alt="Parada Potiguar, do litoral ao sertão"></a>
     <nav aria-label="Seções">
-      <a href="#partidas">Passagens</a>
+      <a href="#partidas">Próximas partidas</a>
       <a href="#cidades">Cidades</a>
       <a href="#desafio">Desafio 167</a>
       <a href="#videos">Vídeos</a>
@@ -1315,12 +1393,13 @@ a.ig{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;tex
   <div class="k">Itinerário</div>
   <ol class="itin">
     <li><a href="/" data-topo><i></i><div><b>Início</b><span>do litoral ao sertão</span></div></a></li>
-    <li><a href="#partidas"><i></i><div><b>Próximas partidas</b><span>escolha a parada e compre a passagem</span></div></a></li>
+    <li><a href="#passagem"><i></i><div><b>Comprar passagem</b><span>o seu nome no vídeo da sua cidade</span></div></a></li>
+    <li><a href="#partidas"><i></i><div><b>Próximas partidas</b><span>as cidades que vêm aí e a data de cada uma</span></div></a></li>
     <li><a href="#linha167"><i></i><div><b>Linha 167</b><span>onde o ônibus está e a próxima parada</span></div></a></li>
     <li><a href="#desafio"><i></i><div><b>Desafio 167</b><span>quantas cidades do RN você já conhece?</span></div></a></li>
     <li><a href="#cidades"><i></i><div><b>Cidades</b><span>a página de cada uma das 167, com a data do ônibus</span></div></a></li>
     <li><a href="#mural"><i></i><div><b>Mural de histórias</b><span>o que o povo está contando das cidades</span></div></a></li>
-    <li><a href="#passagem"><i></i><div><b>Embarque</b><span>seja passageiro: seu nome no vídeo da sua cidade</span></div></a></li>
+    
     <li><a href="#encomenda"><i></i><div><b>Encomendar vídeo</b><span>para empresa, cidade ou escola</span></div></a></li>
     <li><a href="#duvidas"><i></i><div><b>Dúvidas frequentes</b><span>como funciona a passagem</span></div></a></li>
     <li><a href="#videos"><i></i><div><b>Vídeos</b><span>todos os que já saíram</span></div></a></li>
@@ -1354,7 +1433,7 @@ a.ig{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;tex
             </div>
           </div>
           <div class="g-c g-data"><small>Data da parada</small><b id="gData">automática</b></div>
-          <button type="button" class="bt g-buscar" id="gBuscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.5-4.5"/></svg>Buscar passagem</button>
+          <button type="button" class="bt g-buscar" id="gBuscar">Comprar passagem</button>
         </div>
         <div class="resp167" id="resp167" aria-live="polite" hidden></div>
         <ul class="g-selos" aria-label="Garantias">
@@ -1393,6 +1472,17 @@ a.ig{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;tex
   </div>
 </section>
 
+<!-- ===== QUEM COMPROU PASSAGEM ===== -->
+<section class="sec claro apoia" id="apoiadores" hidden>
+  <div class="wrap">
+    <div class="plat"><i></i><span>nossos passageiros</span></div>
+    <h2>Quem faz a Parada <b class="mk">acontecer.</b></h2>
+    <p class="sub">Cada pessoa aqui comprou uma passagem e ajudou a contar a história de uma cidade. Obrigado, de verdade.</p>
+    <ul class="ap-lista" id="apLista"></ul>
+    <div class="ap-acts"><a class="bt tinta" href="#passagem">Quero aparecer também</a><button type="button" class="bt ap-mais" id="apMais" hidden>Ver todos</button></div>
+  </div>
+</section>
+
 <!-- ===== PRÓXIMAS PARTIDAS ===== -->
 <section class="partidas-bil" id="partidas">
   <div class="wrap">
@@ -1405,7 +1495,7 @@ a.ig{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;tex
     </div>
     <div class="pb-dia" id="pbDia"></div>
     <div class="pb-lista" id="pbLista"></div>
-    <div class="pb-mais"><a class="bt" href="#linha167" id="pbTodas">Ver as 167 paradas</a><button type="button" class="bt vazio" id="pbBusca">Buscar outra cidade</button></div>
+    <div class="pb-mais"><a class="bt" href="#linha167" id="pbTodas">Ver as 167 paradas</a><button type="button" class="bt vazio" id="pbBusca">Comprar para outra cidade</button></div>
   </div>
 </section>
 
@@ -1480,157 +1570,15 @@ a.ig{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;tex
   </div>
 </section>
 
-<!-- ===== PASSAGEM ===== -->
-<section class="sec areia" id="passagem">
+
+<!-- ===== PASSAGEM (a compra em si é a janela #compra, no fim da página) ===== -->
+<section class="sec areia passa-conv" id="passagem">
   <div class="wrap">
     <div class="plat reveal"><i></i><span>bilheteria</span></div>
     <h2 class="reveal">Compre a sua <b>passagem.</b></h2>
-    <p class="sub reveal"><b>Passagem simbólica, ninguém viaja.</b> Com uma <b>doação a partir de R$ 10</b> no Pix, seu nome entra na lista de <b>passageiros</b> no fim do vídeo da sua cidade. É voluntário. Só quer mandar uma história? <a href="#inicio" class="link-hist">É grátis, por aqui.</a></p>
+    <p class="sub reveal"><b>Passagem simbólica, ninguém viaja.</b> É uma doação no Pix para apoiar a Parada. O seu nome aparece no vídeo da cidade que você escolher.</p>
+    <a class="bt tinta cf-abre reveal" href="#passagem">Comprar passagem</a>
     <div class="fura-box reveal"><b>Lotou, fura a fila.</b> A cidade que juntar 50 passageiros passa na frente na rota e ganha o vídeo antes. Vale para as cidades que ainda estão longe, e a nova data sai com pelo menos 7 dias de antecedência. <span id="furaPerto"></span></div>
-    <div class="combinado topo-comb curto reveal">O nome entra quando o Pix cair. As passagens de cada cidade fecham ao meio-dia do dia do vídeo dela. Nome ofensivo ou de campanha política não entra.</div>
-
-    <ol class="etapas" id="etapas" aria-label="Etapas da compra"><li data-e="cid">Destino</li><li data-e="nome">Passageiro</li><li data-e="pol">Poltrona</li><li data-e="val">Valor</li><li data-e="pix">Pix</li></ol>
-    <div class="pass-grid">
-      <div>
-        <div class="passo reveal">
-          <h3><i>1</i>Pra qual cidade?</h3>
-          <div class="busca">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.5-4.5"/></svg>
-            <input id="buscaPass" autocomplete="off" placeholder="Digite a cidade" aria-label="Cidade da passagem">
-            <ul class="sugs" id="sugsPass" role="listbox"></ul>
-          </div>
-          <div class="atalhos" id="atalhos"></div>
-          <p class="pass-quando" id="passQuando" hidden></p>
-        </div>
-        <div class="passo reveal">
-          <h3><i>2</i>Como você vai aparecer no ônibus?</h3>
-          <div class="campo">
-            <label for="cNome">Seu nome na lista de passageiros</label>
-            <input id="cNome" maxlength="40" placeholder="Ex.: Maria Bezerra da Silva" autocomplete="name" aria-describedby="cNomeDica">
-            <div class="dica-linha"><small class="dica" id="cNomeDica">Coloque nome e sobrenome, sem abreviar. Vai aparecer no vídeo do jeito que você escrever.</small><small class="dica conta-nome" id="cNomeConta" aria-hidden="true">0/40</small></div>
-          </div>
-          <div class="campo">
-            <label for="cInsta">Seu @ do Instagram <em>(se quiser)</em></label>
-            <div class="arroba"><span aria-hidden="true">@</span><input id="cInsta" maxlength="60" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="seuperfil"></div>
-            <small class="dica">Ele não aparece no site para ninguém. Fica só com a gente, para conferir a sua foto e te marcar no vídeo.</small>
-          </div>
-          <div class="campo">
-            <span class="lb" id="vGenLb">Seu boneco no ônibus</span>
-            <div class="vgen" id="vGen" role="group" aria-labelledby="vGenLb">
-              <button type="button" data-g="m" aria-pressed="false"><span class="vg-av" id="vgM"></span>Homem</button>
-              <button type="button" data-g="f" aria-pressed="false"><span class="vg-av" id="vgF"></span>Mulher</button>
-            </div>
-          </div>
-          <label class="check foto-op" id="fotoOp" hidden><input type="checkbox" id="pUsaFoto"> Quero usar a minha foto do Instagram no lugar do boneco</label>
-          <div class="foto-pass" id="fotoPass" hidden>
-            <p class="aviso-foto"><b>Use a mesma foto do seu perfil do Instagram</b> (<span id="fotoArroba">@</span>). A gente confere pelo seu @ antes de pôr no ônibus. Se não for a mesma, fica o boneco.</p>
-            <div class="foto-linha"><span class="foto-prev" id="pFotoPrev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg></span><label class="bt tinta sem foto-esc"><span id="pFotoTxt">Escolher a foto</span><input type="file" id="pFoto" accept="image/*"></label></div>
-            <label class="check"><input type="checkbox" id="pFotoAut"> Autorizo mostrar esta foto no ônibus do site e no vídeo da cidade. Tenho 18 anos ou mais, ou meus pais autorizaram.</label>
-          </div>
-          <div hidden>
-          <span class="lb opc">Quer contar uma história de lá? (opcional)</span>
-          <div class="campo">
-            <span class="lb">Que tipo de parada?</span>
-            <div class="tipos">
-              <label><input type="radio" name="tipo" value="curiosidade" checked><span>curiosidade</span></label>
-              <label><input type="radio" name="tipo" value="memória"><span>memória</span></label>
-              <label><input type="radio" name="tipo" value="lugar"><span>lugar</span></label>
-              <label><input type="radio" name="tipo" value="jeito potiguar"><span>jeito potiguar</span></label>
-              <label class="outro-tipo"><input type="radio" name="tipo" value="outro"><span>outro</span></label>
-            </div>
-          </div>
-          <div class="campo">
-            <label for="tema">A história</label>
-            <textarea id="tema" maxlength="1500" placeholder="Ex.: por que a igreja da minha cidade tem duas torres diferentes?"></textarea>
-          </div>
-          <label class="check"><input type="checkbox" id="citar" checked> Se a história entrar no vídeo, pode me citar.</label></div>
-          <details class="dobra"><summary><span>Personalizar meu boneco<small>opcional: cabelo, chapéu, pele e camisa</small></span></summary><div class="dentro">
-          <div class="monta">
-            <div class="janela" id="minhaJanela" aria-hidden="true"></div>
-            <div>
-              <span class="rot">NA CABEÇA</span><div class="chips" id="vChap"></div>
-              <span class="rot">PELE</span><div class="cores" id="vPele"></div>
-              <span class="rot">CAMISA</span><div class="cores" id="vCam"></div>
-              <button type="button" class="sorteia" id="vSorteia">Sortear um visual</button>
-            </div>
-          </div>
-          </div></details>
-        </div>
-        <div class="passo reveal">
-          <h3><i>3</i>Sua poltrona</h3>
-          <div class="pol-info" id="pPolInfo">Escolha a cidade no passo 1 que a gente separa uma poltrona livre pra você.</div>
-          <details class="dobra" open><summary><span>Mapa de poltronas<small>já separamos uma livre pra você; toque em outra se quiser trocar</small></span></summary><div class="dentro">
-          <div class="poltronas" id="pPol"><p class="bb-vazio">Escolha a cidade no passo 1 para abrir o ônibus dela.</p></div>
-          <div class="legenda-pol"><span><i></i>livre</span><span><i class="o"></i>ocupada</span><span><i class="s"></i>a sua</span></div>
-          </div></details>
-        </div>
-        <div class="passo reveal">
-          <h3><i>4</i>Quanto? A partir de R$ 10.</h3>
-          <div class="cardapio">
-            <div class="tt">TABELA DA PASSAGEM</div>
-            <div id="valores" role="group" aria-label="Valor"></div>
-            <label class="outro"><span>Outro valor</span><span class="d"></span>R$<input id="outro" inputmode="decimal" placeholder="10,00" aria-label="Outro valor em reais"></label>
-            <small>a partir de R$ 10, qualquer valor vale 1 passagem</small>
-          </div>
-        </div>
-      </div>
-
-      <div class="bilhete reveal" id="bilhete">
-        <div class="carimbo" id="carimbo">COPIADO</div>
-        <div class="via">
-          <div class="bcab"><img src="assets/logo-claro.svg" alt=""><div>Bilhete de passagem<br>via do passageiro</div></div>
-          <div class="campos-b">
-            <div><small>Origem</small><b>Natal</b></div>
-            <div><small>Destino</small><b id="bDest">----</b></div>
-            <div class="v"><small>Tarifa</small><b id="bValor">R$ 10,00</b></div>
-            <div><small>Poltrona</small><b id="bPol">--</b></div>
-            <div class="dupla"><span class="bav" id="bAv"></span><span class="bt2"><small>Passageiro</small><b id="bNome">----</b></span></div>
-            <div><small>Chegada</small><b id="bData">----</b></div>
-            <div><small>Linha 167</small><b id="bParada">parada --</b></div>
-            <div class="larga" hidden><small>História (opcional)</small><b id="bTema">-</b></div>
-          </div>
-          <div class="minirota" id="mapaRota"></div>
-        </div>
-        <div class="picote"></div>
-        <div class="canhoto" id="canhoto" data-est="inicio">
-          <div class="ct">Canhoto · pague com Pix</div>
-          <form class="confirma" id="confirma" novalidate>
-            <div class="campos">
-              <label class="check aceito"><input type="checkbox" id="aceito"> Entendi: é uma doação voluntária para apoiar a página. Meu nome entra no ônibus da cidade quando o Pix cair.</label>
-              <p class="priv-nota">O nome, o boneco e a poltrona ficam públicos no site e no vídeo. O valor não aparece para ninguém. <button type="button" class="linkpriv" data-priv>Como cuidamos dos seus dados</button></p>
-              <div class="erro" id="erroPass"></div>
-              <div class="campainha">
-                <button class="botao-pare" type="submit" id="pare" aria-label="Gerar o meu Pix">PARE</button>
-                <div class="t">Aperte para gerar o seu Pix<small>igual no ônibus. O Pix sai com o valor certo, só pra você. Quando ele cair, você aparece no ônibus na hora.</small></div>
-              </div>
-            </div>
-            <div class="pagar" id="pagar">
-              <div class="qrl">
-                <div class="qr" id="qr" role="img" aria-label="QR code do Pix"></div>
-                <p>Abra o app do banco e aponte a câmera para o QR.</p>
-              </div>
-              <div class="pixcc-t" id="pixCcT">Pagando por este celular? Use o <b>Pix copia e cola</b>:</div>
-              <div class="pixcc" id="pixBox" tabindex="0" aria-labelledby="pixCcT" title="Toque para copiar"><code id="pixCod"></code></div>
-              <button type="button" class="bt cheio copia" id="copiar"><span>Copiar código Pix</span></button>
-              <div class="esperando"><i></i><span id="espTxt">Esperando o Pix cair...</span></div>
-              <button type="button" class="link-volta" id="voltarPix">Mudar nome, poltrona ou valor</button>
-            </div>
-            <div class="ok-sol" aria-live="polite">
-              <div class="led"><canvas id="ledOk" width="640" height="48"></canvas></div>
-              <h3>Você <b>embarcou.</b></h3>
-              <div id="busOk"></div>
-              <p id="okTxt"></p>
-              <button type="button" class="bt cheio" id="cartaoPass">Pegar meu bilhete para o story</button>
-              <a class="bt cheio zap" id="chamaOk" data-chama="" data-comprei="1" href="https://wa.me/" target="_blank" rel="noopener"><svg class="zap-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.6 9.2c.2 2.6 3.4 5.8 6.2 6.2l1.3-1.6-1.9-1-1 .8a5 5 0 0 1-2.4-2.4l.8-1-1-1.9-1.6 1.3Z" fill="currentColor"/></svg><span>Chamar o povo da cidade no WhatsApp</span></a>
-              <button type="button" class="bt tinta" id="outraSug" style="margin-top:8px">Embarcar outra pessoa</button>
-            </div>
-          </form>
-          <div class="chave">Recebedor: <b id="nomeTxt"></b>. O Pix é gerado pelo Mercado Pago, com o valor e a passagem certos.</div>
-          <div class="aviso" id="aviso">PRÉVIA: o Pix aqui é simulado e não cobra nada.</div>
-        </div>
-      </div>
-    </div>
-
     <details class="dobra"><summary><span>Cidades que mais embarcaram este mês<small>conta gente, não dinheiro</small></span></summary><div class="dentro">
     <div class="corrida" id="corrida">
       <div class="exemplo" id="exemploTag">NÚMEROS<br>DE EXEMPLO</div>
@@ -1772,8 +1720,120 @@ a.ig{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;tex
 </footer>
 </main>
 
-<nav class="dock" id="dock" aria-label="Atalhos"><a class="bt" href="#inicio" id="dockBusca">Buscar passagem</a><a class="bt vazio" href="#partidas">Partidas</a></nav>
+<nav class="dock" id="dock" aria-label="Atalhos"><a class="bt" href="#passagem">Comprar passagem</a><a class="bt vazio" href="#partidas">Partidas</a></nav>
 <div class="toast" id="toast" role="status"></div>
+
+<div class="contar compra" id="compra" role="dialog" aria-modal="true" aria-label="Comprar passagem" hidden>
+ <div class="ct-caixa">
+  <div class="ct-topo">
+   <button type="button" class="ct-volta" id="cpVolta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Voltar</button>
+   <div class="ct-prog" id="cpProg" aria-live="polite"><span id="cpProgTxt">Passo 1 de 4</span><div class="ct-trilho" aria-hidden="true"><i id="cpBarra"></i></div></div>
+   <button type="button" class="ct-x" id="cpFecha" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <form class="ct-corpo" id="confirma" novalidate>
+   <p class="ct-de" id="cpDe" hidden><span>Passagem para <b class="cp-cid"></b></span><button type="button" class="ct-trocar" id="cpTrocar">trocar a cidade</button></p>
+
+   <section data-cp="cid" hidden>
+    <h2 tabindex="-1">Para qual <b>cidade</b>?</h2>
+    <p class="ct-sub">O seu nome aparece no vídeo dela. Digite e toque no nome.</p>
+    <div class="busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.5-4.5"/></svg><input id="buscaPass" autocomplete="off" enterkeyhint="next" placeholder="Digite o nome da cidade" aria-label="Cidade da passagem"><ul class="sugs" id="sugsPass" role="listbox"></ul></div>
+    <p class="cp-aviso" id="passQuando" role="status" hidden></p>
+    <p class="ct-erro" role="alert" hidden></p>
+    <div class="cp-prox" id="cpProx"></div>
+    <button type="submit" class="bt cheio">Continuar</button>
+   </section>
+
+   <section data-cp="nome" hidden>
+    <h2 tabindex="-1">Qual <b>nome</b> vai aparecer?</h2>
+    <p class="cp-quando" id="cpQuando"></p>
+    <div class="campo">
+     <label for="cNome">Nome e sobrenome</label>
+     <input id="cNome" maxlength="40" enterkeyhint="next" placeholder="Ex.: Maria Bezerra da Silva" autocomplete="name" aria-describedby="cNomeDica">
+     <div class="dica-linha"><small class="dica" id="cNomeDica">Vai aparecer no vídeo do jeito que você escrever.</small><small class="dica conta-nome" id="cNomeConta" aria-hidden="true">0/40</small></div>
+    </div>
+    <div class="campo">
+     <span class="lb" id="vGenLb">Seu boneco no ônibus</span>
+     <div class="vgen" id="vGen" role="group" aria-labelledby="vGenLb">
+      <button type="button" data-g="m" aria-pressed="false"><span class="vg-av" id="vgM"></span>Homem</button>
+      <button type="button" data-g="f" aria-pressed="false"><span class="vg-av" id="vgF"></span>Mulher</button>
+     </div>
+    </div>
+    <details class="dobra" id="cpFotoDobra"><summary><span>Colocar a minha foto<small>se quiser, ela vai no lugar do boneco</small></span></summary><div class="dentro">
+     <div class="campo">
+      <label for="cInsta">1. Seu @ do Instagram</label>
+      <div class="arroba"><span aria-hidden="true">@</span><input id="cInsta" maxlength="60" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="seuperfil"></div>
+      <small class="dica">Não aparece no site. Serve para a gente conferir a foto e marcar você no vídeo.</small>
+     </div>
+     <div class="foto-pass" id="fotoPass" hidden>
+      <p class="aviso-foto"><b>2. Use a mesma foto do seu perfil</b> (<span id="fotoArroba">@</span>). Se for outra, fica o boneco.</p>
+      <div class="foto-linha"><span class="foto-prev" id="pFotoPrev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg></span><label class="bt tinta sem foto-esc"><span id="pFotoTxt">Escolher a foto</span><input type="file" id="pFoto" accept="image/*"></label></div>
+      <button type="button" class="ct-trocar" id="pFotoTira" hidden>tirar a foto e usar o boneco</button>
+      <label class="check"><input type="checkbox" id="pFotoAut"> Autorizo mostrar esta foto no ônibus do site e no vídeo da cidade. Tenho 18 anos ou mais, ou meus pais autorizaram.</label>
+     </div>
+    </div></details>
+    <details class="dobra"><summary><span>Mudar o boneco<small>se quiser: cabelo, chapéu, pele e camisa</small></span></summary><div class="dentro">
+     <div class="monta">
+      <div class="janela" id="minhaJanela" aria-hidden="true"></div>
+      <div>
+       <span class="rot">NA CABEÇA</span><div class="chips" id="vChap"></div>
+       <span class="rot">PELE</span><div class="cores" id="vPele"></div>
+       <span class="rot">CAMISA</span><div class="cores" id="vCam"></div>
+       <button type="button" class="sorteia" id="vSorteia">Sortear um visual</button>
+      </div>
+     </div>
+    </div></details>
+    <details class="dobra"><summary><span>Escolher a poltrona<small id="cpPolRes">já separamos uma livre para você</small></span></summary><div class="dentro">
+     <div class="pol-info" id="pPolInfo"></div>
+     <div class="poltronas" id="pPol"></div>
+     <div class="legenda-pol"><span><i></i>livre</span><span><i class="o"></i>ocupada</span><span><i class="s"></i>a sua</span></div>
+    </div></details>
+    <p class="ct-erro" role="alert" hidden></p>
+    <button type="submit" class="bt cheio cp-segue">Continuar</button>
+   </section>
+
+   <section data-cp="valor" hidden>
+    <h2 tabindex="-1">De quanto é a sua <b>doação</b>?</h2>
+    <p class="ct-sub">Qualquer valor a partir de R$ 10 vale 1 passagem. Ninguém vê quanto você deu.</p>
+    <div class="cp-vals" id="valores" role="group" aria-label="Valor"></div>
+    <label class="cp-outro"><span>Outro valor</span><span class="rs">R$</span><input id="outro" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="30" aria-label="Outro valor em reais"></label>
+    <div class="cp-bil" aria-label="Resumo da passagem">
+     <span class="bav" id="bAv"></span>
+     <div class="cp-bn"><small>Passageiro</small><b id="bNome">----</b></div>
+     <div><small>Cidade</small><b id="bDest">----</b></div>
+     <div><small>Poltrona</small><b id="bPol">--</b></div>
+     <div><small id="bParada">parada --</small><b id="bData">----</b></div>
+    </div>
+    <p class="ct-erro" id="erroPass" role="alert" hidden></p>
+    <button type="submit" class="bt cheio" id="pare"><span>Gerar o Pix de <b id="bValor">R$ 10,00</b></span></button>
+    <p class="ct-nota cp-termo">Ao gerar o Pix, você confirma que é uma <b>doação voluntária</b> para apoiar a página e que ninguém viaja de verdade. O nome, o boneco e a poltrona ficam públicos no site e no vídeo. Nome ofensivo ou de campanha política não entra. <button type="button" class="linkpriv" data-priv>Como cuidamos dos seus dados</button></p>
+   </section>
+
+   <section data-cp="pix" id="pagar" hidden>
+    <h2 tabindex="-1">Agora é só <b>pagar o Pix</b>.</h2>
+    <p class="cp-total"><b id="cpTotal"></b> para <span id="nomeTxt"></span>, pelo Mercado Pago</p>
+    <ol class="cp-como"><li>Toque em <b>Copiar código Pix</b>.</li><li>No app do seu banco, escolha <b>Pix copia e cola</b>.</li><li>Cole, pague e <b>volte aqui</b>.</li></ol>
+    <button type="button" class="bt cheio copia" id="copiar"><span>Copiar código Pix</span></button>
+    <div class="pixcc" id="pixBox" tabindex="0" role="button" aria-label="Copiar o código Pix" title="Toque para copiar"><code id="pixCod"></code></div>
+    <div class="cp-qr"><div class="qr" id="qr" role="img" aria-label="QR code do Pix"></div><p class="so-cel"><b>Ou pague pelo QR code</b> com outro celular: no app do banco, escolha pagar com QR code e aponte a câmera para cá.</p><p class="so-pc"><b>Pague com o celular:</b> no app do seu banco, escolha pagar com QR code e aponte a câmera para cá. Se preferir, copie o código abaixo.</p></div>
+    <div class="esperando"><i></i><span id="espTxt" role="status">Esperando o Pix cair...</span></div>
+    <button type="button" class="bt cheio vazio sem" id="jaPaguei">Já paguei</button>
+    <p class="aviso" id="aviso">PRÉVIA: o Pix aqui é simulado e não cobra nada.</p>
+   </section>
+
+   <section data-cp="ok" hidden>
+    <div class="led"><canvas id="ledOk" width="640" height="48"></canvas></div>
+    <h2 tabindex="-1">Você <b>embarcou</b>!</h2>
+    <p class="ct-sub" id="okTxt"></p>
+    <div id="busOk"></div>
+    <div class="ct-acoes">
+     <button type="button" class="bt cheio" id="cartaoPass">Pegar meu bilhete para o story</button>
+     <a class="bt cheio zap" id="chamaOk" data-chama="" data-comprei="1" href="https://wa.me/" target="_blank" rel="noopener"><svg class="zap-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.6 9.2c.2 2.6 3.4 5.8 6.2 6.2l1.3-1.6-1.9-1-1 .8a5 5 0 0 1-2.4-2.4l.8-1-1-1.9-1.6 1.3Z" fill="currentColor"/></svg><span>Chamar o povo da cidade no WhatsApp</span></a>
+     <button type="button" class="bt cheio vazio" id="outraSug">Comprar para outra pessoa</button>
+    </div>
+   </section>
+  </form>
+ </div>
+</div>
 
 <div class="contar" id="contar" role="dialog" aria-modal="true" aria-label="Contar uma história" hidden>
  <div class="ct-caixa">
@@ -2513,7 +2573,7 @@ function abreFolha(n, abreCorr){
   const l167 = L ? `<div class="l167">LINHA 167 · PARADA ${L.n} DE 167 · ${L.v?"JÁ PASSOU":esc(quando167(L,true)).toUpperCase()}</div>` : "";
   const bordo = L ? `<div id="fBus" style="margin-top:16px"><div class="busbox"><p class="bb-vazio">Abrindo o ônibus...</p></div></div><div id="fHist"></div>` : "";
   const acoes = L && vendaFechou(n) ? `<div class="acts2"><button type="button" class="bt tinta cheio" data-corr="${esc(n)}">Contar uma história de ${esc(n)}</button></div>${L.v ? "" : lembrete(L)}`
-    : `<div class="acts2"><a class="bt cheio" href="#passagem" data-pass="${esc(n)}">Embarcar como passageiro</a><button type="button" class="bt tinta cheio" data-corr="${esc(n)}">Contar uma história de ${esc(n)} (grátis)</button>${L?`<a class="bt zap cheio" data-chama="${esc(n)}" href="https://wa.me/" target="_blank" rel="noopener"><svg class="zap-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.6 9.2c.2 2.6 3.4 5.8 6.2 6.2l1.3-1.6-1.9-1-1 .8a5 5 0 0 1-2.4-2.4l.8-1-1-1.9-1.6 1.3Z" fill="currentColor"/></svg>Chamar o povo de ${esc(n)}</a>`:""}</div>${L?lembrete(L):""}`;
+    : `<div class="acts2"><a class="bt cheio" href="#passagem" data-pass="${esc(n)}">Comprar passagem</a><button type="button" class="bt tinta cheio" data-corr="${esc(n)}">Contar uma história de ${esc(n)} (grátis)</button>${L?`<a class="bt zap cheio" data-chama="${esc(n)}" href="https://wa.me/" target="_blank" rel="noopener"><svg class="zap-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.6 9.2c.2 2.6 3.4 5.8 6.2 6.2l1.3-1.6-1.9-1-1 .8a5 5 0 0 1-2.4-2.4l.8-1-1-1.9-1.6 1.3Z" fill="currentColor"/></svg>Chamar o povo de ${esc(n)}</a>`:""}</div>${L?lembrete(L):""}`;
   const dv = L && L.v && VID[L.v] ? VID[L.v] : null;
   const dest = dv ? `<div class="dest167"><img src="assets/capas/${dv.id}.jpg" alt="Capa do episódio de ${esc(n)} da Linha 167"><div><span class="tag167">A HISTÓRIA DE ${esc(n).toUpperCase()}</span><b>${esc(dv.t)}</b><p>Episódio da Linha 167, parada ${L.n} de 167.</p>${botoes(dv)}</div></div>` : "";
   const outros = ROTA[n] ? ROTA[n].filter(id => !dv || id !== dv.id) : [];
@@ -2526,7 +2586,7 @@ function abreFolha(n, abreCorr){
 }
 function abreVideo(id){
   const v = VID[id];
-  folha.innerHTML = X + `<div class="uma"><img src="assets/capas/${v.id}.jpg" alt=""><div><b>${esc(v.t)}</b><div class="regiao" style="margin-bottom:0">${v.cid.map(esc).join(" · ")}</div></div></div><div class="lb mono" style="font-size:11.5px;letter-spacing:.1em;color:var(--apag);margin-bottom:2px">ASSISTIR NO</div>${botoes(v)}${vendaFechou(v.cid[0]) ? "" : `<div class="acts" style="margin-top:18px"><a class="bt cheio" href="#passagem" data-pass="${esc(v.cid[0])}">Embarcar na parada de ${esc(v.cid[0])}</a></div>`}`;
+  folha.innerHTML = X + `<div class="uma"><img src="assets/capas/${v.id}.jpg" alt=""><div><b>${esc(v.t)}</b><div class="regiao" style="margin-bottom:0">${v.cid.map(esc).join(" · ")}</div></div></div><div class="lb mono" style="font-size:11.5px;letter-spacing:.1em;color:var(--apag);margin-bottom:2px">ASSISTIR NO</div>${botoes(v)}${vendaFechou(v.cid[0]) ? "" : `<div class="acts" style="margin-top:18px"><a class="bt cheio" href="#passagem" data-pass="${esc(v.cid[0])}">Comprar passagem para ${esc(v.cid[0])}</a></div>`}`;
   abre_();
 }
 $("#capas").addEventListener("click", e => { const b=e.target.closest(".capa"); if (b) abreVideo(b.dataset.v); });
@@ -2541,7 +2601,7 @@ folha.addEventListener("click", e => {
   const b = e.target.closest(".pol"); if (!b || !folha.contains(b)) return;
   const n = +b.dataset.pol, c = folha.dataset.cid, info = $("#fPolInfo");
   if (b.classList.contains("ocup")){ const p = (DADOS.cache[c]||[]).find(x=>x.poltrona===n); info.innerHTML = `Poltrona ${String(n).padStart(2,"0")}: <b>${p ? nomeLink(p) : "ocupada"}</b>`; return; }
-  escolhePass(c, n); fechaFolha(); $("#passagem").scrollIntoView({behavior:"smooth"});
+  fechaFolha(); abreCompra(c, n);
 });
 async function preencheFolha(n){
   folha.dataset.cid = n; const L = LINHAN[n]; let lista = [];
@@ -2565,7 +2625,7 @@ const modal = document.createElement("div"); modal.className = "modal"; modal.se
 function fechaModal(){ modal.classList.remove("on"); }
 /* ---------- privacidade (LGPD) ---------- */
 function abrePrivacidade(){
-  modal.innerHTML = `<div class="caixa priv" tabindex="-1" aria-label="Privacidade e seus dados"><small>ATUALIZADO EM 30/11/2026</small><h2>Privacidade e <b>seus dados</b></h2>
+  modal.innerHTML = `<div class="caixa priv" tabindex="-1" aria-label="Privacidade e seus dados"><small>ATUALIZADO EM 26/12/2026</small><h2>Privacidade e <b>seus dados</b></h2>
   <p>Este site é da Parada Potiguar (@paradapotiguar), de Natal/RN. A gente pede o mínimo e só usa para a série Linha 167.</p>
   <h3>O que fica guardado, e para quê</h3>
   <ul><li><b>Passagem:</b> o nome que você escolhe mostrar (pode ser apelido), a cidade, o boneco, a poltrona e o valor. Serve para pôr você no ônibus do site e na lista de passageiros no fim do vídeo da cidade. Nome, boneco e poltrona ficam públicos. O valor não aparece para ninguém.</li>
@@ -2575,7 +2635,7 @@ function abrePrivacidade(){
   <h3>O que a gente não pede</h3>
   <p>CPF, telefone, e-mail, endereço ou dados do banco. O Pix é feito pelo Mercado Pago, que segue a política de privacidade dele. Como em qualquer Pix, o nome de quem pagou aparece no extrato da Parada Potiguar. Antes de enviar, o site diminui as fotos e apaga os dados escondidos de localização.</p>
   <h3>Onde fica e quem vê</h3>
-  <p>Num banco de dados protegido (Supabase, com servidores no Brasil) e no Mercado Pago. Só o dono da página entra no painel. Ninguém compra nem recebe esses dados. O site não usa cookies nem rastreadores de propaganda. Para saber quantas pessoas visitam, ele conta as visitas de forma anônima pelo Cloudflare Web Analytics, que não usa cookies e não identifica ninguém. O Desafio 167 (onde você já foi e de onde você é) fica guardado só no seu aparelho. As fotos que você põe no card também não saem dele: o card é montado no próprio celular.</p>
+  <p>Num banco de dados protegido (Supabase, com servidores no Brasil) e no Mercado Pago. Só o dono da página entra no painel. Ninguém compra nem recebe esses dados. O site não usa cookies nem rastreadores de propaganda. Para saber quantas pessoas visitam, ele conta as visitas de forma anônima pelo Cloudflare Web Analytics, que não usa cookies e não identifica ninguém. Enquanto você paga, o código do Pix fica guardado só nesta aba do seu aparelho, até ser pago ou vencer. O Desafio 167 (onde você já foi e de onde você é) fica guardado só no seu aparelho. As fotos que você põe no card também não saem dele: o card é montado no próprio celular.</p>
   <h3>Por quanto tempo</h3>
   <p>Pix que não foi pago some em até 7 dias, junto com a foto, se tiver. Passagens e histórias ficam enquanto a série existir, ou até você pedir para apagar. Se pedir, o nome sai do site e da lista na hora, mas um vídeo que já foi publicado não tem como ser editado.</p>
   <h3>Seus direitos (LGPD)</h3>
@@ -3230,7 +3290,7 @@ function cartaoViagem(p, {busca=false, falta=null}={}){
       <div class="v-rota"><div class="v-lin">${n === "Natal" ? "Garagem" : "Natal"}<i></i><b>${c}</b></div><small>${sub}</small></div>
       <div class="v-preco"><small>a partir de</small><b>R$ 10</b></div></div>
     <div class="v-base"><div class="v-pol${livres?"":" lotou"}"><span class="bar"><i style="width:${pct}%"></i></span><span>${pol}${busca?fura:""}</span></div>
-      <div class="v-acts"><a class="bt" href="#passagem" data-pass="${c}">Comprar</a>${busca?`<button type="button" class="bt leve" data-folha="${c}" data-c="1">Contar uma história</button>`:""}</div></div>
+      <div class="v-acts"><a class="bt" href="#passagem" data-pass="${c}">Comprar passagem</a>${busca?`<button type="button" class="bt leve" data-folha="${c}" data-c="1">Contar uma história</button>`:""}</div></div>
     ${busca ? `<div class="v-chama"><a class="bt zap" data-chama="${c}" href="https://wa.me/" target="_blank" rel="noopener"><svg class="zap-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.6 9.2c.2 2.6 3.4 5.8 6.2 6.2l1.3-1.6-1.9-1-1 .8a5 5 0 0 1-2.4-2.4l.8-1-1-1.9-1.6 1.3Z" fill="currentColor"/></svg>Chamar o povo de ${c} no WhatsApp</a><small>Quanto mais gente embarcar, mais rápido o ônibus lota${podeFurar(n) ? " e a cidade passa na frente" : ""}.</small></div>` : ""}
     <div class="v-prazo${pz.fechou?" fechou":""}">${RELOGIO}<span>${pz.fechou ? `A lista do vídeo de ${c} fechou. Quem embarcar agora vai no próximo vídeo da Parada.` : `Embarque até <b>${pz.dia}</b> ao meio-dia (dia do vídeo) para o seu nome aparecer no vídeo de ${c}.`}</span></div></div>`;
 }
@@ -3257,29 +3317,18 @@ function desenhaPartidas(){
 }
 desenhaPartidas();
 $("#pbLista").addEventListener("click", e => { const a = e.target.closest("[data-pass]"); if (a) escolhePass(a.dataset.pass); });
-$("#pbBusca").addEventListener("click", () => { const i = $("#busca167"); i.scrollIntoView({behavior:"smooth", block:"center"}); setTimeout(() => i.focus({preventScroll:true}), 450); });
+$("#pbBusca").addEventListener("click", () => { cpZera(); abreCompra(); });
+function cpZera(){ if (CP.passo !== "pix") { pass.cid = ""; pass.pol = 0; $("#buscaPass").value = ""; CP.passo = "cid"; } }
+// guichê do topo: com cidade digitada, abre a compra dela; cidade que já passou mostra o cartão explicando; vazio, abre a janela na escolha da cidade
 $("#gBuscar").addEventListener("click", () => {
   const i = $("#busca167"), q = norm(i.value.trim());
-  if (!q) return i.focus();
-  const exato = NOMES.find(n => norm(n) === q), li = $("#sugs167 li[data-n]");
-  if (exato || li) i.dispatchEvent(new KeyboardEvent("keydown", {key:"Enter"}));
-  if (exato && !li){ i.dispatchEvent(new Event("input")); i.dispatchEvent(new KeyboardEvent("keydown", {key:"Enter"})); }
-  if (!exato && !li) i.focus();
+  if (!q) return abreCompra();
+  const n = NOMES.find(x => norm(x) === q) || NOMES.filter(x => norm(x).startsWith(q))[0];
+  if (!n) { i.focus(); return toast("Não achei essa cidade no RN. Confira se escreveu certinho."); }
+  i.value = n; i.dispatchEvent(new Event("input")); i.dispatchEvent(new KeyboardEvent("keydown", {key:"Enter"}));
+  if (!vendaFechou(n)) abreCompra(n);
 });
 $("#gAbaPass").addEventListener("click", () => $("#busca167").focus());
-function etapas(){
-  try { pass; } catch { return; }
-  const est = $("#canhoto").dataset.est, feito = {
-    cid: !!pass.cid, nome: !!$("#cNome").value.trim(), pol: !!pass.cid, val: pass.v >= 10, pix: est === "ok" };
-  let achou = false, antes = true;
-  document.querySelectorAll("#etapas li").forEach(li => { const ok = antes = antes && feito[li.dataset.e]; li.classList.toggle("ok", ok);
-    const agora = !ok && !achou; if (agora) achou = true; li.classList.toggle("agora", agora); li.toggleAttribute("aria-current", agora); });
-}
-let etapaT = 0; const etapaJa = () => { cancelAnimationFrame(etapaT); etapaT = requestAnimationFrame(etapas); };
-["input","change","click"].forEach(t => $("#passagem").addEventListener(t, etapaJa));
-document.addEventListener("click", e => { if (e.target.closest("[data-pass]")) setTimeout(etapaJa, 50); });
-new MutationObserver(etapaJa).observe($("#canhoto"), {attributes:true, attributeFilter:["data-est"]});
-etapaJa();
 
 /* ---------- passagem / Pix ---------- */
 const campo = (id,v) => { v=String(v); return id + String(v.length).padStart(2,"0") + v; };
@@ -3293,30 +3342,24 @@ function brcode(valor, cid){
   return p + crc16(p);
 }
 const brl = v => "R$ " + v.toFixed(2).replace(".",",");
-$("#valores").innerHTML = VALORES.map((v,k)=>`<button type="button" data-v="${v.v}" aria-pressed="${k===0}"><span>${esc(v.nota)}</span><span class="d"></span><span class="p">${v.v},00</span></button>`).join("");
+$("#valores").innerHTML = VALORES.map((v,k)=>`<button type="button" data-v="${v.v}" aria-pressed="${k===0}"><b>R$ ${v.v}</b><small>${esc(v.nota)}</small></button>`).join("");
 
 let pass = {cid:"", v:VALORES[0].v, pol:0}, codigo = "";
-$("#mapaRota").innerHTML = `<svg viewBox="-10 -10 1020 ${GEO.H+20}" aria-hidden="true">${GEO.mun.map(m=>`<path class="m" d="${m.d}" data-n="${esc(m.n)}"/>`).join("")}<path class="borda" d="${GEO.state}"/><path class="caminho" id="caminho"/><circle class="ponta" cx="${nat[0]}" cy="${nat[1]}" r="11"/></svg>`;
-const PATH2 = Object.fromEntries([...document.querySelectorAll("#mapaRota .m")].map(p=>[p.dataset.n,p]));
 function bilhete(){
   $("#bDest").textContent = pass.cid || "----";
   const L = LINHAN[pass.cid];
   $("#bData").textContent = L ? quando167(L,true).replace(" às ", " · ") : "----";
   $("#bParada").textContent = L ? `parada ${L.n}` : "parada --";
-  const pq = $("#passQuando"); pq.hidden = !L;
-  if (L) pq.innerHTML = vendaFechou(L.c) ? msgFechou(L.c) : `<b>${esc(L.c)}</b> é a parada <b>${L.n} de 167</b>, prevista para <b>${esc(quando167(L))}</b>. Embarque até <b>${prazoDe(L).dia}</b> ao meio-dia (dia do vídeo) para o seu nome aparecer no vídeo de ${esc(L.c)}.`;
+  $("#passQuando").hidden = true;
+  document.querySelectorAll(".cp-cid").forEach(x => x.textContent = pass.cid);
+  if (L) $("#cpQuando").innerHTML = `${fixo(L) ? "O vídeo sai" : "Vídeo previsto para"} <b>${esc(quando167(L))}</b>. Compre até o <b>meio-dia</b> desse dia.`;
   $("#bValor").textContent = pass.v > 0 ? brl(pass.v) : "LIVRE";
-  document.querySelectorAll("#mapaRota .alvo").forEach(x=>x.classList.remove("alvo"));
-  if (pass.cid && PATH2[pass.cid]) PATH2[pass.cid].classList.add("alvo");
-  const c = CENTRO[pass.cid];
-  $("#caminho").setAttribute("d", c && pass.cid!=="Natal" ? `M${nat[0]} ${nat[1]}Q${(nat[0]+c[0])/2} ${Math.min(nat[1],c[1]) - Math.abs(nat[0]-c[0])*.18 - 20} ${c[0]} ${c[1]}` : "");
-  $("#carimbo").classList.remove("on");
   desenhaRanking();
 }
 function fechadaNaCompra(n){
   pass.cid = ""; pass.pol = 0; $("#buscaPass").value = ""; bilhete();
-  $("#bPol").textContent = "--"; $("#pPolInfo").innerHTML = ""; $("#pPol").innerHTML = `<p class="bb-vazio">Escolha a cidade no passo 1 para abrir o ônibus dela.</p>`;
-  const pq = $("#passQuando"); pq.hidden = false; pq.innerHTML = msgFechou(n);
+  $("#bPol").textContent = "--"; $("#pPolInfo").innerHTML = ""; $("#pPol").innerHTML = "";
+  const pq = $("#passQuando"); pq.hidden = false; pq.innerHTML = msgFechou(n); if (!cp.hidden) cpVai("cid", true);
 }
 function escolhePass(n, pol=0){ if (vendaFechou(n)) return fechadaNaCompra(n); const mudou = pass.cid !== n; pass.cid = n; $("#buscaPass").value = n; if (mudou || pol){ pass.pol = pol; carregaPol(); } bilhete(); }
 
@@ -3328,7 +3371,7 @@ $("#vPele").innerHTML = PELES.map((c,i)=>`<button type="button" data-p="${i}" st
 $("#vCam").innerHTML = CAMISAS.map((c,i)=>`<button type="button" data-k="${i}" style="background:${c}" aria-label="Camisa ${["vermelha","azul","verde","amarela","roxa","branca"][i]}"></button>`).join("");
 function desenhaBoneco(){
   $("#minhaJanela").innerHTML = bonecoSVG(visStr(), "");
-  $("#bAv").innerHTML = bonecoSVG(visStr(), "");
+  if (!fotoPassageiro) $("#bAv").innerHTML = bonecoSVG(visStr(), "");
   $("#vgM").innerHTML = bonecoSVG(visStr("m"), ""); $("#vgF").innerHTML = bonecoSVG(visStr("f"), "");
   document.querySelectorAll("#vGen button").forEach(b=>b.setAttribute("aria-pressed", meuVis.escolheu && b.dataset.g===meuVis.g));
   document.querySelectorAll("#vChap button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.c===meuVis.c));
@@ -3350,10 +3393,12 @@ const limpaInsta = v => String(v||"").trim().toLowerCase().replace(/^https?:\/\/
 let fotoPassageiro = null;
 $("#cInsta").addEventListener("input", () => {
   const v = limpaInsta($("#cInsta").value), ok = instaOk(v);
-  $("#fotoOp").hidden = !ok; $("#fotoArroba").textContent = "@" + v;
-  if (!ok){ $("#pUsaFoto").checked = false; $("#fotoPass").hidden = true; }
+  $("#fotoPass").hidden = !ok && !fotoPassageiro; $("#fotoArroba").textContent = "@" + v;
 });
-$("#pUsaFoto").addEventListener("change", () => { $("#fotoPass").hidden = !$("#pUsaFoto").checked; });
+const FOTO_VAZIA = $("#pFotoPrev").innerHTML;
+function tiraFoto(){ if (fotoPassageiro) URL.revokeObjectURL(fotoPassageiro.url); fotoPassageiro = null; $("#pFotoPrev").innerHTML = FOTO_VAZIA; $("#pFotoTxt").textContent = "Escolher a foto";
+  $("#pFotoAut").checked = false; $("#pFotoTira").hidden = true; $("#fotoPass").hidden = !instaOk(limpaInsta($("#cInsta").value)); desenhaBoneco(); }
+$("#pFotoTira").addEventListener("click", tiraFoto);
 $("#pFoto").addEventListener("change", async e => {
   const f = e.target.files[0]; e.target.value = ""; if (!f) return;
   if (f.type && !/^image\//.test(f.type)) return toast("Esse arquivo não é uma foto.");
@@ -3361,7 +3406,7 @@ $("#pFoto").addEventListener("change", async e => {
   const ok = await new Promise(r => { const i = new Image(); i.onload = () => r(true); i.onerror = () => r(false); i.src = url; });
   if (!ok){ URL.revokeObjectURL(url); return toast("Essa foto não abriu aqui. Tenta outra."); }
   if (fotoPassageiro) URL.revokeObjectURL(fotoPassageiro.url);
-  fotoPassageiro = {file:f, url}; $("#pFotoPrev").innerHTML = `<img src="${esc(url)}" alt="A sua foto">`; $("#pFotoTxt").textContent = "Trocar a foto";
+  fotoPassageiro = {file:f, url}; $("#pFotoPrev").innerHTML = `<img src="${esc(url)}" alt="A sua foto">`; $("#pFotoTxt").textContent = "Trocar a foto"; $("#pFotoTira").hidden = false; $("#bAv").innerHTML = $("#pFotoPrev").innerHTML;
 });
 // foto quadrada, pequena (480 px) e sem dados escondidos (o canvas não leva localização nem dados da câmera)
 async function rostoJPEG(file){
@@ -3383,6 +3428,7 @@ async function carregaPol(){
 function desenhaPol(){
   const pp = String(pass.pol).padStart(2,"0");
   $("#bPol").textContent = pass.pol ? pp : "--";
+  $("#cpPolRes").textContent = pass.pol ? `separamos a ${pp} para você` : "já separamos uma livre para você";
   if (!pass.cid) return;
   const meu = {nome: $("#cNome").value.trim() || "você", visual: visStr()};
   $("#pPol").innerHTML = poltronas(polLista, {escolhida: pass.pol, meu});
@@ -3392,7 +3438,7 @@ function desenhaPol(){
 $("#pPol").addEventListener("click", e => { const b = e.target.closest(".pol"); if (!b) return; const n = +b.dataset.pol;
   if (b.classList.contains("ocup")){ const p = polLista.find(x=>x.poltrona===n); $("#pPolInfo").innerHTML = `A poltrona ${String(n).padStart(2,"0")} já é de <b>${esc(p?p.nome:"alguém")}</b>. Escolha uma livre.`; return; }
   pass.pol = n; desenhaPol(); });
-autocompleta($("#buscaPass"), $("#sugsPass"), escolhePass, n => vendaFechou(n) ? `<small>vendas encerradas</small>` : "");
+autocompleta($("#buscaPass"), $("#sugsPass"), n => { escolhePass(n); if (pass.cid) cpVai("nome"); }, n => vendaFechou(n) ? `<small>vendas encerradas</small>` : "");
 $("#valores").addEventListener("click", e => { const b=e.target.closest("button"); if(!b) return;
   document.querySelectorAll("#valores button").forEach(x=>x.setAttribute("aria-pressed", x===b)); $("#outro").value=""; pass.v=+b.dataset.v; bilhete(); });
 $("#outro").addEventListener("input", () => { document.querySelectorAll("#valores button").forEach(x=>x.setAttribute("aria-pressed","false"));
@@ -3406,78 +3452,178 @@ async function copiaPix(){
   if (!codigo) return;
   const b = $("#copiar");
   try { await navigator.clipboard.writeText(codigo); } catch { const t=document.createElement("textarea"); t.value=codigo; t.readOnly=true; t.style.cssText="position:fixed;top:0;left:0;opacity:0;font-size:16px"; document.body.append(t); t.select(); document.execCommand("copy"); t.remove(); }
-  b.classList.add("ok"); b.querySelector("span").textContent = "Copiado! Cole no app do banco"; $("#carimbo").classList.add("on");
+  b.classList.add("ok"); b.querySelector("span").textContent = "Copiado! Agora cole no app do banco"; 
   setTimeout(()=>{ b.classList.remove("ok"); b.querySelector("span").textContent = "Copiar código Pix"; }, 3200);
 }
 $("#copiar").addEventListener("click", copiaPix);
 { const cx = $("#pixBox"), marca = () => { try { getSelection().selectAllChildren($("#pixCod")); } catch {} };
   cx.addEventListener("click", () => copiaPix().then(marca));
   cx.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); copiaPix().then(marca); } }); }
-const confirma = $("#confirma"), canhoto = $("#canhoto");
+const confirma = $("#confirma");
 let pagando = null, espera = 0;
-$("#tema").addEventListener("input", () => { const t=$("#tema").value.trim(); $("#bTema").textContent = t ? (t.length>70 ? t.slice(0,68)+"…" : t) : "-"; });
 $("#cNome").addEventListener("input", () => { $("#bNome").textContent = $("#cNome").value.trim() || "----";
   const n = [...$("#cNome").value].length, c = $("#cNomeConta"); c.textContent = `${n}/40`; c.classList.toggle("cheio", n >= 40); if (/\S\s+\S/.test($("#cNome").value.trim())) dicaNome(false); });
 const dicaNome = so => { const d = $("#cNomeDica"); d.classList.toggle("falta-sobrenome", so);
-  d.textContent = so ? "Só o primeiro nome? Coloque o sobrenome também, para todo mundo saber que é você no vídeo." : "Coloque nome e sobrenome, sem abreviar. Vai aparecer no vídeo do jeito que você escrever."; };
+  d.textContent = so ? "Só o primeiro nome? Coloque o sobrenome também, para todo mundo saber que é você no vídeo." : "Vai aparecer no vídeo do jeito que você escrever."; };
 $("#cNome").addEventListener("blur", () => { const v = $("#cNome").value.trim(); dicaNome(v.length > 1 && !/\s/.test(v)); });
 const PROIBIDO = /(porra|caralho|buceta|puta|viado|corno|merda|\bcu\b|fdp|vtnc|pqp|bolsonaro|lula|prefeit|vereador|deputad|senador|governad|candidat|\bvote\b)/i;
-confirma.addEventListener("submit", async e => {
-  e.preventDefault();
-  const erro = $("#erroPass"), nome = $("#cNome").value.trim().replace(/\s+/g," ");
-  if (pass.cid && vendaFechou(pass.cid)){ const n = pass.cid; fechadaNaCompra(n); erro.innerHTML = msgFechou(n); erro.style.display = "block"; $("#buscaPass").focus(); return; }
-  const falta = !pass.cid ? ["Escolhe a cidade no passo 1.", $("#buscaPass")]
-    : nome.length < 2 ? ["Escreve no passo 2 como o seu nome vai aparecer.", $("#cNome")]
+/* ---------- janela da compra (26/12): cidade, nome, valor e Pix, uma pergunta por tela ----------
+   Todo link para #passagem abre esta janela por cima da página, sem rolar. */
+const cp = $("#compra"), CP = {passo:"cid", pediu:true, foco:null, hist:false};
+const cpOrdem = () => [...(CP.pediu ? ["cid"] : []), "nome", "valor", "pix"];
+const cpAbertas = () => LINHA.filter(p => !vendaFechou(p.c));
+function cpErro(m, alvo){
+  const p = cp.querySelector(`[data-cp="${CP.passo}"] .ct-erro`); if (!p) return;
+  p.innerHTML = m || ""; p.hidden = !m;
+  if (m){ if (alvo && alvo.focus) alvo.focus({preventScroll:true}); (alvo || p).scrollIntoView({behavior:"smooth", block:"center"}); }
+}
+function cpVai(p, manterAviso){
+  const mudou = CP.passo !== p; CP.passo = p; if (p === "cid") CP.pediu = true;
+  cp.querySelectorAll("[data-cp]").forEach(x => x.hidden = x.dataset.cp !== p);
+  const o = cpOrdem(), i = o.indexOf(p), fim = p === "ok";
+  $("#cpVolta").classList.toggle("some", i <= 0 || fim); $("#cpProg").classList.toggle("some", fim);
+  if (!fim){ $("#cpProgTxt").textContent = `Passo ${i+1} de ${o.length}`; $("#cpBarra").style.width = ((i+1)/o.length*100) + "%"; }
+  $("#cpDe").hidden = !(p === "nome" || p === "valor") || !pass.cid;
+  if (p === "cid"){ if (!manterAviso) $("#passQuando").hidden = true;
+    $("#cpProx").innerHTML = cpAbertas().slice(0, 4).map((x, k) => `<button type="button" data-n="${esc(x.c)}"><b>${esc(x.c)}</b><small>${k ? "" : "próxima parada, "}${esc(diaCurto(x))}</small></button>`).join("");
+    if ($("#cpProx").innerHTML) $("#cpProx").insertAdjacentHTML("afterbegin", "<span>Ou escolha uma das próximas paradas</span>"); }
+  if (p === "pix") $("#cpTotal").textContent = brl(pass.v);
+  cpErro(""); confirma.scrollTop = 0;
+  const h = cp.querySelector(`[data-cp="${p}"] h2`), campo = p === "cid" ? $("#buscaPass") : p === "nome" && !$("#cNome").value ? $("#cNome") : null;
+  // no computador já cai no campo; no celular não, para o teclado não cobrir a tela
+  if (!cp.hidden && (mudou || manterAviso)) (campo && matchMedia("(pointer:fine)").matches ? campo : h).focus({preventScroll:true});
+}
+function abreCompra(cid="", pol=0){
+  if (cp.hidden) CP.foco = document.activeElement;
+  if (cid && !LINHAN[cid]) cid = "";
+  if (CP.passo === "ok") novaCompra();
+  const pagandoJa = CP.passo === "pix" && pagando, fechada = cid && vendaFechou(cid);
+  let ir = "cid";
+  if (pagandoJa && (!cid || cid === pagando.cidade)) ir = "pix";                     // tem um Pix esperando: volta para ele
+  else {
+    if (pagandoJa) largaPix();
+    if (fechada) fechadaNaCompra(cid);
+    else if (cid){ if (cid !== pass.cid || pol) escolhePass(cid, pol); CP.pediu = false; ir = "nome"; }
+    else if (pass.cid && !vendaFechou(pass.cid) && $("#cNome").value.trim()) ir = CP.passo === "valor" ? "valor" : "nome";   // continua de onde parou
+    else { pass.cid = ""; pass.pol = 0; $("#buscaPass").value = ""; }
+  }
+  cp.hidden = false; requestAnimationFrame(() => cp.classList.add("on"));
+  document.body.style.overflow = "hidden"; $("#dock").style.visibility = "hidden";
+  if (!CP.hist){ CP.hist = true; try { history.pushState({compra:1}, ""); } catch {} }
+  cpVai(ir, !!fechada); cpVai(ir, true);
+  if (!pass.cid && !fechada) $("#passQuando").hidden = true;
+}
+function fechaCompra(doVoltar){
+  if (cp.hidden) return;
+  cp.classList.remove("on"); document.body.style.overflow = ""; $("#dock").style.visibility = "";
+  setTimeout(() => { if (!cp.classList.contains("on")) cp.hidden = true; }, 220);
+  if (CP.hist && !doVoltar){ CP.hist = false; try { history.back(); } catch {} } else CP.hist = false;
+  if (CP.passo === "pix" && pagando) toast("O seu Pix continua valendo. Para voltar a ele, toque em Comprar passagem.");
+  else if (CP.passo !== "ok" && CP.passo !== "cid" && $("#cNome").value.trim()) toast("Guardei o que você preencheu. É só tocar em Comprar passagem de novo.");
+  if (CP.foco && CP.foco.focus) CP.foco.focus({preventScroll:true});
+}
+function cpVolta(){ const o = cpOrdem(), i = o.indexOf(CP.passo); if (i <= 0 || CP.passo === "ok") return false; if (CP.passo === "pix") largaPix(); cpVai(o[i-1]); return true; }
+$("#cpVolta").addEventListener("click", cpVolta);
+$("#cpFecha").addEventListener("click", () => fechaCompra());
+cp.addEventListener("click", e => { if (e.target === cp) fechaCompra(); });
+$("#cpTrocar").addEventListener("click", () => { cpVai("cid"); $("#buscaPass").select(); });
+$("#cpProx").addEventListener("click", e => { const b = e.target.closest("button[data-n]"); if (!b) return; escolhePass(b.dataset.n); if (pass.cid) cpVai("nome"); });
+// o botão Voltar do celular volta uma tela da compra, em vez de sair do site
+addEventListener("popstate", () => { if (!CP.hist || cp.hidden) return; if (modal.classList.contains("on")){ fechaModal(); history.pushState({compra:1}, ""); return; }
+  if (cpVolta()) history.pushState({compra:1}, ""); else fechaCompra(true); });
+document.addEventListener("click", e => { const a = e.target.closest('a[href="#passagem"]'); if (!a) return; e.preventDefault(); abreCompra(a.dataset.pass || ""); });
+document.addEventListener("keydown", e => {
+  if (cp.hidden || modal.classList.contains("on")) return;
+  if (e.key === "Escape"){ if ($("#sugsPass").classList.contains("on")) return; e.stopPropagation(); fechaCompra(); return; }
+  if (e.key !== "Tab") return;
+  const f = [...cp.querySelectorAll("button,input,summary,[tabindex='0']")].filter(x => x.offsetParent && !x.disabled && x.tabIndex >= 0);
+  if (!f.length) return; const a = f[0], z = f[f.length-1];
+  if (e.shiftKey && (document.activeElement === a || !cp.contains(document.activeElement))){ e.preventDefault(); z.focus(); }
+  else if (!e.shiftKey && document.activeElement === z){ e.preventDefault(); a.focus(); }
+});
+// o que falta em cada tela: [mensagem, campo] ou null
+function faltaCid(){
+  const q = norm($("#buscaPass").value.trim());
+  if (!q) return ["Digite o nome da cidade ou escolha uma das próximas paradas.", $("#buscaPass")];
+  const n = NOMES.find(x => norm(x) === q) || NOMES.filter(x => norm(x).startsWith(q))[0];
+  if (!n || !LINHAN[n]) return ["Não achei essa cidade no Rio Grande do Norte. Confira se escreveu certinho.", $("#buscaPass")];
+  if (pass.cid !== n) escolhePass(n);
+  return pass.cid ? null : ["", null];
+}
+function faltaNome(){
+  const nome = $("#cNome").value.trim().replace(/\s+/g," "), insta = limpaInsta($("#cInsta").value), dobra = $("#cpFotoDobra");
+  const f = nome.length < 2 ? ["Escreva o nome que vai aparecer no vídeo.", $("#cNome")]
     : [...nome].length > 40 ? ["O nome pode ter até 40 letras, para caber no vídeo.", $("#cNome")]
-    : /(.)\1{3,}/i.test(nome) ? ["Confere o nome: tem letra repetida demais.", $("#cNome")]
-    : PROIBIDO.test(nome) ? ["Esse nome não pode entrar no ônibus. Tenta outro.", $("#cNome")]
-    : /@/.test(nome) ? ["O nome aparece para todo mundo no site, então o @ não vai aqui. Se quiser, coloque o seu @ no campo do Instagram, que fica só com a gente.", $("#cNome")]
-    : ($("#cInsta").value.trim() && !instaOk(limpaInsta($("#cInsta").value))) ? ["Confere o seu @. Só pode ter letras, números, ponto e _ (sem espaço).", $("#cInsta")]
-    : PROIBIDO.test(limpaInsta($("#cInsta").value)) ? ["Esse @ não pode entrar no ônibus.", $("#cInsta")]
-    : ($("#pUsaFoto").checked && !fotoPassageiro) ? ["Escolhe a sua foto no passo 2, ou desmarca a opção de usar foto.", $("#pUsaFoto")]
-    : ($("#pUsaFoto").checked && !$("#pFotoAut").checked) ? ["Para usar a sua foto, marca a autorização no passo 2.", $("#pFotoAut")]
-    : !(pass.v >= 10) ? ["A passagem é a partir de R$ 10. Escolhe um valor no passo 4.", $("#outro")]
-    : !$("#aceito").checked ? ["Marca que entendeu o combinado.", $("#aceito")] : null;
-  if (falta){ erro.textContent = falta[0]; erro.style.display = "block"; falta[1].focus(); return; }
-  erro.style.display = "none";
-  campainha(); const pare = $("#pare"); pare.classList.add("apertado"); pare.disabled = true;
+    : /(.)\1{3,}/i.test(nome) ? ["Confira o nome: tem letra repetida demais.", $("#cNome")]
+    : PROIBIDO.test(nome) ? ["Esse nome não pode entrar no ônibus. Tente outro.", $("#cNome")]
+    : /@/.test(nome) ? ["Aqui vai só o nome, sem o @. O seu @ pode ir em Colocar a minha foto.", $("#cNome")]
+    : (insta && !instaOk(insta)) ? ["Confira o seu @. Só pode ter letras, números, ponto e _ (sem espaço).", $("#cInsta")]
+    : PROIBIDO.test(insta) ? ["Esse @ não pode entrar no ônibus.", $("#cInsta")]
+    : (fotoPassageiro && !insta) ? ["Para usar a sua foto, escreva o seu @ do Instagram.", $("#cInsta")]
+    : (fotoPassageiro && !$("#pFotoAut").checked) ? ["Para usar a sua foto, marque a autorização.", $("#pFotoAut")]
+    : (!fotoPassageiro && !meuVis.escolheu) ? ["Toque em Homem ou Mulher para escolher o seu boneco.", $("#vGen button")] : null;
+  if (f && dobra.contains(f[1])) dobra.open = true;
+  return f;
+}
+confirma.addEventListener("submit", async e => {
+  e.preventDefault(); const p = CP.passo;
+  if (p === "cid"){ const f = faltaCid(); if (f) return f[0] ? cpErro(f[0], f[1]) : undefined; return cpVai("nome"); }
+  if (pass.cid && vendaFechou(pass.cid)) return fechadaNaCompra(pass.cid);
+  if (p === "nome"){ const f = faltaNome(); return f ? cpErro(f[0], f[1]) : cpVai("valor"); }
+  if (p !== "valor" || $("#pare").disabled) return;
+  const erro = $("#erroPass"), nome = $("#cNome").value.trim().replace(/\s+/g," "), fn = faltaNome();
+  if (fn){ cpVai("nome"); return cpErro(fn[0], fn[1]); }
+  if (!(pass.v >= 10)) return cpErro("A passagem é a partir de R$ 10. Escolha um valor.", $("#outro"));
+  cpErro("");
+  campainha(); const pare = $("#pare"); pare.disabled = true; pare.classList.add("gerando");
   const L = LINHAN[pass.cid];
   try {
     let r;
     if (DB) r = await api("/functions/v1/cria-pix", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({cidade:pass.cid, parada:L?L.n:null, nome, instagram: instaOk(limpaInsta($("#cInsta").value)) ? limpaInsta($("#cInsta").value) : null, valor:pass.v, visual:visStr(), poltrona:pass.pol||null})});
     else { await new Promise(x=>setTimeout(x,700)); r = {id:"previa", qr: brcode(pass.v, pass.cid)}; }
-    pagando = {id:r.id, cidade:pass.cid, nome, visual:visStr(), pol:pass.pol};
+    pagando = {id:r.id, cidade:pass.cid, nome, visual:visStr(), pol:pass.pol, v:pass.v, em:Date.now()};
     // a foto vai separada, logo depois do Pix (fica guardada fechada até o dono conferir com o @)
-    if (DB && $("#pUsaFoto").checked && fotoPassageiro && instaOk(limpaInsta($("#cInsta").value)))
+    if (DB && fotoPassageiro && $("#pFotoAut").checked && instaOk(limpaInsta($("#cInsta").value)))
       rostoJPEG(fotoPassageiro.file).then(b64 => api(`/functions/v1/cria-pix?foto=${enc(r.id)}`, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({foto:b64, autoriza:true})}))
         .catch(() => toast("A foto não foi enviada agora. No ônibus vai o seu boneco."));
-    codigo = r.qr; desenhaQR(codigo); $("#pixCod").textContent = codigo;
-    canhoto.dataset.est = "pagando";
-    $("#espTxt").textContent = DB ? "Esperando o Pix cair. Pode deixar esta página aberta: quando cair, você aparece no ônibus." : "PRÉVIA: aqui o Pix é de mentira e cai sozinho em alguns segundos.";
-    canhoto.scrollIntoView({behavior:"smooth", block:"start"});
+    codigo = r.qr; mostraPix(); guardaPix(); cpVai("pix");
     aguarda(r.id);
   } catch (err) {
-    erro.textContent = err && err.status && err.message && err.message.length < 140 ? err.message : "Não deu para gerar o Pix agora. Confere a internet e tenta de novo.";
-    erro.style.display = "block";
+    cpErro(esc(err && err.status && err.message && err.message.length < 140 ? err.message : "Não deu para gerar o Pix agora. Confira a internet e tente de novo."));
   }
-  pare.classList.remove("apertado"); pare.disabled = false;
+  pare.classList.remove("gerando"); pare.disabled = false;
 });
+function mostraPix(){
+  desenhaQR(codigo); $("#pixCod").textContent = codigo;
+  $("#espTxt").textContent = DB ? "Esperando o Pix cair. Quando cair, esta tela muda sozinha." : "PRÉVIA: aqui o Pix é de mentira e cai sozinho em alguns segundos.";
+}
+// alguns celulares recarregam a página quando a pessoa volta do app do banco: o Pix fica guardado só nesta aba, até ser pago ou vencer
+const CHAVE_PIX = "pp-pix";
+function guardaPix(){ try { sessionStorage.setItem(CHAVE_PIX, JSON.stringify({p:pagando, codigo})); } catch {} }
+function esquecePix(){ try { sessionStorage.removeItem(CHAVE_PIX); } catch {} }
+function largaPix(){ clearInterval(espera); pagando = null; codigo = ""; $("#pixCod").textContent = ""; esquecePix(); if (CP.passo === "pix") CP.passo = "valor"; }
+function novaCompra(){ clearInterval(espera); pagando = null; codigo = ""; $("#pixCod").textContent = ""; $("#cNome").value = ""; $("#cNome").dispatchEvent(new Event("input")); $("#cInsta").value = "";
+  tiraFoto(); $("#fotoPass").hidden = true; $("#cpFotoDobra").open = false; meuVis.escolheu = false; desenhaBoneco(); pass.pol = 0; CP.passo = "cid"; }
+let checaJa = () => {};
+$("#jaPaguei").addEventListener("click", async () => { const b = $("#jaPaguei"); b.disabled = true; b.textContent = "Conferindo..."; try { await checaJa(); } catch {}
+  b.disabled = false; b.textContent = "Já paguei"; if (CP.passo === "pix" && pagando) $("#espTxt").textContent = "Ainda não caiu aqui. Costuma levar alguns segundos. Pode deixar esta tela aberta."; });
 function aguarda(id){
-  clearInterval(espera); const t0 = Date.now();
+  clearInterval(espera); const t0 = pagando && pagando.em || Date.now();
   const checa = async () => {
-    if (Date.now() - t0 > 31*60000){ clearInterval(espera); $("#espTxt").textContent = "Esse Pix expirou. Toque em Mudar nome, poltrona ou valor e gere outro."; return; }
+    if (!pagando || pagando.id !== id) return;
+    if (Date.now() - t0 > 31*60000){ clearInterval(espera); esquecePix(); $("#espTxt").textContent = "Esse Pix venceu. Toque em Voltar e gere outro."; return; }
     let st = "aguardando";
     if (id === "previa") st = Date.now() - t0 > 6500 ? "confirmado:" : "aguardando";
-    else { if (document.hidden) return; try { const x = await api(`/functions/v1/cria-pix?id=${enc(id)}`); st = `${x && x.situacao || ""}:${x && x.poltrona || ""}`; } catch { return; } }
+    else { if (document.hidden) return; try { const x = await api(`/functions/v1/cria-pix?id=${enc(id)}`); if (!pagando || pagando.id !== id) return; st = `${x && x.situacao || ""}:${x && x.poltrona || ""}`; } catch { return; } }
     if (st.startsWith("confirmado")){ clearInterval(espera); embarcou(+st.split(":")[1] || pagando.pol); }
-    else if (st.startsWith("expirado")){ clearInterval(espera); $("#espTxt").textContent = "Esse Pix não foi pago a tempo. Toque em Mudar nome, poltrona ou valor e gere outro."; }
+    else if (st.startsWith("expirado")){ clearInterval(espera); esquecePix(); $("#espTxt").textContent = "Esse Pix não foi pago a tempo. Toque em Voltar e gere outro."; }
   };
-  espera = setInterval(checa, 3500);
-  document.addEventListener("visibilitychange", () => { if (!document.hidden && canhoto.dataset.est === "pagando") checa(); });
+  checaJa = checa; espera = setInterval(checa, 3500);
 }
+document.addEventListener("visibilitychange", () => { if (!document.hidden && CP.passo === "pix" && pagando) checaJa(); });
 async function embarcou(pol){
-  const p = pagando; pass.pol = pol || p.pol;
-  campainha(); confirma.classList.add("enviado"); canhoto.dataset.est = "ok";
+  const p = pagando; if (!p || CP.passo === "ok") return; pass.pol = pol || p.pol; esquecePix();
+  campainha(); if (cp.hidden) abreCompra(); cpVai("ok");
   led($("#ledOk"), ["EMBARCOU · " + semAc(p.cidade)], {cor:"#FF5A3C"});
   const L = LINHAN[p.cidade], pp = String(pass.pol).padStart(2,"0");
   let lista = []; try { DADOS.cache[p.cidade] = null; lista = await passageirosDe(p.cidade, true); } catch {}
@@ -3487,15 +3633,21 @@ async function embarcou(pol){
   { const z = $("#chamaOk"); z.dataset.chama = p.cidade; z.querySelector("span").textContent = `Chamar o povo de ${p.cidade} no WhatsApp`; }
   $("#okTxt").textContent = `Valeu pelo apoio! ${p.nome} está na poltrona ${pp} do ônibus de ${p.cidade}. ` + (L && !L.v ? `Quando a Linha 167 chegar lá (${quando167(L)}), o seu nome aparece na lista de passageiros no fim do vídeo.` : "O seu nome aparece na lista de passageiros no fim do próximo vídeo da cidade.");
   carregaContagem().then(atualizaRanking).catch(()=>{}); if (PROX && PROX.c === p.cidade) desenhaNobus();
-  canhoto.scrollIntoView({behavior:"smooth", block:"start"});
+  carregaApoia(); confirma.scrollTop = 0;
 }
-$("#voltarPix").addEventListener("click", () => { clearInterval(espera); canhoto.dataset.est = "inicio"; codigo = ""; $("#pixCod").textContent = ""; $("#cNome").focus(); });
-$("#outraSug").addEventListener("click", () => { confirma.classList.remove("enviado"); canhoto.dataset.est = "inicio"; codigo = ""; $("#pixCod").textContent = ""; $("#aceito").checked=false; $("#cNome").value=""; $("#cNome").dispatchEvent(new Event("input")); pass.pol = 0; carregaPol(); $("#cNome").focus(); });
+$("#outraSug").addEventListener("click", () => { const c = pass.cid; novaCompra(); if (c && !vendaFechou(c)){ CP.pediu = true; carregaPol(); cpVai("nome"); } else cpVai("cid"); });
 $("#cartaoPass").addEventListener("click", () => cartaoBilhete({cidade:pagando.cidade, nome:pagando.nome, papel:"passageiro", visual:pagando.visual, pol:pass.pol}));
 $("#nomeTxt").textContent = CONFIG.pixNome;
 if (CONFIG.cnpj) $("#cnpjTxt").textContent = "CNPJ " + CONFIG.cnpj;
 if (DB || !CONFIG.previa) $("#aviso").remove();
 desenhaBoneco();
+setTimeout(() => {
+  let g = null; try { g = JSON.parse(sessionStorage.getItem(CHAVE_PIX) || "null"); } catch {}
+  if (g && g.p && g.codigo && LINHAN[g.p.cidade] && Date.now() - g.p.em < 30*60000 && DB){
+    pagando = g.p; codigo = String(g.codigo); pass = {cid:g.p.cidade, v:+g.p.v || 10, pol:+g.p.pol || 0}; $("#buscaPass").value = pass.cid; $("#cNome").value = g.p.nome; $("#cNome").dispatchEvent(new Event("input"));
+    const v = parseVis(g.p.visual); Object.assign(meuVis, v, {escolheu:true}); desenhaBoneco(); bilhete(); mostraPix(); CP.passo = "pix"; abreCompra(); aguarda(pagando.id); setTimeout(checaJa, 300);
+  } else if (location.hash === "#passagem") abreCompra();
+}, 0);
 
 
 /* ---------- corrida das cidades ---------- */
@@ -3504,12 +3656,11 @@ const mes = new Date().toLocaleDateString("pt-BR",{month:"long"});
 $("#mesTxt").textContent = mes;
 function desenhaRanking(){
   const ord = RANK.slice().sort((a,b)=>b[1]-a[1]);
-  if (!ord.length){ $("#ranking").innerHTML = ""; $("#atalhos").innerHTML = ""; $("#corridaRod").innerHTML = `Ninguém embarcou ainda em ${mes}. A primeira passagem pode ser a sua.`; return; }
+  if (!ord.length){ $("#ranking").innerHTML = ""; $("#corridaRod").innerHTML = `Ninguém embarcou ainda em ${mes}. A primeira passagem pode ser a sua.`; return; }
   const pos = ord.findIndex(r=>r[0]===pass.cid);
   let mostra = ord.slice(0,8).map((r,k)=>[r,k]);
   if (pos >= 8) mostra.push([ord[pos],pos]);
   $("#ranking").innerHTML = mostra.map(([[n,q],k])=>`<li class="${n===pass.cid?"sua":""}"><span class="pos">${String(k+1).padStart(2,"0")}</span><span class="nm"><span>${esc(n)}</span></span><span class="qt">${q}</span></li>`).join("");
-  $("#atalhos").innerHTML = ord.filter(([n]) => !vendaFechou(n)).slice(0,5).map(([n])=>`<button type="button" data-n="${esc(n)}" aria-pressed="${n===pass.cid}">${esc(n)}</button>`).join("");
   let t;
   if (!pass.cid) t = `<b>${esc(ord[0][0])}</b> lidera ${mes}. Escolhe a sua cidade e embarque.`;
   else if (pos === 0) t = `<b>${esc(pass.cid)}</b> lidera ${mes}. Segura essa liderança.`;
@@ -3517,15 +3668,15 @@ function desenhaRanking(){
   else t = `<b>${esc(pass.cid)}</b> ainda não tem passagem em ${mes}. A sua pode ser a primeira.`;
   $("#corridaRod").innerHTML = t;
 }
-$("#atalhos").addEventListener("click", e => { const b=e.target.closest("button"); if (b) escolhePass(b.dataset.n); });
 function atualizaRanking(){ if (!DB) return; RANK = Object.values(DADOS.cont).filter(x=>x.no_mes>0).map(x=>[x.cidade, x.no_mes]); const t=$("#exemploTag"); if (t) t.remove(); desenhaRanking(); }
 carregaContagem().then(atualizaRanking).then(desenhaFura).then(desenhaPartidas).then(() => window.re167 && window.re167()).catch(()=>{});
 
 /* ---------- ônibus da próxima parada, ao vivo ---------- */
+function botaoProx(){ const a = cpAbertas()[0]; return a ? `<a class="bt cheio" href="#passagem" data-pass="${esc(a.c)}"><span>Comprar passagem para ${esc(a.c)}</span></a>` : ""; }
 async function desenhaNobus(){
   const el = $("#nobus"); if (!el || !PROX) return;
   let lista = []; try { lista = await passageirosDe(PROX.c, true); } catch {}
-  el.innerHTML = `<div class="lb">QUEM JÁ VAI NA PRÓXIMA PARADA</div>${busBox(PROX.c, lista)}<p class="ticker" id="ticker" aria-live="polite"></p><a class="bt cheio" href="#passagem" data-pass="${esc(PROX.c)}"><span>Embarcar pra ${esc(PROX.c)}</span></a>`;
+  el.innerHTML = `<div class="lb">QUEM JÁ VAI NA PRÓXIMA PARADA</div>${busBox(PROX.c, lista)}<p class="ticker" id="ticker" aria-live="polite"></p>${botaoProx()}`;
   giraJanelas(el.querySelector(".bb-bus"), lista, {cidade:PROX.c});
   tickerRoda();
 }
@@ -3549,6 +3700,29 @@ $("#nobus").addEventListener("click", e => { const a = e.target.closest("[data-p
 desenhaNobus();
 if (DB) setInterval(()=>{ if (!document.hidden) desenhaNobus(); }, 60000);
 if (!PROX) carregaUltimos().then(ultGuiche, ()=>{});
+
+/* ---------- quem comprou passagem, em destaque (26/12) ---------- */
+const MOMENTOS = {"Parnamirim|T Barbosa": 154, "São Paulo do Potengi|Lucas Matheus da S. M.": 146};
+let APOIA = [], apTodos = false;
+function cartaoApoia(x){
+  const L = LINHAN[x.cidade], v = L && L.v ? VID[L.v] : null, m = v && v.yt ? MOMENTOS[x.cidade + "|" + x.nome] : 0;
+  const st = m ? `<a class="ap-ver" href="https://www.youtube.com/watch?v=${esc(v.yt)}&t=${+m}s" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Ver no vídeo<small>${Math.floor(m/60)}:${String(m%60).padStart(2,"0")}</small></a>`
+    : L && !L.v ? `<small class="ap-st">${fixo(L) ? "vídeo em" : "previsto para"} ${esc(new Date(L.d).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric",...TZ_}))}</small>` : `<small class="ap-st">apoiou a parada</small>`;
+  return `<li><div class="ap-foto">${bonecoSVG(x.visual, x.nome, "", x.foto)}</div><b>${esc(x.nome)}</b><span class="placa">${esc(x.cidade)}</span>${st}</li>`;
+}
+function desenhaApoia(){
+  const sec = $("#apoiadores"); sec.hidden = !APOIA.length; if (!APOIA.length) return;
+  const N = 12, l = apTodos ? APOIA : APOIA.slice(0, N);
+  $("#apLista").innerHTML = l.map(cartaoApoia).join(""); $("#apLista").classList.toggle("todos", apTodos);
+  $("#apMais").hidden = apTodos || APOIA.length <= N; $("#apMais").textContent = `Ver os ${APOIA.length} passageiros`;
+}
+async function carregaApoia(){
+  try { APOIA = DB ? await api("/rest/v1/publico_passageiros?select=cidade,nome,visual,foto,conferido_em&order=conferido_em.desc&limit=300") || []
+    : (await carregaUltimos(), DADOS.ultimos); } catch { return; }
+  desenhaApoia();
+}
+$("#apMais").addEventListener("click", () => { apTodos = true; desenhaApoia(); });
+carregaApoia();
 
 /* ---------- mural de histórias da home (01/12) ---------- */
 let MURAL = null, muralN = 0;
@@ -3634,6 +3808,20 @@ orc.addEventListener("submit", async e => {
 });
 $("#outroOrc").addEventListener("click", () => { orc.reset(); orc.classList.remove("enviado"); });
 
+/* ---------- parar na seção certa (26/12) ---------- */
+let mira = 0;
+["wheel","touchstart","keydown"].forEach(t => addEventListener(t, () => { mira++; }, {passive:true}));
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented) return;
+  const alvo = a.hash.length > 1 && document.getElementById(a.hash.slice(1)); if (!alvo) return;
+  const eu = ++mira, t0 = Date.now(); let y = -1, quieto = 0;
+  const ve = () => { if (eu !== mira || Date.now() - t0 > 6000) return;
+    quieto = Math.abs(scrollY - y) < 2 ? quieto + 1 : 0; y = scrollY;
+    if (quieto >= 2){ const d = alvo.getBoundingClientRect().top - 66; if (Math.abs(d) > 24 && y + innerHeight < document.documentElement.scrollHeight - 4) { alvo.scrollIntoView({behavior: reduz ? "auto" : "smooth", block:"start"}); quieto = 0; } }
+    setTimeout(ve, 120); };
+  setTimeout(ve, 250);
+});
+
 /* ---------- estrada (progresso), dock, revelar ---------- */
 const bus=$("#onibus"), dock=$("#dock"), fill=$("#viagemFill");
 let ultY = scrollY;
@@ -3645,7 +3833,6 @@ function rolar(){
 }
 let noEmbarque = false;
 new IntersectionObserver(es => { noEmbarque = es[0].isIntersecting; rolar(); }, {rootMargin:"-30% 0px -30% 0px"}).observe($("#passagem"));
-$("#dockBusca").addEventListener("click", e => { e.preventDefault(); const i=$("#busca167"); i.scrollIntoView({behavior:"smooth",block:"center"}); setTimeout(()=>i.focus({preventScroll:true}),450); });
 addEventListener("scroll", rolar, {passive:true}); rolar();
 $("#compartilhar").addEventListener("click", async () => {
   const d={title:"Parada Potiguar", text:"O RN tem 167 cidades e a Parada quer contar todas:", url:location.href};
